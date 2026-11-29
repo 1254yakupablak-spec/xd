@@ -1,3499 +1,780 @@
 {
- "at": "2026-11-27T22:23:19.724Z",
- "count": 379,
+ "at": "2026-11-29T22:33:09.841Z",
+ "count": 84,
  "matches": {
-  "01M77BRAK08TFDAZRC3P2E7JKD": {
+  "01M8G893V0KDJDNME2RD53WBM9": {
    "sport": "football",
    "lam": 3,
-   "note": "Bundesliga; aralarındaki maçlar gollü (4-0, 4-2, 2-2)",
-   "home": "Werder Bremen",
-   "away": "B. Monchengladbach",
-   "startsAt": "2026-11-27T19:30:00.000Z",
-   "at": "2026-11-26T11:17:19.263Z"
+   "note": "Hazırlık maçı; Almanya belirgin güçlü, farklı skor olası",
+   "home": "Argentina W",
+   "away": "Germany W",
+   "startsAt": "2026-11-29T23:15:00.000Z",
+   "at": "2026-11-29T22:33:09.028Z"
   },
-  "01M82Y425GQP25QA0XAS6FFR7B": {
+  "01M8HBBTYVKC876E71AP9QCW3A": {
    "sport": "football",
    "lam": 3.4,
-   "note": "TNS çok üstün; önceki maçlar 8-1 ve 4-1",
-   "home": "Flint",
-   "away": "TNS",
-   "startsAt": "2026-11-27T19:45:00.000Z",
-   "at": "2026-11-26T11:17:19.263Z"
+   "note": "Aruba ligi gollü; Dakota son iki maçta 3-1 ve 4-0 kazandı",
+   "home": "Dakota",
+   "away": "Bubali",
+   "startsAt": "2026-11-30T00:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M82Y425GV0E99DFVAS55RZZN": {
+  "01M8G9SYW201PE88Z2FJZWP64H": {
+   "sport": "football",
+   "lam": 2.7,
+   "note": "Endonezya 2. lig; PSMS ilk maçı 6-0 kazandı, güç farkı var",
+   "home": "Persiku Kudus",
+   "away": "PSMS Medan",
+   "startsAt": "2026-11-30T08:30:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8KAX4JZVC12QR8S0EKSAR5Z": {
+   "sport": "football",
+   "lam": 2.6,
+   "note": "Endonezya 3. lig; veri az, lig ortalaması",
+   "home": "Persipani Paniai",
+   "away": "Donggala United",
+   "startsAt": "2026-11-30T08:30:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8KESYRE89DNYVW359G62QHM": {
+   "sport": "football",
+   "lam": 2.8,
+   "note": "Kadın hazırlık; son iki maç 3-2 ve 0-3 bitti",
+   "home": "Cyprus W",
+   "away": "Luxembourg W",
+   "startsAt": "2026-11-30T09:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M895J3KEVG67QFX8S9EA5K2Y": {
+   "sport": "football",
+   "lam": 3,
+   "note": "U22 ligi; veri az, gençlik ligi ortalaması ~3.0",
+   "home": "Eastern District U22",
+   "away": "Hong Kong FC U22",
+   "startsAt": "2026-11-30T11:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8CSSE8S9KB05YBKMGQVXBPC": {
+   "sport": "football",
+   "lam": 2.6,
+   "note": "Tayland 2. lig; veri az, lig ortalaması",
+   "home": "Songkhla",
+   "away": "Muang Thong Utd",
+   "startsAt": "2026-11-30T12:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8G9BSDFZV3W81MHS25PN44W": {
+   "sport": "football",
+   "lam": 2.6,
+   "note": "Endonezya 2. lig; veri az, lig ortalaması",
+   "home": "Adhyaksa Bekasi",
+   "away": "Semen Padang",
+   "startsAt": "2026-11-30T12:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8GNDN7N689G4VKTPKYZWHGE": {
    "sport": "football",
    "lam": 2.4,
-   "note": "Yükselme play-off rövanşı, temkinli maç beklenir",
-   "home": "Antofagasta",
-   "away": "Copiapo",
-   "startsAt": "2026-11-27T23:00:00.000Z",
-   "at": "2026-11-26T11:17:19.263Z"
+   "note": "Kenya 2. lig; veri az, düşük gollü lig",
+   "home": "Naivas FC",
+   "away": "BB FC",
+   "startsAt": "2026-11-30T12:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M7ZN6Z5AAYWJKVRN8QYH7W8V": {
+  "01M8K3XJB6DW6JGZ2PQMGNANQD": {
+   "sport": "football",
+   "lam": 2.1,
+   "note": "Etiyopya ligi az gollü; son iki maç 2-0 ve 2-1",
+   "home": "Welwalo Adigrat",
+   "away": "Ethiopia Nigd Bank",
+   "startsAt": "2026-11-30T12:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8KESYRE1N642965ZME5QF2F": {
    "sport": "football",
    "lam": 2.7,
-   "note": "Endonezya ligi; son maç 1-1, lig tabanı ~2.8",
-   "home": "PSIM Yogyakarta",
-   "away": "Persijap Jepara",
-   "startsAt": "2026-11-28T08:30:00.000Z",
-   "at": "2026-11-26T11:17:19.263Z"
+   "note": "Kosova ligi; son maçlar 1-0, 2-1, 3-2; Ballkani güçlü",
+   "home": "Dukagjini",
+   "away": "FC Ballkani",
+   "startsAt": "2026-11-30T12:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M7ZN6Z5AYVFZP9C83JAERN44": {
+  "01M8KNZ2N2XC534MBFD0XVSD4V": {
    "sport": "football",
-   "lam": 2.7,
-   "note": "Endonezya ligi; dengeli eşleşme, lig tabanı ~2.8",
-   "home": "PSM Makassar",
-   "away": "Dewa United",
-   "startsAt": "2026-11-28T08:30:00.000Z",
-   "at": "2026-11-26T11:17:19.263Z"
+   "lam": 2.6,
+   "note": "Kosova ligi; Drenica son maçı 3-0 kazandı",
+   "home": "Drenica",
+   "away": "Vushtrria",
+   "startsAt": "2026-11-30T12:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M81KJ1E8ZRP47AVMHCKTM6Y8": {
+  "01M8KQ7C906NCAH8VHZ65CNW2Q": {
    "sport": "football",
-   "lam": 2.7,
-   "note": "İki takım da alt sıralarda; lig tabanı ~2.8",
-   "home": "Isenmulang Kalteng",
-   "away": "PSS Sleman",
-   "startsAt": "2026-11-28T08:30:00.000Z",
-   "at": "2026-11-26T11:17:19.263Z"
+   "lam": 2.5,
+   "note": "Endonezya 3. lig; veri az, lig ortalaması",
+   "home": "Persika Karanganyar",
+   "away": "Putra Sang Fajar",
+   "startsAt": "2026-11-30T12:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8232J2486HRZRJEC590JJVJ": {
-   "sport": "football",
-   "lam": 2.9,
-   "note": "Bali United formda ve gollü; son iç saha maçı 4-1",
-   "home": "Bali United",
-   "away": "FC Bhayangkara",
-   "startsAt": "2026-11-28T08:30:00.000Z",
-   "at": "2026-11-26T11:17:19.263Z"
-  },
-  "01M7ZN6Z5AZTMQWE6502PSRB6X": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Portekiz 2. lig az gollü; önceki maçlar 1-3 ve 0-0",
-   "home": "AFS",
-   "away": "Leixoes",
-   "startsAt": "2026-11-28T11:00:00.000Z",
-   "at": "2026-11-26T11:17:19.263Z"
-  },
-  "01M8BVAQ5GCGET2YPC823D7CCZ": {
-   "sport": "football",
-   "lam": 2.85,
-   "note": "Welders son maçta 3-0 kazandı; K.İrlanda 2. lig orta-yüksek gol",
-   "home": "Warrenpoint",
-   "away": "H&W Welders",
-   "startsAt": "2026-11-27T19:45:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C2KAC1PZS157EKDHXP17W5": {
+  "01M8KQ7C90DVN46KKNV5VB2G2F": {
    "sport": "football",
    "lam": 3.2,
-   "note": "Fransa çok net favori, hazırlık maçı; büyük güç farkı",
-   "home": "France W",
-   "away": "Venezuela W",
-   "startsAt": "2026-11-27T20:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
+   "note": "U19 ligi; son maçlar 3-1 ve 2-2, iki takım da gollü",
+   "home": "Goztepe U19",
+   "away": "Trabzonspor U19",
+   "startsAt": "2026-11-30T12:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8C2KAC1RD0MTXXEKKZ9HW05": {
+  "01M8KQ7C90W7K26G0HKRZV03E6": {
+   "sport": "football",
+   "lam": 2.4,
+   "note": "Endonezya 3. lig; eski maçlar 2-0 ve 1-0, az gollü",
+   "home": "Gresik",
+   "away": "Persipa Pati",
+   "startsAt": "2026-11-30T12:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8KSW4DADF6Y8PHBMXB5PD0R": {
    "sport": "football",
    "lam": 2.6,
-   "note": "veri az; Peru hafif favori, hazırlık maçı baz değeri",
-   "home": "Peru W",
-   "away": "Dominican Republic W",
-   "startsAt": "2026-11-27T21:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
+   "note": "Suudi 1. lig; son maçlar 2-2 ve 2-0",
+   "home": "Al Anwar",
+   "away": "Al Zulfi",
+   "startsAt": "2026-11-30T12:05:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8BVRRC4NPKW20PCP25NEB1A": {
+  "01M8KQ7C90HRE17YQF41VMPJ3S": {
+   "sport": "football",
+   "lam": 3,
+   "note": "Kadın U19 elemesi; İspanya güçlü, gençlik maçı gollü",
+   "home": "Spain U19 W",
+   "away": "Italy U19 W",
+   "startsAt": "2026-11-30T12:30:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8KNZ2N2KR26FHBFGYDF1YS3": {
+   "sport": "football",
+   "lam": 2.6,
+   "note": "Suudi 1. lig; Hajer zayıf ve gol yiyor",
+   "home": "Al Okhdood",
+   "away": "Hajer",
+   "startsAt": "2026-11-30T12:35:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8FRNP41QMF295KR14XXKMTF": {
+   "sport": "football",
+   "lam": 1.8,
+   "note": "İran 2. lig çok az gollü; son maçlar 0-0, 0-0, 1-1",
+   "home": "Naft Bandar Abbas",
+   "away": "Mes Kerman",
+   "startsAt": "2026-11-30T13:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8JT57515QK98KFEVN4QJTTE": {
+   "sport": "football",
+   "lam": 1.9,
+   "note": "Cezayir ligi az gollü; Biskra formsuz",
+   "home": "Biskra",
+   "away": "Rouisset",
+   "startsAt": "2026-11-30T13:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8KQ7C90CVV09QH36BMXGGX0": {
+   "sport": "football",
+   "lam": 2,
+   "note": "Tunus 2. lig az gollü; son maç 1-1",
+   "home": "Sfax Railways",
+   "away": "US Tataouine",
+   "startsAt": "2026-11-30T13:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8KS8XSWTAZH4RW20G3YH5KD": {
+   "sport": "football",
+   "lam": 3.3,
+   "note": "U21 ligi gollü; son maçlar 1-1, 5-2, 5-0, 3-1",
+   "home": "Swansea U21",
+   "away": "Millwall U21",
+   "startsAt": "2026-11-30T14:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8JSC3E30J7HBDZRVBWFSJ1D": {
    "sport": "football",
    "lam": 2.2,
-   "note": "Dünya Kupası biletli çeyrek final, denk takımlar; geçmişte 1-0 gibi dar skorlar",
-   "home": "Jamaica W",
-   "away": "Costa Rica W",
-   "startsAt": "2026-11-27T22:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
+   "note": "Kamerun ligi az gollü; Victoria son maçlarda gol yiyor",
+   "home": "Union SA",
+   "away": "Victoria United",
+   "startsAt": "2026-11-30T14:30:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8BT70FF811HBA69HJC2YCW5": {
+  "01M8JSC3E3XC8JXH6E7SK78ARF": {
+   "sport": "football",
+   "lam": 2.5,
+   "note": "Kamerun ligi; Aigle güçlü, son maçlar 4-2 ve 2-1",
+   "home": "Aigle Royal",
+   "away": "APEJES Academy",
+   "startsAt": "2026-11-30T14:30:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8KDSNS34S6XVX3441TVB8F6": {
+   "sport": "football",
+   "lam": 2.5,
+   "note": "Kamerun ligi; son maçlar 2-1 ve 2-2, Renard formsuz",
+   "home": "Stade Renard",
+   "away": "Dynamo Douala",
+   "startsAt": "2026-11-30T14:30:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M84KFNGJNBFAPT1QY08NDFW9": {
+   "sport": "football",
+   "lam": 2.4,
+   "note": "Rusya 2. lig; Yenisey üstün, lig ortalaması ~2.4",
+   "home": "Tekstilshtik",
+   "away": "Yenisey",
+   "startsAt": "2026-11-30T15:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8K3XJB65KAQPPXZ30H9MATZ": {
+   "sport": "football",
+   "lam": 2,
+   "note": "Etiyopya ligi az gollü; veri az",
+   "home": "Sheger Ketema",
+   "away": "Gamo Chencha",
+   "startsAt": "2026-11-30T15:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8KSW4DA9KBTJA1P7VR9G2WG": {
+   "sport": "football",
+   "lam": 2.8,
+   "note": "Suudi 1. lig; iki takım da üst sıralarda, Wehda 4-1 kazandı",
+   "home": "Al Wehda",
+   "away": "Al Najma",
+   "startsAt": "2026-11-30T15:15:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8CSSE8S0DRP7XRNRQASXEMA": {
    "sport": "football",
    "lam": 3.1,
-   "note": "Dandy Town lider ve golcü (5 maçta 15 gol); kupada 3-1 kazandı",
-   "home": "Dandy Town Hornets",
-   "away": "Somerset",
-   "startsAt": "2026-11-27T23:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
+   "note": "U23 ligi gollü; son maçlar 4-0 ve 1-2",
+   "home": "Benfica U23",
+   "away": "Famalicao U23",
+   "startsAt": "2026-11-30T15:30:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8C2KAC11DQ8K1PPHFZ11YYB": {
-   "sport": "football",
-   "lam": 2.65,
-   "note": "Uruguay favori; son maç 1-2, eski hazırlık maçı 5-0",
-   "home": "Bolivia W",
-   "away": "Uruguay W",
-   "startsAt": "2026-11-27T23:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C4N7CTKKNHTWPPR9FVWR4Y": {
-   "sport": "football",
-   "lam": 3.9,
-   "note": "ABD bölgenin 1 numarası, El Salvador 8. sıra; çok büyük güç farkı",
-   "home": "USA W",
-   "away": "El Salvador W",
-   "startsAt": "2026-11-28T01:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8B1M7Y8711TW7CEBYH491WC": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Orta sıra takımlar, son maç 1-1; H2H dengeli",
-   "home": "Negeri Sembilan",
-   "away": "Terengganu",
-   "startsAt": "2026-11-28T08:45:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8B2F6AQ6T3KXWM1TCGM6Q55": {
-   "sport": "football",
-   "lam": 2.85,
-   "note": "Selangor üst sıra, Sabah zayıf form; son maç 1-2",
-   "home": "Sabah",
-   "away": "Selangor",
-   "startsAt": "2026-11-28T09:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8BDPM8D9RD6X6DV1N7339QR": {
-   "sport": "football",
-   "lam": 2.85,
-   "note": "Son iki maç 1-1 ve 0-1, düşük skor; gençlik ligi bazı biraz altı",
-   "home": "Gornik Zabrze U19",
-   "away": "Arkonia Szczecin U19",
-   "startsAt": "2026-11-28T10:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C4N7CT443C3VYFY9M1EQ2D": {
-   "sport": "football",
-   "lam": 2.45,
-   "note": "veri az; Kafkas yeni yükselen, 2. Lig orta gol ortalaması",
-   "home": "Isparta 32 Spor",
-   "away": "Inegol Kafkas",
-   "startsAt": "2026-11-28T10:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C7TK4NJG8YW4NA4FB081FP": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Eski maçta 1-0; 2. Lig temkinli oyun, baz değer",
-   "home": "Sanliurfaspor",
-   "away": "Soma Spor",
-   "startsAt": "2026-11-28T10:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8CBEED0MAEW5S07DQV6F4PG": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Güncel form verisi sınırlı; 2. Lig ortalama civarı",
-   "home": "Hatayspor",
-   "away": "Ankaraspor",
-   "startsAt": "2026-11-28T10:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8B6HZ4X6CCNXSPFVFG4ZCKA": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Üst sıra iki takım; geçmiş maçlar 3-2, 2-0, 1-0",
-   "home": "Sileks",
-   "away": "Struga",
-   "startsAt": "2026-11-28T11:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8B6HZ4XBPRM07KBSFTX69BG": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "Vardar güçlü, önceki maç 1-5; bir diğeri 1-0",
-   "home": "Arsimi",
-   "away": "Vardar",
-   "startsAt": "2026-11-28T11:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C3E7VDXYQWSV1PMDN9A2Y4": {
-   "sport": "football",
-   "lam": 2.75,
-   "note": "Son karşılaşma 1-4; Tayland 2. lig orta-yüksek gol",
-   "home": "Chainat",
-   "away": "Chanthaburi",
-   "startsAt": "2026-11-28T11:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C7E7WKRZK4RD89SFBE0EYJ": {
-   "sport": "football",
-   "lam": 2.25,
-   "note": "Son maçlar 1-0 ve 2-1; Vietnam 2. lig düşük skorlu",
-   "home": "Quy Nhon United",
-   "away": "Khanh Hoa",
-   "startsAt": "2026-11-28T11:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C7TK4NHPRWX4MWN4QEGJR7": {
-   "sport": "football",
-   "lam": 2.3,
-   "note": "veri az; Vietnam 2. lig baz değeri",
-   "home": "Thep Can Tho",
-   "away": "Ho Chi Minh City",
-   "startsAt": "2026-11-28T11:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C3WYX0T9VRG2Q07Y5EVJT9": {
-   "sport": "football",
-   "lam": 2.55,
-   "note": "Khonkaen H2H'de üstün, son maç 1-0; Kasetsart çok gol yiyor",
-   "home": "Khonkaen Utd.",
-   "away": "Kasetsart",
-   "startsAt": "2026-11-28T11:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M88N01JHT0ZZ2554094BRAJE": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Segesta ilk yarıda 2-0 kazandı; iki takım alt-orta sıra",
-   "home": "Segesta",
-   "away": "Dubrava",
-   "startsAt": "2026-11-28T11:45:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M7ZN6Z5AM3HV6FRY1B9T9005": {
-   "sport": "football",
-   "lam": 2.75,
-   "note": "veri az; Java United maçları gollü (3-2), Endonezya ligi baz",
-   "home": "Madura United",
-   "away": "Java United",
-   "startsAt": "2026-11-28T12:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M7ZN6Z5AP5G25CJ6CGZ5AZHA": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "Persija iç sahada favori, Garudayaksa yeni takım; güç farkı",
-   "home": "Persija Jakarta",
-   "away": "Garudayaksa",
-   "startsAt": "2026-11-28T12:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M873YJG2H78176WN46SN1Y9C": {
-   "sport": "football",
-   "lam": 2.55,
-   "note": "Mezőkövesd üst sıra, Szentlőrinc beraberlik takımı; son maç 1-1",
-   "home": "Mezokovesd-Zsory",
-   "away": "Szentlorinc",
-   "startsAt": "2026-11-28T12:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M873YJG2Y17W3GWTP91B7KDV": {
-   "sport": "football",
-   "lam": 2.55,
-   "note": "Orta sıra takımlar, son maç 0-3; NB II ortalaması",
-   "home": "Kozarmisleny SE",
-   "away": "BVSC-Zuglo",
-   "startsAt": "2026-11-28T12:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M873YJG2YSK25YE2QXABX49P": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Kazincbarcika NB I'den düşen favori; geçmiş 2-2, 0-2",
-   "home": "Kazincbarcika",
-   "away": "Tiszakecske",
-   "startsAt": "2026-11-28T12:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8B6HZ4XFDS2GWYCAGRW2P6H": {
-   "sport": "football",
-   "lam": 2.75,
-   "note": "Shkendija H2H'de çok üstün (13G-4B-2M); deplasman favorisi",
-   "home": "Tikves",
-   "away": "Shkendija",
-   "startsAt": "2026-11-28T12:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C3E7VDTCPFXQ7F6AMFS4SH": {
-   "sport": "football",
-   "lam": 2.85,
-   "note": "Son maçlar 4-2 ve 0-1; Police Tero üst sıra",
-   "home": "Police Tero",
-   "away": "Nakhon Pathom",
-   "startsAt": "2026-11-28T12:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8CBEED05T2618H9FG9BHTPZ": {
-   "sport": "football",
-   "lam": 2.45,
-   "note": "veri az; iki yeni yükselen takım, 2. Lig baz",
-   "home": "Corluspor",
-   "away": "Sebat Spor Kulubu",
-   "startsAt": "2026-11-28T12:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C85XNA1NBH8HG6CK7W8S20": {
-   "sport": "football",
-   "lam": 2.55,
-   "note": "Hanoi favori, Ha Tinh sağlam savunma ve beraberlik eğilimli",
-   "home": "Hanoi FC",
-   "away": "Hong Linh Ha Tinh",
-   "startsAt": "2026-11-28T12:15:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M7ZN6Z5AM1P21TRG08FXBC3G": {
-   "sport": "football",
-   "lam": 2.55,
-   "note": "Son karşılaşmalar 0-0 ve 2-0; denk takımlar",
-   "home": "Koge",
-   "away": "Aarhus Fremad",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M80ETWNJMYAWHGMQQGDM3HJ7": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Wolves üst sıra, 7 maçtır gol atıyor; Lincoln alt sıra",
-   "home": "Lincoln",
-   "away": "Wolves",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M873YJG28S8M1WN0PWZ8P58V": {
-   "sport": "football",
-   "lam": 2.2,
-   "note": "Son maçlar 0-0 ve 2-1; Bosna ligi düşük skorlu",
-   "home": "Sloga Meridian",
-   "away": "Radnik Bijeljina",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M88N01JH5K7HZPFF8SEYVB50": {
-   "sport": "football",
-   "lam": 2.45,
-   "note": "H2H'de çok beraberlik; son maç 0-3; Hırvat 2. lig baz",
-   "home": "Dugopolje",
-   "away": "Orijent",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7AKV127PTAX5Y2W3H3": {
-   "sport": "football",
-   "lam": 2.3,
-   "note": "İlk maç 1-1; Sopoti çok gol yiyor ama Arnavut 2. lig düşük skorlu",
-   "home": "Sopoti Librazhd",
-   "away": "Bylis",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7AQFPAYYAJZ4YSVBD7": {
-   "sport": "football",
-   "lam": 2.15,
-   "note": "Son maçlar 1-1, 0-1, 1-1; Arnavutluk ligi düşük skorlu",
-   "home": "Vora",
-   "away": "Teuta",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89BTRQ56NHGBKE81WZ1ACMJ": {
-   "sport": "football",
-   "lam": 2.35,
-   "note": "İlk maçta Kukesi 2-0 kazandı; Arnavut 2. lig düşük skorlu, Beselidhja savunması zayıf",
-   "home": "Beselidhja Lezha",
-   "away": "Kukesi",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89BTRQ5AZSVSAGHP37Z49CK": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Veri az; Halkanoras son maçlarda gollü (2-2), Kıbrıs 2. lig baz değeri",
-   "home": "Halkanoras",
-   "away": "Polemidion",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89BTRQ5JCNB8JY2WXF1QKJT": {
-   "sport": "football",
-   "lam": 2.2,
-   "note": "İlk maç 1-0 Korabi; Oriku beraberlik ağırlıklı, düşük skorlu lig",
-   "home": "Oriku",
-   "away": "Korabi Peshkopi",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89BTRQ5M724ZWGASZC2PP35": {
-   "sport": "football",
-   "lam": 2.75,
-   "note": "Son H2H 6-3 ve 0-0; Ayia Napa hücumu üretken, PAEEK dalgalı",
-   "home": "Ayia Napa",
-   "away": "PAEEK",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89BTRQ5R6BTA48J9NWXSAZD": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Veri az; Apea geçen sezon sonu iyi formdaydı (4-0, 2-0), baz değer",
-   "home": "Apea Akrotiriou",
-   "away": "Chloraka",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89BTRQ5TJB6KEQJ5873GJF7": {
-   "sport": "football",
-   "lam": 2.65,
-   "note": "H2H'de Ermis 3-1 üstün; Ermis son maçta 2-2, orta düzey gol beklentisi",
-   "home": "ASIL Lysi",
-   "away": "Ermis",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89BTRQ5WH8MC4T8B78TDSDM": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Veri az; Iraklis geçen sezon maç başı 0.9 gol, düşük hücum",
-   "home": "Iraklis Yerolakkou",
-   "away": "Achnas",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C3E7VD6P1R8B6N8E5M6NT8": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Veri az; Tayland 2. lig baz değeri, son H2H 0-3",
-   "home": "Kanchanaburi",
-   "away": "Chiangmai Utd",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C4N7CTFBTAC761T4994X1W": {
-   "sport": "football",
-   "lam": 2.45,
-   "note": "Veri az; TFF 2. Lig dengeli, orta-düşük gol ortalaması",
-   "home": "Aliaga",
-   "away": "Kastamonuspor",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C3E7VD2NSTXGTXJXDKRKRR": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Veri az; son H2H 1-1, Dibba geçen sezon üst sıralarda",
-   "home": "Al Thaid",
-   "away": "Dibba Al Hisn",
-   "startsAt": "2026-11-28T12:40:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C3WYX0FEQ50Q26275P4A5H": {
-   "sport": "football",
-   "lam": 2.75,
-   "note": "Veri az; Al Jazira Hamra geçen sezon alt sıralarda, çok gol yedi",
-   "home": "Al Jazira Hamra",
-   "away": "Emirates Club",
-   "startsAt": "2026-11-28T12:40:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C7TK4N8P71YR60P3S8RRH1": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Veri az; iki takım geçen sezon alt-orta sıra, BAE 1. lig baz değeri",
-   "home": "Al Ittifaq",
-   "away": "Al Hamriyah",
-   "startsAt": "2026-11-28T12:45:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M873YJG2HD25H6ZPMXF4GEG8": {
-   "sport": "football",
-   "lam": 2.55,
-   "note": "Son H2H 0-3, 1-1, 1-3, 3-1; Niki Volos daha güçlü, rezerv takım savunması zayıf",
-   "home": "Asteras Tripolis B",
-   "away": "Niki Volos",
-   "startsAt": "2026-11-28T13:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C4N7CT505Y450NFZ7Z0KEG": {
+  "01M8KSW4DAFFEBX27X1H9Z7E8J": {
    "sport": "football",
    "lam": 3,
-   "note": "Tweede Divisie gollü lig; GVVV son maçta 3-1 kazandı, son H2H 1-2",
-   "home": "GVVV",
-   "away": "Barendrecht",
-   "startsAt": "2026-11-28T13:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
+   "note": "Katar 2. lig; veri az, lig gollü oynuyor",
+   "home": "Al Gharafa 2",
+   "away": "Al Waab",
+   "startsAt": "2026-11-30T16:30:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8C4N7CT6R1BJ6EHPP37KBG7": {
+  "01M8CSSE8SF921PD2WC35BC6Z4": {
    "sport": "football",
-   "lam": 2.95,
-   "note": "Katwijk 12. sırada, 12 maçta 14 puan ve dalgalı; Hardenberg evinde gollü maçlar oynar",
-   "home": "Hardenberg",
-   "away": "Katwijk",
-   "startsAt": "2026-11-28T13:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
+   "lam": 3,
+   "note": "U23 ligi; veri az, gençlik ligi ortalaması",
+   "home": "Sporting CP U23",
+   "away": "Portimonense U23",
+   "startsAt": "2026-11-30T17:30:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M873YJG2HQA4DDAADNM7W281": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Veri az; Szeged-Csanád tabloda Ajka'nın önünde, NB II baz değeri",
-   "home": "Szeged",
-   "away": "Ajka",
-   "startsAt": "2026-11-28T14:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C4N7CT4CZD43GCH2SBS52K": {
-   "sport": "football",
-   "lam": 3.4,
-   "note": "U21 ligi gollü; Liverpool akademi güçlü, Birmingham U21 savunması zayıf",
-   "home": "Liverpool U21",
-   "away": "Birmingham U21",
-   "startsAt": "2026-11-28T14:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C50KQJACV5RBWVE73QJRNM": {
-   "sport": "football",
-   "lam": 3.05,
-   "note": "Veri az; Tweede Divisie ve genç rezerv takım, gollü maç beklentisi",
-   "home": "Kloetinge",
-   "away": "Jong Almere City",
-   "startsAt": "2026-11-28T14:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C50KQJJRKH31EJWW6VPF96": {
-   "sport": "football",
-   "lam": 2.95,
-   "note": "Kozakken maçları gollü (3-3, 3-1); son H2H 1-3 AFC lehine",
-   "home": "Kozakken Boys",
-   "away": "AFC",
-   "startsAt": "2026-11-28T14:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M7ZN6Z5AQ1H6T7PQA94Z30E8": {
-   "sport": "football",
-   "lam": 3.05,
-   "note": "Voitsberg gollü maçlar (6-2, 2-3); Austria Wien II 3. sırada, güçlü hücum",
-   "home": "ASK Voitsberg",
-   "away": "Austria Vienna",
-   "startsAt": "2026-11-28T14:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M84J885Q6JN4BA2HYE2VFK0D": {
-   "sport": "football",
-   "lam": 2.65,
-   "note": "Veri az; Termalica üst sıra adayı, Stal Rzeszów orta-alt seviye",
-   "home": "Termalica B-B.",
-   "away": "S. Rzeszow",
-   "startsAt": "2026-11-28T14:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M77C07J878FCXV3F4X81NKA9": {
-   "sport": "football",
-   "lam": 2.25,
-   "note": "Veri az; Yunan ligi alt-orta takımları, temkinli ve düşük skorlu eğilim",
-   "home": "Iraklis 1908",
-   "away": "Panetolikos",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M7ZN6Z5A43KFR59BR4KASYJB": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "Önceki H2H'ler 0-2 ve dar skorlar; NXT genç takım, orta-yüksek gol",
-   "home": "Club Brugge KV U23",
-   "away": "K. Lierse S.K.",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8159T57YFQ016XA4MM6FFZS": {
-   "sport": "football",
-   "lam": 2.85,
-   "note": "Son H2H'ler 2-1 ve 1-2; Patro bu sezon zor durumda, genç rakip gollü",
-   "home": "Patro Eisden",
-   "away": "Gent U23",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M81KJ1E8G1BXSJZTRF42PRD2": {
-   "sport": "football",
-   "lam": 2.45,
-   "note": "İlk maçta Farul 2-0 kazandı; Romanya ligi orta-düşük gol ortalaması",
-   "home": "Corvinul",
-   "away": "Farul Constanta",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M82YBCTQ5DBC7QVP3W68AN80": {
-   "sport": "football",
-   "lam": 2.45,
-   "note": "QPR son maçlarda çok beraberlik; son H2H 0-0, Championship temkinli",
-   "home": "QPR",
-   "away": "Sheffield Utd",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M88N01JHGKX37MJC2BDSBKGJ": {
-   "sport": "football",
-   "lam": 2.3,
-   "note": "Son H2H 1-0 Velez; Bosna ligi düşük skorlu, Velez evinde güçlü",
-   "home": "Velez Mostar",
-   "away": "Zeljeznicar",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M88V1NN7P18GMBXKD3XW6JMZ": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "İki takım üst yarıda; Ebro dar skorlu galibiyetler, Espanyol B hücumu iyi",
-   "home": "Ebro",
-   "away": "Espanyol B",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7A4558AEVX8SSD5R5C": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Harborough yeni çıktı, 13. sırada dengeli (3-3-3); Chorley evinde baz değer",
-   "home": "Chorley",
-   "away": "Harborough",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7A5NW46YXWVS1C981T": {
-   "sport": "football",
-   "lam": 2.85,
-   "note": "Son H2H 1-2 ve 2-2; iki güçlü takım, gollü geçmiş",
-   "home": "Buxton",
-   "away": "Spennymoor",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7A63WQFAXWNGXHT28Y": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "Hebburn orta sıralarda, maçları gollü (15-15 averaj); Bedford yakın seviyede",
-   "home": "Hebburn Town",
-   "away": "Bedford",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7A8QDK5NZZ31HSCQC1": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Son H2H 3-1 Oxford City; iki takım orta-alt sıra, baz değer",
-   "home": "Oxford City",
-   "away": "Southport",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7AAXRE7ERJFTWFMQ3V": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "Son H2H 4-0 Macclesfield; Macclesfield güçlü hücum, King's Lynn zayıf",
-   "home": "King’s Lynn",
-   "away": "Macclesfield",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7AC1P9NZ15NTACZSRC": {
-   "sport": "football",
-   "lam": 2.65,
-   "note": "Veri az; Billericay yeni çıktı, Horsham geçen sezon 15. bitirdi",
-   "home": "Billericay",
-   "away": "Horsham FC",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7AFA51RPXZJ6Q92P5G": {
-   "sport": "football",
-   "lam": 2.65,
-   "note": "Veri az; National League South baz değeri",
-   "home": "Braintree",
-   "away": "AFC Totton",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7AHRCPK7PSR094GE17": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Son H2H 2-2; South Shields geçen sezon 2. bitirdi, güçlü rakip",
-   "home": "AFC Telford",
-   "away": "South Shields",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7AJSRPB1V5GXDJS9EC": {
-   "sport": "football",
-   "lam": 2.45,
-   "note": "Son H2H 0-0 ve 2-1; sıkı maçlar, düşük-orta gol beklentisi",
-   "home": "Scarborough",
-   "away": "Hereford",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7AK6061NWRDNCFARCP": {
-   "sport": "football",
-   "lam": 2.9,
-   "note": "Son H2H 5-3 Merthyr; iki takımın savunması kırılgan",
-   "home": "Merthyr Town",
-   "away": "Worksop",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7APNWMA4RB9NKB9QZW": {
-   "sport": "football",
-   "lam": 2.85,
-   "note": "Morecambe küme düşüp geldi, güç farkı belirgin; Spalding ilk kez bu seviyede",
-   "home": "Morecambe",
-   "away": "Spalding United",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7AV72XNZY88F1HH3TN": {
-   "sport": "football",
-   "lam": 2.75,
-   "note": "Son H2H 3-1 Radcliffe; Chester geçen sezon play-off takımı",
-   "home": "Radcliffe",
-   "away": "Chester",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7AVHJ1NXFQJZRTXN5T": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Poole H2H'de üstün (1-0, 2-0, 3-0); Havant 19. sırada, Poole gol yemiyor",
-   "home": "Poole",
-   "away": "Havant & W",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7AWBZQ120AAEN2NAY1": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Brackley H2H'de üstün, son maç 2-4; lig ortalaması civarı",
-   "home": "Darlington",
-   "away": "Brackley Town",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7AZ0S0JYHY1PYZWYRF": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "Marine savunması gol yiyor (Buxton'a 4-2 yenildi), lig ortalaması üstü",
-   "home": "Marine",
-   "away": "Hednesford",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89BTRQ51S9MWZM69N2WKWGW": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "İki takım da üst sıralara yakın, dengeli maç; lig ortalaması",
-   "home": "Farnham",
-   "away": "Ebbsfleet",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89BTRQ52FTY6PYFZ0HXFHFR": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "Son karşılaşmalar 2-0 ve 0-5; Chelmsford hücumu etkili",
-   "home": "Torquay",
-   "away": "Chelmsford",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89BTRQ58AH89J4FRDN23E8T": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Son iki maç 1-0 ve 1-2, düşük skorlu eşleşme",
-   "home": "Weston-super-Mare",
-   "away": "Maidenhead",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89BTRQ59KDJC10P8Q0CR4XM": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "H2H 0-0 ve 2-4; karışık, lig ortalaması",
-   "home": "Maidstone",
-   "away": "Chesham",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89BTRQ5CAVNJN0Q4MN39QBZ": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Son iki maç 0-0 ve 0-1, kapalı eşleşme",
-   "home": "Salisbury",
-   "away": "Dag & Red",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89BTRQ5FC48Z7WMKCJWZQ57": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "veri az; lig ortalaması",
-   "home": "Folkestone",
-   "away": "Hampton & Richmond",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89BTRQ5J6114RK91EBAD3DV": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "veri az; lig ortalaması",
-   "home": "Hemel Hempstead",
-   "away": "Walton & Hersham",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89BTRQ5PDXCBEMPDEZ6R9BK": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "veri az; eski H2H düşük skorlu (1-0, 2-0)",
-   "home": "Truro",
-   "away": "Dover",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89BTRQ5QQGDXSKY228HT7H3": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "Son karşılaşma 2-3, gollü eşleşme",
-   "home": "Slough",
-   "away": "Tonbridge",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89BTRQ5T654ZGTJKZMPAXSW": {
+  "01M8JT57510HHNA1NWMRYG9C68": {
    "sport": "football",
    "lam": 3.1,
-   "note": "H2H çok gollü: 5-3, 3-4, 2-2",
-   "home": "Dorking",
-   "away": "Farnborough",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
+   "note": "Belçika U21 ligi; son maç 1-2, lig gollü",
+   "home": "Francs Borains U21",
+   "away": "RFC Liege U21",
+   "startsAt": "2026-11-30T19:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M89BTRQ5WVZ209X47A2464M8": {
+  "01M8KNZ2N200CEBPP52Q139XRJ": {
    "sport": "football",
-   "lam": 2.3,
-   "note": "Arnavutluk ligi düşük skorlu; H2H 2-0, 1-1, 2-1",
-   "home": "Vllaznia",
-   "away": "Laci",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
+   "lam": 3.3,
+   "note": "PL2 gollü; son maçlar 1-3, 1-1, 4-2",
+   "home": "Everton U21",
+   "away": "Leeds U21",
+   "startsAt": "2026-11-30T19:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M89K0H3B4W8HJ3CGVZHJQ4J7": {
+  "01M8KNZ2N25R5AWMR84WY3G338": {
    "sport": "football",
-   "lam": 2.6,
-   "note": "Son maçlar 0-1 ve 1-1; dengeli eşleşme",
-   "home": "Leek",
-   "away": "FC United",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
+   "lam": 3.5,
+   "note": "PL2; son maçlar 2-3, 2-2, 3-1, iki takım da gollü",
+   "home": "Leicester U21",
+   "away": "Aston Villa U21",
+   "startsAt": "2026-11-30T19:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M89K0H3B8JYE30W91HWA0AE2": {
+  "01M8KNZ2N26VYEJ2Z6NQHYFZVS": {
    "sport": "football",
-   "lam": 2.2,
-   "note": "H2H 2-0 ve 1-0; Portekiz 3. lig düşük skorlu",
-   "home": "Varzim",
-   "away": "Trofense",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
+   "lam": 3.6,
+   "note": "PL2; son maç 3-4, Blackburn çok gol yiyor",
+   "home": "Blackburn U21",
+   "away": "Arsenal U21",
+   "startsAt": "2026-11-30T19:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8AZKW7Z7MEBPMWBEYA7G6CY": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "veri az; İspanya 4. seviye ortalaması",
-   "home": "Real Murcia B",
-   "away": "Castellon B",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8B20P2G883TTGM1WM8SBPN3": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Riffa son 5 maçı kazandı (1-0, 4-2); favori Riffa",
-   "home": "Aali Club",
-   "away": "Al Riffa",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C4N7CTJR94A8VEMDMTY4WZ": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "veri az; Tercera ortalaması",
-   "home": "Pontevedra B",
-   "away": "Celtiga",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8CBEED0X2HDXCS3A6BSJEQM": {
-   "sport": "football",
-   "lam": 2.9,
-   "note": "Kupa maçı; ikisi de önceki turda 2'şer gol attı, Ekim'de 3-1",
-   "home": "Bo'ness United",
-   "away": "Brechin",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M7ZN6Z5ATRFT631SV2W3RQVC": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Kiryat Shmona H2H'de 3/3; son kupa maçı 2-3",
-   "home": "Hap. Ramat Gan",
-   "away": "Kiryat Shmona",
-   "startsAt": "2026-11-28T15:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M873YJG26JHHZK515Z573CEM": {
-   "sport": "football",
-   "lam": 2.3,
-   "note": "veri az; Primera Federación düşük skorlu, H2H beraberlik ağırlıklı",
-   "home": "Unionistas",
-   "away": "Dep. Fabril",
-   "startsAt": "2026-11-28T15:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M873YJG2QGC9AT15ZXFKPCV3": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "veri az; NB II ortalaması",
-   "home": "Gyirmot",
-   "away": "Videoton",
-   "startsAt": "2026-11-28T16:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7A5A30HNM9XR4G9DJ1": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "veri az; Segunda RFEF ortalaması",
-   "home": "Arosa SC",
-   "away": "Oviedo B",
-   "startsAt": "2026-11-28T16:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7AMBQ2CYDTA2J7F0WE": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Astorga alt sıralarda, Alaves B üst sıralarda; hafif deplasman favorisi",
-   "home": "Atl. Astorga",
-   "away": "Alaves B",
-   "startsAt": "2026-11-28T16:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M89TSSCM6DF45TVN3E9GM7TP": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "İlk maç 2-1 Marco; Paços güçlü ev sahibi",
-   "home": "Pacos Ferreira",
-   "away": "AD Marco 09",
-   "startsAt": "2026-11-28T17:15:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M88N01JHACRV34BTGRMY747M": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Hersek derbisi; son lig maçı 1-2 Zrinjski, sert maç",
-   "home": "Siroki Brijeg",
-   "away": "Zrinjski",
-   "startsAt": "2026-11-28T17:30:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M8C4N7CT4KBSZZFBKTZRZN1J": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "veri az; eski H2H 1-1, Tercera ortalaması",
-   "home": "Malaga B",
-   "away": "Torredonjimeno",
-   "startsAt": "2026-11-28T18:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M894GV7AAP9B7V8HX5G4TNSH": {
-   "sport": "football",
-   "lam": 3,
-   "note": "Rochefort maç başı ~3.3 gollü; H2H 3-2, 0-3; U23 rakip açık oynar",
-   "home": "Union Rochefortoise",
-   "away": "Royal Union SG 2",
-   "startsAt": "2026-11-28T19:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M77C07J83NWP850ZJT3VPM23": {
-   "sport": "football",
-   "lam": 3.4,
-   "note": "veri az; büyük güç farkı, PSG evde çok gol atar",
-   "home": "PSG",
-   "away": "Lorient",
-   "startsAt": "2026-11-28T19:45:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M83X91NSPB5911E162N3HB7S": {
-   "sport": "football",
-   "lam": 2.3,
-   "note": "Liguilla çeyrek final rövanşı, dengeli ve temkinli; ligde 2-0",
-   "home": "Magallanes",
-   "away": "San Marcos de Arica",
-   "startsAt": "2026-11-28T21:00:00.000Z",
-   "at": "2026-11-26T21:13:19.209Z"
-  },
-  "01M7ZMSK7PCC3PZNS1KCXD6GWF": {
-   "sport": "football",
-   "lam": 2.3,
-   "note": "Son iki karşılaşma 0-0 ve 1-0, iki takım da az gollü",
-   "home": "Liverpool M.",
-   "away": "Racing Montevideo",
-   "startsAt": "2026-11-27T23:30:00.000Z",
-   "at": "2026-11-27T22:23:18.986Z"
-  },
-  "01M8CEC7GSJ66E2Z3Y2WR6FN32": {
-   "sport": "football",
-   "lam": 2.9,
-   "note": "Aruba ligi gollü, Racing üç maçta 5-5 averaj ile üç beraberlik aldı",
-   "home": "Racing Club Aruba",
-   "away": "Caiquetio",
-   "startsAt": "2026-11-28T00:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DV44N6TMQHW46J9WF47VVS": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Geçmiş maçlar 0-6, 1-1, 1-2 ve 3-2, değişken ama gollü eşleşme",
-   "home": "Reboceros de La Piedad",
-   "away": "Lobos ULMX",
-   "startsAt": "2026-11-28T02:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8E4SMWCB4YM0WVXF1DZ34Y3": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Önceki karşılaşma 1-1, ikinci lig tabanı, form verisi az",
-   "home": "Persela Lamongan",
-   "away": "RANS Nusantara",
-   "startsAt": "2026-11-28T08:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8E4SMWCD7HMC4ABZYSB65QN": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Barito ilk maçta De Red'i 2-0 yendi, son maçında berabere kaldı",
-   "home": "Barito Putera",
-   "away": "De Red",
-   "startsAt": "2026-11-28T08:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DK736DEVVPMQ8FPJ4P0X1P": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Sıralamada 15 ve 19, takımlar yakın, önceki maç 2-1",
-   "home": "Australia W",
-   "away": "Colombia W",
-   "startsAt": "2026-11-28T08:35:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8E4SMWCMCXCZ0AENJ84CWGC": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Viktoria Persha Liga lideri, Lokomotyv orta sırada, dengeli maç bekleniyor",
-   "home": "Viktoria",
-   "away": "Lokomotyv Kyiv",
-   "startsAt": "2026-11-28T09:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8EFQC0D77KM5691YS8J5SSD": {
-   "sport": "football",
-   "lam": 3,
-   "note": "U20 ile rezerv takımın derbisi, gençlik tabanı, doğrudan veri az",
-   "home": "Slavia Prague U20",
-   "away": "Sparta Prague B",
-   "startsAt": "2026-11-28T09:15:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M87Q2WNE4G41DMA9RKJ9VCNZ": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "İlk maçı Metalurh deplasmanda 3-2 kazandı, gollü eşleşme",
-   "home": "SK Metalurh",
-   "away": "Atlet Kyiv",
-   "startsAt": "2026-11-28T09:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M87Q2WNE6YC2FDVHFZD80B27": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Penuel üst üste iki maç kaybetti ve gol yiyor, Lozova için veri az",
-   "home": "Penuel Kryvyi Rih",
-   "away": "Lozova",
-   "startsAt": "2026-11-28T10:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8E8WESSBSMAYJEHRMDCSEGB": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Persha Liga 18. hafta, eski lig rakipleri, temkinli maç bekleniyor",
-   "home": "Inhulets",
-   "away": "Oleksandriya",
-   "startsAt": "2026-11-28T10:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8EG568NANY8JQJ9R0EF2FKD": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "İkinci lig kırmızı grup, form verisi az, lig tabanına yakın",
-   "home": "Serik Spor",
-   "away": "52 Orduspor",
-   "startsAt": "2026-11-28T10:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8EG568NQPW785JJ47TD16V5": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "İnegöl son maçı 4-0 kazandı, önceki maçlar 1-1 ve 0-1, tabana yakın",
-   "home": "Inegolspor",
-   "away": "24 Erzincanspor",
-   "startsAt": "2026-11-28T10:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M87Q2WNEMY909F6CTGWHZ2SY": {
-   "sport": "football",
-   "lam": 2.9,
-   "note": "Karbon grup lideri ve formda, Poltava 2 yenilgi serisinde, güç farkı var",
-   "home": "SC Poltava 2",
-   "away": "Karbon Cherkasy",
-   "startsAt": "2026-11-28T10:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8BA6QC59K2WS2G1NP6FJCVP": {
-   "sport": "football",
-   "lam": 3.4,
-   "note": "U19 maçı, son karşılaşma HSV'nin 4-2 galibiyeti, gollü eşleşme",
-   "home": "Hamburger SV U19",
-   "away": "Magdeburg U19",
-   "startsAt": "2026-11-28T10:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DHV54S1TGZXVZVVFKVW3MP": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "Primavera 2 eşleşmesi, önceki maçlar 1-1 ve 2-0",
-   "home": "Pisa U19",
-   "away": "Pescara U19",
-   "startsAt": "2026-11-28T10:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DXCHVNHA8AT3FM5DBPKWY7": {
+  "01M8KNZ2N2E0813XXR49Q6E3BV": {
    "sport": "football",
    "lam": 3.2,
-   "note": "Lecco son iki maçı 4-1 ve 3-2 kazandı, gollü eşleşme",
-   "home": "Lecco U19",
-   "away": "Udinese U19",
-   "startsAt": "2026-11-28T10:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "note": "PL2; son maçlar 1-0 ve 3-2",
+   "home": "Wolves U21",
+   "away": "Middlesbrough U21",
+   "startsAt": "2026-11-30T19:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8E8WESSZR7XYFZWAD5N9YZY": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Prykarpattya son maçta 2-2, Kulykiv değişken, form verisi az",
-   "home": "Prykarpattya",
-   "away": "Kulikiv",
-   "startsAt": "2026-11-28T10:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M87Q2WNE9J67JF55H2YKRB16": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Podillya ile rezerv takım arasında güç farkı var, veri az",
-   "home": "Podillya Khmelnytskyi",
-   "away": "Nyva Ternopil 2",
-   "startsAt": "2026-11-28T11:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8D7CRERXXV2TX3CQD1JD59W": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Rezerv takımların maçı, önceki karşılaşma 1-1, Hercules B zayıf",
-   "home": "Levante B",
-   "away": "Hercules B",
-   "startsAt": "2026-11-28T11:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DXCHVNFJAKKPYSHBZX1Q51": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "Latvia son maçı deplasmanda 3-0 kazandı, Baltık ekipleri zayıf savunmalı",
-   "home": "Latvia W",
-   "away": "Lithuania W",
-   "startsAt": "2026-11-28T11:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8BA6QC5YCFXC72T53H64XYS": {
+  "01M8KNZ2N2RQACFJW6G4ZAPP16": {
    "sport": "football",
    "lam": 3.1,
-   "note": "U19 maçı, Cottbus eşleşmede 4-1 üstün, son maç 0-2",
-   "home": "Chemnitzer FC U19",
-   "away": "Cottbus U19",
-   "startsAt": "2026-11-28T11:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "note": "PL2; son maçlar 2-1 ve 2-0",
+   "home": "Bournemouth U21",
+   "away": "Reading U21",
+   "startsAt": "2026-11-30T19:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8DK736DQ1HZD2X7V15QKV82": {
-   "sport": "football",
-   "lam": 3.3,
-   "note": "Güç farkı büyük, China önceki hazırlık maçında 5-1 kazandı",
-   "home": "China W",
-   "away": "Thailand W",
-   "startsAt": "2026-11-28T11:35:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M83X91NS3FSATMKV5XQKF5BA": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Tractor zirvede, Zob Ahan alt sıralarda, İran ligi az gollü",
-   "home": "Tractor",
-   "away": "Zob Ahan",
-   "startsAt": "2026-11-28T11:45:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M87Q2WNEFCG5YHR98A18RGK6": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "İlk maçı Nyva 2-0 kazandı, Dnister üst yarıda, dengeli maç",
-   "home": "Dnister Zalishchyky",
-   "away": "Nyva Vinnytsya",
-   "startsAt": "2026-11-28T11:45:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DZ59RMV2BQAJ3G9PPYE4V6": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Luanda Villa zayıf, 0-5 yenilgileri var, Kenya ligi az gollü",
-   "home": "Kiminini Combined",
-   "away": "Luanda Villa",
-   "startsAt": "2026-11-28T12:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8E4SMWCJNX5HE2MKXPFXPPM": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "İlk iki sıranın maçı, son karşılaşma 3-2, iki takım da gollü",
-   "home": "PSPS Riau",
-   "away": "Persikad Depok",
-   "startsAt": "2026-11-28T12:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8E7YTKS2QCC0G9CGGN229GW": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Önceki maçlar 1-2, 3-1 ve 2-0, eşleşme gollü",
-   "home": "Sumsel United",
-   "away": "Persiraja Aceh",
-   "startsAt": "2026-11-28T12:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8E8WESSXEGAXTR2GHH3BCY8": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "İlk maç 3-3 bitti, Deltras grup lideri, Persis güçlü kadro",
-   "home": "Persis Solo",
-   "away": "Deltras Sidoarjo",
-   "startsAt": "2026-11-28T12:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8EMRKTWYJ37009WWSEAVG8E": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Bulvarspor zayıf formda, Tokat 22 maçta 21 gol attı, az gollü",
-   "home": "Bulvarspor",
-   "away": "Tokat",
-   "startsAt": "2026-11-28T12:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DXCHVN70RMXQRESXXX6YG9": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Hırvat ikinci lig tabanı, veri az",
-   "home": "Radnik Krizevci",
-   "away": "Grobnican",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DXCHVNK95X6G6MBD6VY35X": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Hırvat ikinci lig tabanı, veri az",
-   "home": "Lucko",
-   "away": "Bjelovar",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DXCHVNTW2G96VTQJHG3DEH": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Zagora orta sırada, son deplasmanda 2-2; Druga NL tabanı",
-   "home": "Zagora",
-   "away": "Zapresic",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8E3HP2T17791YGAWARMYRX5": {
-   "sport": "football",
-   "lam": 2,
-   "note": "Etiyopya ligi az gollü, Ethio Electric sık beraberlik alıyor",
-   "home": "Ethio Electric",
-   "away": "Hadiya Hossana",
-   "startsAt": "2026-11-28T12:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DARWQHWZNHF6JJV839GHGS": {
-   "sport": "football",
-   "lam": 2.1,
-   "note": "Zambiya ligi düşük skorlu, son eşleşme 1-0 Zanaco",
-   "home": "Zanaco",
-   "away": "Nchanga Rangers",
-   "startsAt": "2026-11-28T13:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8E4SMWCM4AZQTYCYGJ95YFJ": {
-   "sport": "football",
-   "lam": 3,
-   "note": "Freiberg yenilmez seride, Kaiserslautern II zayıf form",
-   "home": "Freiberg",
-   "away": "Kaiserslautern II",
-   "startsAt": "2026-11-28T13:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8EFQC0DVH8J9XPK8QF94SJP": {
-   "sport": "football",
-   "lam": 3,
-   "note": "Derde Divisie derbisi, lig gollü; güncel skor verisi az",
-   "home": "VV Zwaluwen",
-   "away": "Gemert",
-   "startsAt": "2026-11-28T13:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8EGSVBS2J0P3DR8276YJG7W": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Malta ikinci lig, iki takım arası son maçlar 0-0 ve 1-1",
-   "home": "Zebbug",
-   "away": "Santa Lucia",
-   "startsAt": "2026-11-28T13:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8EH0A1DRCXKS1X9S553307V": {
-   "sport": "football",
-   "lam": 2,
-   "note": "Malavi ligi az gollü, son eşleşme 1-0 Karonga",
-   "home": "Red Lions",
-   "away": "Karonga United",
-   "startsAt": "2026-11-28T13:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DHV54SR84CNATCHEJ3VMTQ": {
-   "sport": "football",
-   "lam": 3,
-   "note": "Primavera 2 gençlik tabanı, Napoli eşleşmede üstün",
-   "home": "Benevento U19",
-   "away": "Napoli U19",
-   "startsAt": "2026-11-28T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DXCHVNGB7B7QWZ9V5WEQYN": {
+  "01M8KNZ2N2XJVRCTDACY0HVSKC": {
    "sport": "football",
    "lam": 3.2,
-   "note": "Gençlik ligi, Modena 4-4 gibi gollü sonuçlar aldı",
-   "home": "Vicenza U19",
-   "away": "Modena U19",
-   "startsAt": "2026-11-28T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "note": "PL2; Brentford maçları 3-4, 1-2, 0-2",
+   "home": "Newcastle Utd U21",
+   "away": "Brentford U21",
+   "startsAt": "2026-11-30T19:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8DXCHVNHWGJK7FJ6SSXQ1AM": {
-   "sport": "football",
-   "lam": 3.1,
-   "note": "Gençlik ligi, son eşleşme 3-2 bitti",
-   "home": "Sudtirol U19",
-   "away": "Padova U19",
-   "startsAt": "2026-11-28T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DXCHVNTJ4J5GGED9YCRJDT": {
-   "sport": "football",
-   "lam": 2.9,
-   "note": "Gençlik ligi, Renate son eşleşmede 2-1 kazandı",
-   "home": "Sampdoria U19",
-   "away": "Renate U19",
-   "startsAt": "2026-11-28T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8EBG4NQ6ZVJ11MS8K3B27WK": {
-   "sport": "football",
-   "lam": 2.1,
-   "note": "Libya ligi düşük skorlu, Military Union savunması sağlam",
-   "home": "Al Sharara",
-   "away": "Military Union",
-   "startsAt": "2026-11-28T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M83X91NSDYXZN6JWCYS9WB89": {
-   "sport": "football",
-   "lam": 2.2,
-   "note": "İran ligi az gollü, Esteghlal favori; güncel veri az",
-   "home": "Esteghlal F.C.",
-   "away": "Sanat Naft",
-   "startsAt": "2026-11-28T13:45:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8D9KNQJ68YDWCFPW973Q8CC": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Umman kupası, eşleşmeler 0-0 ve 3-2 arası değişken",
-   "home": "Oman Club",
-   "away": "Sur Club",
-   "startsAt": "2026-11-28T13:50:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M83X91NSCY48KR9SMT9TJNHE": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "İran ligi az gollü, Sepahan favori, Nassaji orta sıra",
-   "home": "Sepahan",
-   "away": "Nassaji Mazandaran",
-   "startsAt": "2026-11-28T14:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8C4N7CTRRSJA11ASYJ1P7HN": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Serie D tabanı, Brian Lignano güçlü hücum; güncel veri az",
-   "home": "Brian Lignano",
-   "away": "LME",
-   "startsAt": "2026-11-28T14:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8E4SMWCJPD12MKR4DBZH215": {
-   "sport": "football",
-   "lam": 3.3,
-   "note": "Gençlik ligi, AZ güçlü; eşleşmelerde 3-1 ve 5-1 skorlar",
-   "home": "AZ Alkmaar U19",
-   "away": "Nijmegen U19",
-   "startsAt": "2026-11-28T14:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DK736DQ2R3S2SMBYM46WX5": {
-   "sport": "football",
-   "lam": 2.1,
-   "note": "Aigle Moungo dip sıralarda, Kamerun ligi az gollü",
-   "home": "Aigle Moungo",
-   "away": "Bamenda",
-   "startsAt": "2026-11-28T14:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8E83DNQ15BX3ZS1GKEXW61S": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Tercera RFEF tabanı, Minerva alt sıralarda; veri az",
-   "home": "Minerva",
-   "away": "UCAM Murcia B",
-   "startsAt": "2026-11-28T15:15:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8EHBWARDQSJE7V4PMFMFRTV": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Malta ikinci lig tabanı; güncel skor verisi az",
-   "home": "Zurrieq",
-   "away": "Melita",
-   "startsAt": "2026-11-28T15:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8EJ466PXGNAR23QESGSCWTB": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Malta ikinci lig tabanı, veri az",
-   "home": "Fgura",
-   "away": "Tarxien",
-   "startsAt": "2026-11-28T15:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M894GV7ASCKQYEZSX23EQFEV": {
+  "01M8FRNP41RE1MVA7DXWAJ8G2R": {
    "sport": "football",
    "lam": 2.8,
-   "note": "İrlanda amatör play-off maçı, lig tabanı, veri az",
-   "home": "Lucan Utd",
-   "away": "Home Farm",
-   "startsAt": "2026-11-28T16:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "note": "Macaristan 2. lig; ilk iki takım, son maçlar 3-0, 2-1",
+   "home": "Kecskemeti TE",
+   "away": "Soroksar",
+   "startsAt": "2026-11-30T19:15:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8DK736DB2ZW9QPW5QGKYH2R": {
+  "01M84Z3S6Y0A8BZGBR76PTZ1VM": {
+   "sport": "football",
+   "lam": 2.4,
+   "note": "İspanya 2. lig az gollü; veri az, Oviedo favori",
+   "home": "Oviedo",
+   "away": "Celta Vigo B",
+   "startsAt": "2026-11-30T19:30:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8KESYREJPFTPP11JHMG4DNC": {
    "sport": "football",
    "lam": 2,
-   "note": "Kamerun ligi az gollü tabanı, veri az",
-   "home": "Unisport Bafang",
-   "away": "Gazelle",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "note": "Fas ligi az gollü; son maçlar 1-1, 1-0, 1-1",
+   "home": "IR Tanger",
+   "away": "Hassania Agadir",
+   "startsAt": "2026-11-30T20:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8EG568NCMH3PZ31FW3AN5C7": {
+  "01M8MM5KK8TE48KP9ZESCJAD2Y": {
    "sport": "football",
-   "lam": 3,
-   "note": "Kupa maçı, alt lig rakibe karşı güç farkı var, veri az",
-   "home": "Saint-Pryve",
-   "away": "Selongey",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "lam": 3.1,
+   "note": "Aruba ligi gollü; veri az",
+   "home": "River Plate",
+   "away": "La Fama",
+   "startsAt": "2026-12-01T00:30:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8DARWQHZM02QMC32A59MXQ0": {
+  "01M8CTB1D32E60TST301N6G2P6": {
    "sport": "football",
-   "lam": 3,
-   "note": "Lüksemburg ligi gollü tabanı, veri az",
-   "home": "Wiltz",
-   "away": "Hostert",
-   "startsAt": "2026-11-28T18:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "lam": 2.4,
+   "note": "Vietnam 2. lig; veri az, lig ortalaması",
+   "home": "Long An",
+   "away": "Lam Dong",
+   "startsAt": "2026-12-01T08:30:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8DK736D4D9FQESD8Z5RA7HX": {
+  "01M8CTB1D3C8005F0TGVFSEDWE": {
+   "sport": "football",
+   "lam": 2.5,
+   "note": "Vietnam 2. lig; PVF güçlü, son maç 3-0",
+   "home": "Hue",
+   "away": "PVF-CAND",
+   "startsAt": "2026-12-01T08:30:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8CTB1D32H7WHXZXE2AAD3QJ": {
    "sport": "football",
    "lam": 2.8,
-   "note": "Andorra ligi tabanı, güç farkı belirsiz, veri az",
-   "home": "Esperanca",
-   "away": "FC Rangers",
-   "startsAt": "2026-11-28T19:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "note": "Vietnam 2. lig; Hung Yen 6 maçta 20 gol attı",
+   "home": "Hung Yen",
+   "away": "Van Hien",
+   "startsAt": "2026-12-01T11:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M82YN5EJPKDCJF86Y230A0VF": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Kosta Rika ligi tabanı, veri az",
-   "home": "Sporting FC",
-   "away": "Puntarenas FC",
-   "startsAt": "2026-11-29T01:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M86947DWH2T3N3FJV7A23M4T": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Kosta Rika ligi tabanı, veri az",
-   "home": "Cartagines",
-   "away": "Zeledon",
-   "startsAt": "2026-11-29T01:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M86947DWM0F8M2PR11HX71Y0": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Alajuelense favori, Kosta Rika tabanı, veri az",
-   "home": "San Carlos",
-   "away": "Alajuelense",
-   "startsAt": "2026-11-29T01:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8A3TQH7PBXJNSS6E5V7FR7M": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Honduras ligi tabanı, Marathon ev sahibi favori, veri az",
-   "home": "Marathon",
-   "away": "Genesis",
-   "startsAt": "2026-11-29T01:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8A9X36CBQTVX58HJF73QTT8": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Honduras ligi tabanı, veri az",
-   "home": "UPNFM",
-   "away": "Juticalpa",
-   "startsAt": "2026-11-29T01:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8A9X36CFRA8AW4WHGBNCWM9": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Motagua favori, Honduras tabanı, veri az",
-   "home": "Olancho",
-   "away": "Motagua",
-   "startsAt": "2026-11-29T01:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8A9X36CNAQT4HYBFDD850CH": {
+  "01M8CTB1D3A5MDSMSWJ3FS81FN": {
    "sport": "football",
    "lam": 2.9,
-   "note": "Olimpia lider ve yenilmez gidiyor, son eşleşme 2-2; Estrella Roja zayıf",
-   "home": "Olimpia",
-   "away": "Estrella Roja",
-   "startsAt": "2026-11-29T01:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "note": "U23 ligi; son maçlar 2-1, 1-0, 1-1",
+   "home": "Gil Vicente U23",
+   "away": "Torreense U23",
+   "startsAt": "2026-12-01T11:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M89VC5CDSG9DV8WC27PKRMYN": {
+  "01M8CTB1D3B8BKQZ38WYKNQ4X7": {
    "sport": "football",
-   "lam": 2.6,
-   "note": "Son eşleşme 6-2 Kusatsu; J3 temkinli lig, Yamaga sezona 0-0 başladı",
-   "home": "Kusatsu",
-   "away": "Yamaga",
-   "startsAt": "2026-11-29T05:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "lam": 2.9,
+   "note": "U23 ligi; son maç 2-1, iki takım üst sıralarda",
+   "home": "Academico Viseu U23",
+   "away": "Santa Clara U23",
+   "startsAt": "2026-12-01T11:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M81M4XV0JEGPYJYZ09864Y4E": {
+  "01M8CTB1D3Z056REXG8S9JHE96": {
    "sport": "football",
-   "lam": 2.7,
-   "note": "Doğu Cava derbisi; son maç Persebaya 4-0, Arema öncesi 3 galibiyet serisi vardı",
-   "home": "Arema FC",
-   "away": "Persebaya",
-   "startsAt": "2026-11-29T08:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "lam": 3,
+   "note": "U23 ligi; Marítimo zayıf, son maç 1-2",
+   "home": "Maritimo U23",
+   "away": "SC Farense U23",
+   "startsAt": "2026-12-01T11:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8BYZQFNJYPEFQHM6XMV1V68": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Son iki eşleşme 2-1 ve 1-0, sıkı geçen maç; Persib favori ama düşük skor eğilimi",
-   "home": "Persita",
-   "away": "Persib Bandung",
-   "startsAt": "2026-11-29T08:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8462A8CWG4NNQPV7BC29CAS": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Belarus ligi az gollü, ilk yarı maçı 0-1 bitti; Zhodino zayıf dönemde",
-   "home": "Zhodino",
-   "away": "Baranovici",
-   "startsAt": "2026-11-29T10:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8BKZ8691MDY8HY4XJAB2AP3": {
-   "sport": "football",
-   "lam": 3.1,
-   "note": "Gençlik ligi; Halle son 3 eşleşmeyi kazandı, Jena grubunda lider",
-   "home": "Jena U19",
-   "away": "Hallescher U19",
-   "startsAt": "2026-11-29T10:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8BKZ869G6GBVCMYQ47GQHBJ": {
-   "sport": "football",
-   "lam": 3.3,
-   "note": "İki güçlü akademi, son eşleşme 2-3; gençlik ligi gollü, tabanın üstü",
-   "home": "RB Leipzig U19",
-   "away": "Eintracht Frankfurt U19",
-   "startsAt": "2026-11-29T10:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8BKZ869ZNWWVPY8KE8B83H7": {
-   "sport": "football",
-   "lam": 3.1,
-   "note": "U19 merkez ligi, eski eşleşme 2-0 Arka; Rakow akademisi güçlü",
-   "home": "Arka Gdynia U19",
-   "away": "Rakow Czestochowa U19",
-   "startsAt": "2026-11-29T10:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4P0860AZE7GC3G0MMQ": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Son iki eşleşme 2-3 ve 2-1, gollü eşleşme; 2. Lig tabanının biraz üstü",
-   "home": "Arnavutkoy Bl.",
-   "away": "Musspor",
-   "startsAt": "2026-11-29T10:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PX0QFVBCH8GVANA1E": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Önceki eşleşmeler 0-1 ve 2-0; Menemen üst sıralarda; az gollü eğilim",
-   "home": "Erbaaspor",
-   "away": "Menemenspor",
-   "startsAt": "2026-11-29T10:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8EG0KMYTAQRG54Z3CBHG09K": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Üst sıradaki iki takım 3. ve 4.; dengeli ve temkinli maç beklentisi",
-   "home": "12 Bingol",
-   "away": "Ankara Demirspor",
-   "startsAt": "2026-11-29T10:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8957HGAZ63G0MXZHZVJCW0M": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Sezonun eşleşme skorları 0-4, 3-1, 1-0; Azerbaycan ligi orta gollü",
-   "home": "Shamakhi",
-   "away": "Gabala",
-   "startsAt": "2026-11-29T10:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8B6QB1E6DJ3NNXVJYJFJRT8": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Segunda RFEF grubu; Valencia B genç kadro, Minera ev sahibi; lig tabanı",
-   "home": "Deportiva Minera",
-   "away": "Valencia B",
-   "startsAt": "2026-11-29T10:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4P7T508FCKYDA98MNH": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Sevilla B 6., Don Benito 3. sırada; dengeli maç",
-   "home": "Sevilla FC B",
-   "away": "Don Benito",
-   "startsAt": "2026-11-29T10:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8B6QB1ED5E3KKTRWSKMPN7G": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Castellonense yeni yükseldi, rakip genç kadro; veri sınırlı, lig tabanı",
-   "home": "Castellonense",
-   "away": "Ilicitano",
-   "startsAt": "2026-11-29T10:45:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PBQ940C1SJACC6G5A": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Tercera grubu, maça özel veri bulunamadı, veri az; lig tabanı",
-   "home": "CD Mostoles",
-   "away": "San Sebastian Reyes B",
-   "startsAt": "2026-11-29T10:45:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M87QBYC8BAJCZX8SPJ6VV7E2": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Ukrayna 3. lig; Skala sezona 2-2 başladı, Bratslav hakkında veri az",
-   "home": "Skala 1911",
-   "away": "Bratslav Vinnytsia",
-   "startsAt": "2026-11-29T11:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M88VD0BT0RW3KWP580G6Z6B6": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Logroñés B yeni yükseldi, Naxara geçen sezon 12.; lig tabanı",
-   "home": "UD Logrones B",
-   "away": "Naxara",
-   "startsAt": "2026-11-29T11:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M89KD5TX79AN8J1R77FQCDKK": {
+  "01M8KNANXDJKSZKQKRBZPXKCVX": {
    "sport": "football",
    "lam": 2.3,
-   "note": "İlk yarı maçı 0-0; Louletano yeni yükseldi hedef kalmak, temkinli maç",
-   "home": "Louletano",
-   "away": "Oliveirense",
-   "startsAt": "2026-11-29T11:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "note": "Suudi 1. lig; son maçlar 0-1 ve 2-0",
+   "home": "Al Taee",
+   "away": "Al Jabalain",
+   "startsAt": "2026-12-01T12:20:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8CMYZ4P10MMGCFA6YKF2QY2": {
+  "01M8KQE3C00RR05TEQKQNDBN8R": {
    "sport": "football",
    "lam": 2.8,
-   "note": "Önceki eşleşmede 0-6 skor görüldü; Tayland 2. lig orta-yüksek gollü",
-   "home": "Phrae",
-   "away": "Mahasarakham",
-   "startsAt": "2026-11-29T11:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "note": "Suudi 1. lig; son maçlar 3-0 ve 1-3, Al Ula güçlü",
+   "home": "Al Bukiryah",
+   "away": "Al Ula",
+   "startsAt": "2026-12-01T12:20:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8CMYZ4P2DB0V5628Q7CGEBZ": {
+  "01M8KSW4DA6KEPW7ZNFG5YK9SE": {
+   "sport": "football",
+   "lam": 2.2,
+   "note": "Suudi 1. lig; son maçlar 1-2, 0-0, 0-0",
+   "home": "Al Jandal",
+   "away": "Jeddah",
+   "startsAt": "2026-12-01T12:25:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8GNF4MCBR62F69CF80JD1TV": {
+   "sport": "football",
+   "lam": 2.3,
+   "note": "İran 2. lig az gollü; Pars üstün, 5-0 ve 2-0",
+   "home": "Pars Janoobi Jam",
+   "away": "Kara Gostar",
+   "startsAt": "2026-12-01T13:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8KNZ2N2CC18V0VHT8RJSWCT": {
+   "sport": "football",
+   "lam": 2.9,
+   "note": "Suudi 1. lig; son maç 6-3, Adalah çok gol yiyor",
+   "home": "Al Adalah",
+   "away": "Al Raed",
+   "startsAt": "2026-12-01T14:30:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8GNF4MCTWJ7MYG9XJEFJJNY": {
+   "sport": "football",
+   "lam": 2.4,
+   "note": "Romanya kupası; eski maçlar 1-0, 2-2, 1-3",
+   "home": "Petrolul",
+   "away": "Sepsi Sf. Gheorghe",
+   "startsAt": "2026-12-01T15:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8KFGKMWCXHYDCCFPRDQB4QY": {
    "sport": "football",
    "lam": 2.5,
-   "note": "Valladolid B genç kadro, Conquense deneyimli; veri az, lig tabanı",
-   "home": "Valladolid Promesas",
-   "away": "Conquense",
-   "startsAt": "2026-11-29T11:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "note": "Kadın DK play-off; İtalya güçlü, Finlandiya formda",
+   "home": "Finland W",
+   "away": "Italy W",
+   "startsAt": "2026-12-01T16:30:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8CMYZ4P8J1JENBH6PVG7H5J": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Adarve 11. sırada ve 4-0 yenilgiden geliyor; Cala Pozuelo hakkında veri az",
-   "home": "Union Adarve",
-   "away": "Cala Pozuelo",
-   "startsAt": "2026-11-29T11:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PCMB4YSEFEHPQWHJ3": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Tercera lig tabanı, veri az",
-   "home": "L Hospitalet",
-   "away": "Martinenc",
-   "startsAt": "2026-11-29T11:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PWEVWHWHCT0C5K0E2": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Tayland 2. lig tabanı, veri az",
-   "home": "Nakhon Ratchasima FC",
-   "away": "Uttaradit",
-   "startsAt": "2026-11-29T11:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8E95CYNJ81PQJ90EX360T4W": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "Ibiza güçlü ev sahibi, güç farkı ile hafif artış, veri az",
-   "home": "SD Ibiza",
-   "away": "Llosetense",
-   "startsAt": "2026-11-29T11:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8EAW5DK15MBQH140TTCT69Z": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Balear Tercera lig tabanı, veri az",
-   "home": "Andratx",
-   "away": "Arenal",
-   "startsAt": "2026-11-29T11:15:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M87QBYC8RF9BBTJ3XZHF1MD1": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Rukh rezervi genç kadro, Ukrayna 3. lig tabanı, veri az",
-   "home": "Rukh Lviv",
-   "away": "FC Vilkhivtsi",
-   "startsAt": "2026-11-29T11:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8BYZQFNWQG6CZ0GT06RF9WB": {
+  "01M8GNF4MC9HXXMB3C933DCJXH": {
    "sport": "football",
    "lam": 3.4,
-   "note": "Singapur ligi çok gollü, Tampines güçlü taraf, veri az",
-   "home": "Tampines",
-   "away": "FC Jurong",
-   "startsAt": "2026-11-29T11:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "note": "Kadın DK play-off; İngiltere 6-1 ve 3-0 kazandı",
+   "home": "Ukraine W",
+   "away": "England W",
+   "startsAt": "2026-12-01T17:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8CMYZ4PZ4XKN8EFCED6EN58": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Tayland 2. lig tabanı, veri az",
-   "home": "Muang Loei",
-   "away": "Satun FC",
-   "startsAt": "2026-11-29T11:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8E9QCXM9151F5MCA4ZPF8QB": {
+  "01M8KFGKMWATCXNG39391T53VH": {
    "sport": "football",
    "lam": 2.6,
-   "note": "Tercera lig tabanı, veri az",
-   "home": "Jerez CF",
-   "away": "Llerenense",
-   "startsAt": "2026-11-29T11:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "note": "Kadın DK play-off; son maçlar 3-2 ve 1-0",
+   "home": "Poland W",
+   "away": "Ireland W",
+   "startsAt": "2026-12-01T17:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M88N9NTB3TBY2MGQYX5QXEMN": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Hırvat 2. lig tabanı, veri az",
-   "home": "Cibalia",
-   "away": "Opatija",
-   "startsAt": "2026-11-29T11:45:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M874DX3Z57M55XYWW2FG8XZC": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "Macar alt lig tabanı, veri az",
-   "home": "Karcagi",
-   "away": "Nagykanizsa",
-   "startsAt": "2026-11-29T12:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8BYZQFN2TWHGMWXMANVFHQ2": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Borneo üst sıralarda güçlü, Persik zayıf form; son maç 1-0, güç farkı var",
-   "home": "Borneo",
-   "away": "Persik Kediri",
-   "startsAt": "2026-11-29T12:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4P5EXW84DHJ63MGWWW": {
+  "01M8KFGKMWV5D1M734QQ91AZED": {
    "sport": "football",
    "lam": 2.6,
-   "note": "Tayland 2. lig orta düzey iki takım, son maç 1-1; lig tabanına yakın",
-   "home": "Pattaya United",
-   "away": "Nong Bua Pitchaya",
-   "startsAt": "2026-11-29T12:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "note": "Kadın DK play-off; son karşılaşma 4-1, dengeli eşleşme",
+   "home": "Portugal W",
+   "away": "Iceland W",
+   "startsAt": "2026-12-01T17:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8DY22ZWT4AHN3W7YGZVMERP": {
-   "sport": "football",
-   "lam": 2,
-   "note": "Kenya ligi düşük gollü; son iki maç 0-0 ve 1-0, Ulinzi zayıf hücum",
-   "home": "Shabana",
-   "away": "Ulinzi Stars",
-   "startsAt": "2026-11-29T12:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M89CCJS7EM031AEQHE4DYKAG": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Kıbrıs 2. lig, Doxa son eşleşmeyi 2-0 kazandı; dengeli orta tempo",
-   "home": "Doxa",
-   "away": "Digenis Akritas",
-   "startsAt": "2026-11-29T12:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8EG0KMYV9XJK8M72X0MS87G": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Ankaragücü grubun güçlüsü, son eşleşme 3-2; ev sahibi favori",
-   "home": "Ankaragucu",
-   "away": "Beyoglu Yeni Carsi",
-   "startsAt": "2026-11-29T12:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PDTNKJPZTW5TDYQ7V": {
+  "01M8GNF4MCJV45VSZVBFNCB6RY": {
    "sport": "football",
    "lam": 2.9,
-   "note": "BAE alt ligi genelde gollü; güncel veri az, tabana yakın",
-   "home": "Al Urooba",
-   "away": "Al Bataeh",
-   "startsAt": "2026-11-29T12:40:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "note": "Romanya kupası; FCSB favori, ligde 1-0",
+   "home": "FCSB",
+   "away": "Csikszereda M. Ciuc",
+   "startsAt": "2026-12-01T18:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8DZGJ9P7W9P7R6V9SPRZDW6": {
-   "sport": "football",
-   "lam": 2.1,
-   "note": "Kenya derbisi temkinli geçer, son maç 1-0; düşük gol beklentisi",
-   "home": "Leopards",
-   "away": "Tusker",
-   "startsAt": "2026-11-29T13:15:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8462A8CJCPFTEDBMW445D3H": {
+  "01M8GNF4MCPQC09GJVX9Q07K11": {
    "sport": "football",
    "lam": 2.5,
-   "note": "Serie D dengeli eşleşme, son eşleşmeler 0-2 ve 2-2",
-   "home": "Trastevere Calcio",
-   "away": "Latte Dolce",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "note": "Romanya kupası; alt lig ev sahibi, eski maç 1-0",
+   "home": "FC Bihor",
+   "away": "FC Arges",
+   "startsAt": "2026-12-01T18:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8CMYZ4P34E9BR34F367ZBX3": {
+  "01M8GNF4MCW5KFCXMV0P3JQG97": {
    "sport": "football",
-   "lam": 2.5,
-   "note": "Serie D orta sıra takımlar; veri az, taban değer",
-   "home": "Vigor Lamezia",
-   "away": "Modica",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "lam": 2.6,
+   "note": "Romanya kupası alt lig eşleşmesi; veri az",
+   "home": "Corona Brasov",
+   "away": "Gloria Bistrita",
+   "startsAt": "2026-12-01T18:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8CMYZ4P72M1HB9K0F0N4RZE": {
+  "01M8JA3NX8E9MZCD6WR5XEWG4W": {
+   "sport": "football",
+   "lam": 3,
+   "note": "İsrail ligi; M. Tel Aviv son maçlarda 4-1 ve 3-1 kazandı",
+   "home": "Kiryat Shmona",
+   "away": "Maccabi Tel Aviv",
+   "startsAt": "2026-12-01T18:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8KFGKMWPRJJ66W3V7TD2MPB": {
+   "sport": "football",
+   "lam": 2.4,
+   "note": "Kadın DK play-off; dengeli ve gergin eşleşme",
+   "home": "Switzerland W",
+   "away": "Austria W",
+   "startsAt": "2026-12-01T18:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8AACPM3210N7ZKVWNTPDD0M": {
+   "sport": "football",
+   "lam": 3.1,
+   "note": "Danimarka kupası; alt lig ev sahibi, güç farkı büyük",
+   "home": "Nykobing",
+   "away": "Brondby",
+   "startsAt": "2026-12-01T19:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
+  },
+  "01M8KFGKMW80QQPAWAX0W9Q4NF": {
    "sport": "football",
    "lam": 2.7,
-   "note": "Puglia derbisi, son eşleşme 4-3 bitti; iki takım da gol buluyor",
-   "home": "Manfredonia",
-   "away": "Martina Calcio",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "note": "Kadın DK play-off; İsveç belirgin güçlü",
+   "home": "Scotland W",
+   "away": "Sweden W",
+   "startsAt": "2026-12-01T19:25:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8CMYZ4PD0HBCDWWDMSJ9JPG": {
+  "01M77CJP96HA5XJYN9GR6NWTXB": {
    "sport": "football",
-   "lam": 2.8,
-   "note": "Sarnese gollü formda 5-2 ve 2-0 galibiyetler; Albalonga dalgalı",
-   "home": "Sarnese",
-   "away": "Albalonga",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
+   "lam": 3,
+   "note": "Almanya kupası; Bundesliga ekibi alt lig rakibine karşı",
+   "home": "B. Monchengladbach",
+   "away": "Darmstadt",
+   "startsAt": "2026-12-01T19:45:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8CMYZ4PGYC3K7TEH48TN61H": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Sicilya derbisi, son iki eşleşme 1-1; temkinli maç bekleniyor",
-   "home": "USD Ragusa",
-   "away": "Enna",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PHSC2VPKD9K3P8Q0A": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Orta sıra eşleşme; Gladiator beraberlik serisinde",
-   "home": "Gladiator",
-   "away": "Ischia",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PKVJJ49C2PEQJGDQY": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Anzio daha iyi formda ve sırada; Venafro düşük puanlı",
-   "home": "Venafro",
-   "away": "Anzio Calcio 1924",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PNP5H45WQG3RZPCP0": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Anagni gollü galibiyetler 4-0 ve 3-1; Lodigiani yenilgilerle zayıf",
-   "home": "Citta di Anagni",
-   "away": "Atl. Lodigiani",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PP6BB8HJ07VATX470": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Budoni zayıf sezon geçiriyor, Unipomezia orta sıra; taban",
-   "home": "Budoni",
-   "away": "Unipomezia",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PP7Q5SDQ1NT4ZS0YB": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Paganese yeni grupta, Aranova orta sıra; sınırlı veri",
-   "home": "Paganese",
-   "away": "Aranova",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PR9K4ME35DGVTMPND": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Yeni çıkan Pietralunga az gollü, Ancona favori ama verimsiz",
-   "home": "Pietralunga",
-   "away": "Ancona",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PT0TNVKDWWF6PE2CN": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Abruzzo derbisi, son maçlar 2-2 ve kupada 3-1",
-   "home": "L Aquila",
-   "away": "Giulianova",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PT7E5G92QANY5WA2W": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Güncel form verisi yok; Serie D tabanı, veri az",
-   "home": "Sasso Marconi",
-   "away": "Grassina",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PY1J6D1AZSRPG8MKT": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Köklü iki kulüp; güncel veri az, tabana yakın",
-   "home": "Reggina",
-   "away": "Siracusa",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PYDG9VJ6HWYQBY2P5": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Follonica üst sıralarda, Progresso son sırada 3 puanla; güç farkı",
-   "home": "Follonica Gavorrano",
-   "away": "SCD Progresso",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DKF4177AVAQFV2NHK80S4N": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Piemonte eşleşmesi; veri az, taban değer",
-   "home": "Bra",
-   "away": "Valenzana",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DKF417GXJD0FMQA4HB3HCQ": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Melfi alt sıralarda zayıf savunma; Gravina orta sıra ev sahibi",
-   "home": "Gravina",
-   "away": "Melfi",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DKF417K7K0X3P2XGXTNHK5": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Virtus Verona beraberlikler, Palazzolo orta sıra; dengeli",
-   "home": "Virtus Verona",
-   "away": "Pro Palazzolo",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DKF417WBED0K68YN6B4VZM": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Siena kupada 3-0 kazandı ama 0-4 yenilgi aldı; Flaminia iyi sırada",
-   "home": "Flaminia",
-   "away": "Siena",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DQGJR20W7WRFN4ZAFNR55Y": {
-   "sport": "football",
-   "lam": 2.3,
-   "note": "Termoli son maçlarda 1-1 ve 0-0; Montecchio da berabere eğilimli",
-   "home": "Montecchio Gallo",
-   "away": "Termoli",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DQGJR2GVJSFTH0ZR49RJQP": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Casatese üst sıralarda, Pontedera 0-3 yenilgilerle zayıf",
-   "home": "USD Casatese",
-   "away": "Pontedera",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8ER3W65PF0XWE87CAW31XDC": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Oltrepo dipte 4 puanla, Correggese orta sıra; ev sahibi avantajlı",
-   "home": "Correggese",
-   "away": "Oltrepo",
-   "startsAt": "2026-11-29T13:30:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M874DX3Z5Z9CFFZ6PJJE3QSN": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "DVTK güçlü kadro, Csakvar düşme hattında; güç farkı belirgin",
-   "home": "Csakvari",
-   "away": "DVTK",
-   "startsAt": "2026-11-29T14:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M89KD5TXYRVRHYV8NCYK2F7F": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Gozzano savunması zayıf 1-4 yenilgi, Sestri Levante üst sıralarda",
-   "home": "Gozzano",
-   "away": "Sestri Levante",
-   "startsAt": "2026-11-29T14:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PCCPENKHTA3SV5H3F": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Ossese ligde ilk sezonunda, Sardinya derbisi; dengeli ve temkinli maç, veri az",
-   "home": "Ossese",
-   "away": "Sarrabus Ogliastra",
-   "startsAt": "2026-11-29T14:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PFWXX3YQCSQY70VR5": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "Biellese üst sıralarda ve gollü, Fezzanese alt sıralarda ve zayıf",
-   "home": "AS Biellese",
-   "away": "Fezzanese",
-   "startsAt": "2026-11-29T14:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PH1G35N14NWJB7GVD": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Avola zirve yarışında ve form iyi, Milazzo orta sıra; Sicilya derbisi",
-   "home": "Calcio Avola",
-   "away": "Milazzo",
-   "startsAt": "2026-11-29T14:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PMVFT3BW1KYKN7ETB": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Vigor Senigallia gollü maçlar oynuyor ve üst sıralarda, Maceratese verisi az",
-   "home": "Maceratese",
-   "away": "Vigor Senigallia",
-   "startsAt": "2026-11-29T14:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PSV3NHKTP2Y8ZD5EZ": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Alessandria lider ve hücumu etkili, Ligorna ilk dörtte; dengeli taban",
-   "home": "Ligorna",
-   "away": "Alessandria",
-   "startsAt": "2026-11-29T14:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PXTNH99RSGEK1DVZ8": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Brindisi ev sahibi, Palmese yönetim krizinde ve zayıf; ev sahibi avantajı",
-   "home": "Brindisi",
-   "away": "Palmese 1914",
-   "startsAt": "2026-11-29T14:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8CMYZ4PYRWYZNXY567RSHF7": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Sanremese evde formda, Lascaris sıkı savunma oynuyor; taban civarı",
-   "home": "Sanremese",
-   "away": "Lascaris",
-   "startsAt": "2026-11-29T14:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DKF417DTBVWAWPRK7H6B55": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Igea Virtus ve PraiaTortora orta sıra; güncel veri az, tabana yakın",
-   "home": "Igea Virtus",
-   "away": "Digiesse PraiaTortora",
-   "startsAt": "2026-11-29T14:00:00.000Z",
-   "at": "2026-11-27T22:23:18.992Z"
-  },
-  "01M8DKF417FWZATMDVQ5SWWEV4": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Turris ile Nocerina Kampanya derbisi; gergin ve az gollü maç beklentisi",
-   "home": "Turris",
-   "away": "Nocerina",
-   "startsAt": "2026-11-29T14:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M823DVJCRCTABZZPAXR6G5ZE": {
-   "sport": "football",
-   "lam": 2.9,
-   "note": "Üst lig zirve maçı; iki takım da hücumcu, Midtjylland Avrupa yorgunluğu taşıyor",
-   "home": "FC Copenhagen",
-   "away": "Midtjylland",
-   "startsAt": "2026-11-29T15:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8957HGAEMGX61N3JH7MGYM3": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Son maçlar yakın skorlu; genç rakip gol açar",
-   "home": "Rayo Majadahonda",
-   "away": "Real Madrid B",
-   "startsAt": "2026-11-29T15:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M89KD5TX0X5NK3T63RW5XV5C": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Vitoria B genç ve değişken, Paredes orta sıra; Liga 3 tabanı",
-   "home": "Vitoria Guimaraes B",
-   "away": "Paredes",
-   "startsAt": "2026-11-29T15:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M89KD5TXJ6QZPN92RGY6F4MX": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Mafra ilk dörtte ve deplasmanda güçlü, Sernache yeni çıkan; temkinli maç",
-   "home": "Vitoria Sernache",
-   "away": "Mafra",
-   "startsAt": "2026-11-29T15:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M89KD5TXJ9SY4D86D07GJ922": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Sao Joao de Ver son maçında yenildi, Leca orta sıra; az gollü lig",
-   "home": "Sao Joao Ver",
-   "away": "Leca",
-   "startsAt": "2026-11-29T15:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M89KD5TXX91Y1VHNZNEQGMXM": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Belenenses hafif favori, son karşılaşma 1-2 bitti; Liga 3 düşük gol tabanı",
-   "home": "Caldas",
-   "away": "Os Belenenses",
-   "startsAt": "2026-11-29T15:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8ER3W65EMQG4DW2D7JT88HY": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Puglia derbisi; son iki maç 3-0 ve 1-0 bitti, temkinli oyun beklenir",
-   "home": "Virtus Francavilla",
-   "away": "A.C.D. Nardo",
-   "startsAt": "2026-11-29T15:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CMYZ4P9JVZFMZKNKG15FER": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Guijuelo üst sıralarda ve son karşılaşmada 4-0 kazandı, Leonesa B zayıf",
-   "home": "Guijuelo",
-   "away": "Leonesa B",
-   "startsAt": "2026-11-29T15:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M84JV4GK4C3AMHHQ5A2CZJMX": {
-   "sport": "football",
-   "lam": 2.2,
-   "note": "Konfederasyon Kupası grup açılışı; Sfaxien evde favori, Afrika kupası düşük gol",
-   "home": "CS Sfaxien",
-   "away": "Black Bulls",
-   "startsAt": "2026-11-29T16:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8957HGAVPTX7WXHMZ1CNQYN": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Önceki karşılaşmalar 1-0 ve 0-0; güncel veri az",
-   "home": "Karlovac",
-   "away": "Kustosija",
-   "startsAt": "2026-11-29T16:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M89KD5TX4YQCVN5883YPXSPF": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Covilha son karşılaşmada 2-0 kazandı, Santarem formsuz; Liga 3 tabanı",
-   "home": "Santarem",
-   "away": "Covilha",
-   "startsAt": "2026-11-29T16:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CMYZ4P95S72QT0VQ9ZNJEW": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Bisceglie dördüncü sırada, Andria orta sıra; Puglia derbisi, dengeli",
-   "home": "Fidelis Andria",
-   "away": "Bisceglie",
-   "startsAt": "2026-11-29T16:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8E95CYN054TM2BS3T44WB2F": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "İki rezerv takım karşı karşıya, savunmalar zayıf; güncel veri az",
-   "home": "Aguilas FC B",
-   "away": "FC Cartagena SAD B",
-   "startsAt": "2026-11-29T16:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8E95CYN821XZWMYKP3BAJQM": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Varea son karşılaşmada 2-1 kazandı ve formda, Vianes orta sıra",
-   "home": "Vianes",
-   "away": "Varea",
-   "startsAt": "2026-11-29T16:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8E95CYNB6W2R53EY674AFJV": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Murcia bölgesel ligi tabanı, veri az",
-   "home": "Cotillas CD",
-   "away": "Santomera",
-   "startsAt": "2026-11-29T16:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8E9QCXMVA3JHYXEG4VKAQD1": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Murcia bölgesel ligi tabanı, veri az",
-   "home": "Molinense",
-   "away": "UD Los Garres",
-   "startsAt": "2026-11-29T16:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8EA5WBHTYPSPB7GDA9HAH55": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Izarra güçlü ev sahibi, Doneztebe mütevazı; veri az",
-   "home": "Izarra",
-   "away": "Doneztebe FT",
-   "startsAt": "2026-11-29T16:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M874DX3Z9ENGYMVWG6F39XWG": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Bosna ligi üst sıra maçı, temkinli oyun beklenir; veri az",
-   "home": "Borac Banja Luka",
-   "away": "FK Sarajevo",
-   "startsAt": "2026-11-29T16:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CMYZ4P6SGRR4NYR6S1562V": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Asturias bölgesel ligi tabanı, veri az",
-   "home": "Caudal Deportivo",
-   "away": "EI San Martin",
-   "startsAt": "2026-11-29T16:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8E95CYNP0B5V1QSFDKW9FJ9": {
-   "sport": "football",
-   "lam": 2.5,
-   "note": "Kastilya La Mancha ligi, tabana yakın, veri az",
-   "home": "Villarrobledo",
-   "away": "Illescas",
-   "startsAt": "2026-11-29T16:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8E9QCXMW25G7FY61V9SM7MM": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Murcia bölgesel ligi tabanı, veri az",
-   "home": "Bala Azul",
-   "away": "Bullas Deportivo",
-   "startsAt": "2026-11-29T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8957HGAPH3TVV439K8Y4BY6": {
-   "sport": "football",
-   "lam": 2.4,
-   "note": "Egnatia üst sıra takımı, Arnavutluk ligi az gollü; veri az",
-   "home": "Egnatia",
-   "away": "AF Elbasani",
-   "startsAt": "2026-11-29T17:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8DX4NKBE5M2KN5CCYHWGYJ7": {
+  "01M8M8N369DY0WCNXF81YM0ZZF": {
    "sport": "basketball",
-   "lam": 228,
+   "lam": 232,
    "sd": 18,
-   "note": "G League tempolu, son karşılaşma 115-108 bitti",
-   "home": "Delaware Blue Coats",
-   "away": "Raptors 905",
-   "startsAt": "2026-11-27T23:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
+   "note": "G League tempolu; Remix son maçlarda 133 ve 137 attı",
+   "home": "Coachella Valley Lakers",
+   "away": "Rip City Remix",
+   "startsAt": "2026-11-29T23:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8C5PKN6BKNRX5EEQVBABC84": {
+  "01M8KQAEM6BSEG3SXVR104MFQF": {
    "sport": "basketball",
-   "lam": 132,
-   "sd": 16,
-   "note": "Union Florida vasat sezon, Arjantin kadın ligi düşük skor",
-   "home": "Union Florida W",
-   "away": "Avellaneda W",
-   "startsAt": "2026-11-27T23:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
+   "lam": 125,
+   "sd": 15,
+   "note": "Arjantin kadın ligi düşük skorlu; son maç 53-35",
+   "home": "Velez Sarsfield W",
+   "away": "Penarol W",
+   "startsAt": "2026-11-29T23:30:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8ECW5C42V1ZQ6VSCWJ8F8DZ": {
+  "01M8M1C5P12N9N1DY0P3WB8WK2": {
    "sport": "basketball",
-   "lam": 150,
-   "sd": 18,
-   "note": "Venezuela çok daha güçlü, farklı skor beklenir",
-   "home": "Barbados",
-   "away": "Venezuela",
-   "startsAt": "2026-11-27T23:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CWK9P96SJZX4WZ6TMKR9C0": {
-   "sport": "basketball",
-   "lam": 128,
-   "sd": 16,
-   "note": "Houston yavaş tempo ve sert savunma, geçen maç 78-45",
-   "home": "Houston",
-   "away": "Oakland",
-   "startsAt": "2026-11-28T00:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CWK9P9MQFKDZX1KZVA0FYD": {
-   "sport": "basketball",
-   "lam": 145,
-   "sd": 16,
-   "note": "Son maç 75-60, iki takım da orta tempolu",
-   "home": "Mississippi St.",
-   "away": "Penn State",
-   "startsAt": "2026-11-28T00:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8D57C6BTPWT4ZRSWEH8WQA4": {
-   "sport": "basketball",
-   "lam": 142,
-   "sd": 16,
-   "note": "Son karşılaşma 85-60, Northwestern ev sahibi favori",
-   "home": "Northwestern",
-   "away": "Northeastern",
-   "startsAt": "2026-11-28T01:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8D5R8SC3RY92NGZSS4SYX53": {
-   "sport": "basketball",
-   "lam": 148,
-   "sd": 16,
-   "note": "Palouse derbisi, son maçlar 84-59 ve 90-67",
-   "home": "Washington State",
-   "away": "Idaho",
-   "startsAt": "2026-11-28T01:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8D5R8SC573ERBZW48A7CZ53": {
-   "sport": "basketball",
-   "lam": 142,
-   "sd": 16,
-   "note": "Lig tabanı orta seviye, veri az",
-   "home": "Oral Roberts",
-   "away": "Missouri State",
-   "startsAt": "2026-11-28T01:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8D5R8SCAKHY7949TN6WCKCE": {
-   "sport": "basketball",
-   "lam": 140,
-   "sd": 16,
-   "note": "Big West tabanı, veri az",
-   "home": "UC Davis",
-   "away": "Pacific",
-   "startsAt": "2026-11-28T01:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8EGRH0PBPJ3AHNW4DMVWZE4": {
-   "sport": "basketball",
-   "lam": 150,
-   "sd": 18,
-   "note": "Nicaragua evinde, güç dengesi yakın, veri az",
-   "home": "Nicaragua",
-   "away": "Guyana",
-   "startsAt": "2026-11-28T01:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8E88HNT4X1D47GG4N6P5X3Y": {
-   "sport": "basketball",
-   "lam": 165,
-   "sd": 17,
-   "note": "Alabama ülkenin en hızlı tempolu hücumlarından, Miami güçlü",
-   "home": "Alabama",
-   "away": "Miami (FL)",
-   "startsAt": "2026-11-28T01:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8D72Q20DVSVMPKT5PZC8FQS": {
-   "sport": "basketball",
-   "lam": 150,
-   "sd": 16,
-   "note": "Kentucky ev sahibi favori, orta-yüksek tempo",
-   "home": "Kentucky",
-   "away": "Wichita State",
-   "startsAt": "2026-11-28T02:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8E6T3K43VFC0VHKWDB3ADRJ": {
-   "sport": "basketball",
-   "lam": 142,
-   "sd": 16,
-   "note": "Tennessee savunması sert, son maçlar 77-55 ve 83-62",
-   "home": "Louisville",
-   "away": "Tennessee",
-   "startsAt": "2026-11-28T02:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8D5R8SCMV3TXF78WFX9XAMM": {
-   "sport": "basketball",
-   "lam": 142,
-   "sd": 16,
-   "note": "Omaha ev sahibi, orta seviye eşleşme",
-   "home": "Nebraska O.",
-   "away": "Jacksonville State",
-   "startsAt": "2026-11-28T03:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8EP6FQ91K6T3BFDKZADQBZR": {
-   "sport": "basketball",
-   "lam": 150,
-   "sd": 16,
-   "note": "Gonzaga hücum gücü yüksek, geçen maç 90-63",
-   "home": "Gonzaga",
-   "away": "Creighton",
-   "startsAt": "2026-11-28T04:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8EMF4E0PNA4CFTM344YQDHE": {
-   "sport": "basketball",
-   "lam": 138,
-   "sd": 16,
-   "note": "San Diego State savunma takımı, veri az",
-   "home": "Texas Tech",
-   "away": "San Diego State",
-   "startsAt": "2026-11-28T04:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8E5WWP09VRR4KB18JQEPDZT": {
-   "sport": "basketball",
-   "lam": 128,
-   "sd": 16,
-   "note": "Kore kadın ligi düşük skorlu, veri az",
+   "lam": 130,
+   "sd": 15,
+   "note": "WKBL düşük skorlu; son maçlar 63-61 ve 75-51",
    "home": "Woori WON W",
-   "away": "Hana Bank W",
-   "startsAt": "2026-11-28T07:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
+   "away": "S-Birds W",
+   "startsAt": "2026-11-30T10:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8ECW5C4DQEE63Y96ACWYMZ8": {
-   "sport": "basketball",
-   "lam": 150,
-   "sd": 16,
-   "note": "Wuhan açılışta 79-73 kazandı, lig tabanı",
-   "home": "Wuhan W",
-   "away": "Hebei W",
-   "startsAt": "2026-11-28T11:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8ECW5C4TAE8N7M4KESN02KM": {
-   "sport": "basketball",
-   "lam": 148,
-   "sd": 16,
-   "note": "Shanghai açılışta 74-73 kazandı, sıkı maçlar",
-   "home": "Shanxi Xing Rui W",
-   "away": "Shanghai W",
-   "startsAt": "2026-11-28T11:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8EEQ12WYKTRRG4PGAVWV0CC": {
-   "sport": "basketball",
-   "lam": 148,
-   "sd": 16,
-   "note": "Sichuan son şampiyon, veri az",
-   "home": "Sichuan W",
-   "away": "Jiangsu Phoenix W",
-   "startsAt": "2026-11-28T11:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CB8PF0H57PQB6K2XBG5N5E": {
-   "sport": "basketball",
-   "lam": 150,
-   "sd": 16,
-   "note": "PeKa üst üste şampiyon, Espoo üst sıra takımı",
-   "home": "Espoo Team W",
-   "away": "PeKa W",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CEYFD8AX1H4KCX8WJN0MAY": {
-   "sport": "basketball",
-   "lam": 145,
-   "sd": 16,
-   "note": "Jelenia Gora 0-4 ve ağır yenilgiler, Widzew 2-2",
-   "home": "Jelenia Gora W",
-   "away": "Widzew Lodz W",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8D72Q20YE4G4053C4A6R593": {
+  "01M8M1C5P1M38FR4AXE3DP3ERQ": {
    "sport": "basketball",
    "lam": 160,
-   "sd": 17,
-   "note": "Kamza ligin üst sırasında, veri az",
-   "home": "PBC Flamurtari",
-   "away": "Kamza Basket",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
+   "sd": 18,
+   "note": "FIBA Asya ön eleme; Sri Lanka çok sayı yiyor",
+   "home": "Sri Lanka",
+   "away": "Kuwait",
+   "startsAt": "2026-11-30T12:00:00.000Z",
+   "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8EMF4E09BG85KNBAHP4305R": {
+  "01M8KTF969VMW1ASWQ0KWX071C": {
    "sport": "basketball",
-   "lam": 162,
-   "sd": 17,
-   "note": "İki takım da maç başı 160 civarı toplam, son maç 111-82",
-   "home": "Omis",
-   "away": "Mladost",
-   "startsAt": "2026-11-28T15:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CB8PF0QC5M72XQ2DQV59V7": {
-   "sport": "basketball",
-   "lam": 140,
+   "lam": 135,
    "sd": 16,
-   "note": "Leicester güçlü, Cardiff zayıf, son maçlar 70-66 ve 86-40",
-   "home": "Leicester Riders W",
-   "away": "Cardiff Met Archers W",
-   "startsAt": "2026-11-28T15:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
+   "note": "Türkiye kadın ligi; veri az, lig ortalaması",
+   "home": "Emlak Konut Gelisim 2 W",
+   "away": "Konya Basket W",
+   "startsAt": "2026-11-30T15:00:00.000Z",
+   "at": "2026-11-29T22:33:09.030Z"
   },
-  "01M8CB8PF0J5RTVF3VR1JVV3S0": {
-   "sport": "basketball",
-   "lam": 140,
-   "sd": 16,
-   "note": "Lig tabanı, veri az",
-   "home": "Leganes W",
-   "away": "Celta W",
-   "startsAt": "2026-11-28T15:45:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CEYFD82H26D8TB5A87QYFH": {
+  "01M8M8N3691PNVRS83XDYVRVEF": {
    "sport": "basketball",
    "lam": 155,
    "sd": 17,
-   "note": "Son karşılaşmalar 103-102 ve 84-64, yüksek skor eğilimi",
-   "home": "Essex Rebels W",
-   "away": "Sheffield Hatters W",
-   "startsAt": "2026-11-28T16:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
+   "note": "FIBA Asya ön eleme; veri az, lig ortalaması",
+   "home": "Kazakhstan",
+   "away": "United Arab Emirates",
+   "startsAt": "2026-11-30T15:00:00.000Z",
+   "at": "2026-11-29T22:33:09.030Z"
   },
-  "01M8CFC646Z1Q8835AGPABFJ2Q": {
-   "sport": "basketball",
-   "lam": 142,
-   "sd": 16,
-   "note": "Girona üst sıra takımı, veri az",
-   "home": "Uni Girona W",
-   "away": "Gernika Bizkaia W",
-   "startsAt": "2026-11-28T16:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8E5WWP0F83TQQDS0MYNB3EW": {
-   "sport": "basketball",
-   "lam": 160,
-   "sd": 17,
-   "note": "İki takım da sezona yenilgisiz başladı, veri az",
-   "home": "Mistelbach",
-   "away": "Raiders Tirol",
-   "startsAt": "2026-11-28T16:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CEYFD8HR9AKAX889ND45C6": {
-   "sport": "basketball",
-   "lam": 145,
-   "note": "Alman kadın ligi tabanı, veri az",
-   "home": "Alba Berlin W",
-   "away": "TK Hannover W",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CFC64641KYZBWAW8BDFEF9": {
-   "sport": "basketball",
-   "lam": 130,
-   "note": "İtalya kadın A2 tabanı, veri az",
-   "home": "Cagliari W",
-   "away": "Itas Alperia Bolzano W",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CFC64670JQR8FHK0NE8AJK": {
+  "01M8JVHHPVY3PH3E5J9Q4M289T": {
    "sport": "basketball",
    "lam": 135,
-   "note": "Schio güçlü favori, A1 tabanı, veri az",
-   "home": "Libertas Livorno W",
-   "away": "Schio W",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
+   "sd": 15,
+   "note": "Türkiye kadın ligi; son maçlar 70-67, 68-59, 68-65",
+   "home": "Fenerbahce 2 W",
+   "away": "Burhaniye W",
+   "startsAt": "2026-11-30T15:30:00.000Z",
+   "at": "2026-11-29T22:33:09.030Z"
   },
-  "01M8CG54BPAG1ZFPNED7383ZT5": {
+  "01M8HP5W6HJ7E04M3X4PM26WD4": {
    "sport": "basketball",
-   "lam": 140,
-   "note": "Avenida güçlü ev sahibi, veri az",
-   "home": "Perfumerias Avenida W",
-   "away": "Ferrol W",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CG54BPV6V45F2ACS6VA6AD": {
-   "sport": "basketball",
-   "lam": 132,
-   "note": "İtalya kadın A2 tabanı, veri az",
-   "home": "Trieste W",
-   "away": "Milano Basket Stars W",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CWK9P9JGPE4V8EKR2N7C0B": {
-   "sport": "basketball",
-   "lam": 140,
-   "note": "Slovakya kadın ligi tabanı, veri az",
-   "home": "MBK Ruzomberok W",
-   "away": "Ivanka pri Dunaji W",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8D57C6BXAN0HNSQEVE11G1A": {
-   "sport": "basketball",
-   "lam": 148,
-   "note": "Polonya kadın ligi tabanı, veri az",
-   "home": "Sosnowiec W",
-   "away": "Wisla Krakow W",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8D72Q20AXQV9QMQS2CMW27D": {
-   "sport": "basketball",
-   "lam": 142,
+   "lam": 145,
    "sd": 16,
-   "note": "ETO üst sıra takımı, Vasas zayıf ve sık fark yiyor, kadın ligi tabanı",
-   "home": "Vasas Csata W",
-   "away": "ETO Basket W",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
+   "note": "İsrail kadın ligi; veri az, lig ortalaması",
+   "home": "Hapoel Petah Tikva W",
+   "away": "Maccabi Haifa W",
+   "startsAt": "2026-11-30T17:00:00.000Z",
+   "at": "2026-11-29T22:33:09.030Z"
   },
-  "01M8E5WWP0BN073SP2HMFDNCR6": {
+  "01M8JD5504VV3MS46VQ19DV5NH": {
    "sport": "basketball",
-   "lam": 162,
+   "lam": 172,
    "sd": 17,
-   "note": "Ballers geçen ay 110 sayı attı, Mattersburg dengeli maçlar oynuyor",
-   "home": "Mattersburg",
-   "away": "Upper Austrian Ballers",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
+   "note": "Karadağ ligi; son maçlar 106-111 ve 93-89, yüksek skor",
+   "home": "Primorje",
+   "away": "Sutjeska",
+   "startsAt": "2026-11-30T17:00:00.000Z",
+   "at": "2026-11-29T22:33:09.030Z"
   },
-  "01M8E5WWP0DKX3YRGRWW7JFA0H": {
+  "01M8JVHHPV3AC8CZABRJTB4VBX": {
    "sport": "basketball",
-   "lam": 165,
-   "sd": 17,
-   "note": "Radenthein hücum maçlarında 113-110 gibi skorlar, Steiermark savunması zayıf",
-   "home": "Radenthein",
-   "away": "Steiermark",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
+   "lam": 150,
+   "sd": 16,
+   "note": "İsrail kadın ligi; son maçlar 86-76, 67-56, 85-68",
+   "home": "Maccabi Ramat Gan W",
+   "away": "Maccabi Ashdod W",
+   "startsAt": "2026-11-30T17:00:00.000Z",
+   "at": "2026-11-29T22:33:09.030Z"
   },
-  "01M8E771Q2HXCDB8EJ7936TJC1": {
+  "01M8M8N369JQM9K8W5X75Y6629": {
    "sport": "basketball",
    "lam": 160,
    "sd": 18,
-   "note": "Son eşleşmelerde 98-55 ve 110-75 gibi tek taraflı skorlar",
-   "home": "Celovec",
-   "away": "Vienna United",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
+   "note": "FIBA Asya ön eleme; Filistin yüksek skorlu oynuyor",
+   "home": "Palestine",
+   "away": "Bahrain",
+   "startsAt": "2026-11-30T18:00:00.000Z",
+   "at": "2026-11-29T22:33:09.030Z"
   },
-  "01M8ECW5C4C4NXVP4WQZ81E3NJ": {
+  "01M8M8N369QNY0SYBXQR2YJPCH": {
    "sport": "basketball",
-   "lam": 138,
-   "sd": 16,
-   "note": "Zadar kadın liginin güçlü tarafı, Medvescak orta sıra, düşük tempolu lig",
-   "home": "Zadar W",
-   "away": "Medvescak W",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
+   "lam": 225,
+   "sd": 18,
+   "note": "G League; son maçlar 121-115, 112-103, 117-95",
+   "home": "College Park Skyhawks",
+   "away": "Maine Celtics",
+   "startsAt": "2026-12-01T00:00:00.000Z",
+   "at": "2026-11-29T22:33:09.030Z"
   },
-  "01M8ECW5C4PQBA90171RVVBXW3": {
+  "01M8M8N3692M9FZZVXARX4XV11": {
    "sport": "basketball",
-   "lam": 140,
-   "sd": 16,
-   "note": "Pozega önceki maçta 93-70 kazandı, Rijeka orta alt sıra, veri az",
-   "home": "FSV Rijeka W",
-   "away": "Plamen Pozega W",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
+   "lam": 238,
+   "sd": 18,
+   "note": "G League; son maçlar 130-125 ve 136-120, tempolu",
+   "home": "Rio Grande Valley Vipers",
+   "away": "Memphis Hustle",
+   "startsAt": "2026-12-01T01:00:00.000Z",
+   "at": "2026-11-29T22:33:09.030Z"
   },
-  "01M8EX9ACGSB20K481BQC9XP98": {
+  "01M8BCM8N80AEVTMADMQ8RBP9Q": {
    "sport": "basketball",
-   "lam": 146,
+   "lam": 165,
    "sd": 17,
-   "note": "Doruk geçen sezon maç başı 64 atıp 79 yedi, Egospor 71-71 dengeli",
-   "home": "Gungoren Doruk",
-   "away": "Egospor",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
+   "note": "Litvanya 2. lig; son maçlar 78-72, 103-93, 89-71",
+   "home": "Zalgiris Kaunas 2",
+   "away": "Neptunas 2",
+   "startsAt": "2026-12-01T16:00:00.000Z",
+   "at": "2026-11-29T22:33:09.030Z"
   },
-  "01M8FG9W1D2P17ZD92RE6SHB2G": {
-   "sport": "basketball",
-   "lam": 150,
-   "sd": 17,
-   "note": "St. Thomas hücum ağırlıklı ve hızlı, Princeton orta tempo",
-   "home": "St. Thomas (Minn.)",
-   "away": "Princeton",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1DGG7BEYGM4M7H24NS": {
-   "sport": "basketball",
-   "lam": 132,
-   "sd": 16,
-   "note": "İki takım da savunma odaklı ve yavaş tempo, güncel veri az",
-   "home": "Seton Hall",
-   "away": "Siena",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1DR6RZT7J5ZBD57YY6": {
-   "sport": "basketball",
-   "lam": 150,
-   "sd": 17,
-   "note": "NC State hızlı tempo ve ev sahibi favori, Elon zayıf savunma, veri az",
-   "home": "NC State",
-   "away": "Elon",
-   "startsAt": "2026-11-28T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CWK9P9VA7HB8VHXTXSGYT2": {
-   "sport": "basketball",
-   "lam": 130,
-   "sd": 16,
-   "note": "Matelica güçlü kadro, A2 kadın ligi düşük skorlu",
-   "home": "Matelica W",
-   "away": "Empoli W",
-   "startsAt": "2026-11-28T17:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8E5WWP0Y41E7AZ29MKSWZYW": {
-   "sport": "basketball",
-   "lam": 160,
-   "sd": 17,
-   "note": "Timberwolves ligin güçlü takımı ve farklı kazanıyor",
-   "home": "Salzburg",
-   "away": "Vienna Timberwolves",
-   "startsAt": "2026-11-28T17:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CFC646B6QQMVT45HHDHAGX": {
-   "sport": "basketball",
-   "lam": 140,
-   "sd": 16,
-   "note": "Kraljevo geçen sezon finalist ve güçlü, Nibak orta sıra, veri az",
-   "home": "Nibak W",
-   "away": "ZKK Kraljevo W",
-   "startsAt": "2026-11-28T18:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CWK9P9VVAKNY6PTASZYTA7": {
-   "sport": "basketball",
-   "lam": 138,
-   "sd": 16,
-   "note": "Son eşleşmeler 73-76 ve 68-84, bir maç 61-41 düşük skorlu",
-   "home": "Den Helder W",
-   "away": "Leiden W",
-   "startsAt": "2026-11-28T18:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8ES352368ND1E3HFYHX4AJ4": {
-   "sport": "basketball",
-   "lam": 132,
-   "sd": 16,
-   "note": "GDRAR yeni yükselen takım, Esgueira üst seviye",
-   "home": "GDRAR W",
-   "away": "Esgueira W",
-   "startsAt": "2026-11-28T18:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1D35K7H20EBH3ZVD47": {
-   "sport": "basketball",
-   "lam": 136,
-   "sd": 16,
-   "note": "Northern Iowa çok yavaş tempo ve sert savunma, Robert Morris orta seviye",
-   "home": "Northern Iowa",
-   "away": "Robert Morris",
-   "startsAt": "2026-11-28T18:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1D65VHRT1C47346QWQ": {
-   "sport": "basketball",
-   "lam": 150,
-   "sd": 17,
-   "note": "Fort Wayne hızlı tempo ve bol üçlük, Wofford hücum ağırlıklı",
-   "home": "IPFW",
-   "away": "Wofford",
-   "startsAt": "2026-11-28T18:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CWK9P9HJ4EMWEWSP351HPP": {
-   "sport": "basketball",
-   "lam": 137,
-   "sd": 16,
-   "note": "Son eşleşme 71-66, iki takım alt yarıda savunma ağırlıklı",
-   "home": "Cadi La Seu W",
-   "away": "Araski W",
-   "startsAt": "2026-11-28T18:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CWK9P9R3B7P8DJH36PZ7SP": {
-   "sport": "basketball",
-   "lam": 144,
-   "sd": 16,
-   "note": "Son eşleşmeler 92-67, 82-70, 71-68, Estudiantes evinde güçlü",
-   "home": "Estudiantes W",
-   "away": "IDK Gipuzkoa W",
-   "startsAt": "2026-11-28T18:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CWK9P9YEZ6F69K41JR5B34": {
-   "sport": "basketball",
-   "lam": 132,
-   "sd": 16,
-   "note": "Son eşleşme 67-54, Triple Threat zayıf seyirde ve fark yiyor",
-   "home": "QSTA United W",
-   "away": "Triple Threat W",
-   "startsAt": "2026-11-28T18:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CFC646D50GJZTN0NA0DF9F": {
-   "sport": "basketball",
-   "lam": 148,
-   "sd": 17,
-   "note": "Son iki eşleşme 73-70 ve 84-72, dengeli ve orta skorlu",
-   "home": "Ras W",
-   "away": "Duga W",
-   "startsAt": "2026-11-28T19:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CWK9P90SSQ85W08E7JZGYG": {
-   "sport": "basketball",
-   "lam": 140,
-   "sd": 16,
-   "note": "Mallorca yeni yükselen takım, Ensino deplasmanda zayıf",
-   "home": "Mallorca Palma W",
-   "away": "Ensino W",
-   "startsAt": "2026-11-28T19:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CWK9P94AQ8JD18K1HJ4NX3": {
-   "sport": "basketball",
-   "lam": 127,
-   "sd": 16,
-   "note": "Son eşleşmeler 67-60 ve 65-58, düşük skorlu ve sert savunma",
-   "home": "Ragusa W",
-   "away": "Valdarno W",
-   "startsAt": "2026-11-28T19:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CWK9P9FR8PVXAXCWGEMKWR": {
-   "sport": "basketball",
-   "lam": 138,
-   "sd": 16,
-   "note": "Carolo güçlü kadro, Meylan yeni yükselen ve savunma odaklı",
-   "home": "Flammes Carolo W",
-   "away": "Tronche Meylan W",
-   "startsAt": "2026-11-28T19:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CWK9P9X3KZ116E0N478V1E": {
-   "sport": "basketball",
-   "lam": 145,
-   "sd": 17,
-   "note": "Son eşleşme 91-84 yüksek skorlu, Angers son haftalarda 53-71 arası atıyor",
-   "home": "Angers W",
-   "away": "Charnay Bourgogne Sud W",
-   "startsAt": "2026-11-28T19:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1DNCTVJ0M2DHY0VCMP": {
+  "01M8M3FGR1PGK2D7QB39YF2GHK": {
    "sport": "basketball",
    "lam": 135,
-   "sd": 16,
-   "note": "Son eşleşme 68-60, iki takım da orta tempo ve savunma ağırlıklı",
-   "home": "Harvard",
-   "away": "Fordham",
-   "startsAt": "2026-11-28T19:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
+   "sd": 15,
+   "note": "Hırvatistan kadın; son maçlar 76-75, 45-46, 68-61",
+   "home": "Tresnjevka 2009 W",
+   "away": "Ragusa Dubrovnik W",
+   "startsAt": "2026-12-01T16:15:00.000Z",
+   "at": "2026-11-29T22:33:09.030Z"
   },
-  "01M8FG9W1DW56MWPY6XPVHSNG7": {
+  "01M8M8N3696QQZTG7W410E9Y2Y": {
    "sport": "basketball",
-   "lam": 145,
+   "lam": 225,
+   "sd": 18,
+   "note": "G League; Austin son maçları 121-107 ve 117-97",
+   "home": "Laketown Squadron",
+   "away": "Austin Toros Spurs",
+   "startsAt": "2026-12-01T17:00:00.000Z",
+   "at": "2026-11-29T22:33:09.030Z"
+  },
+  "01M8M8N369XRQ80GBW32WEE9Z1": {
+   "sport": "basketball",
+   "lam": 220,
+   "sd": 18,
+   "note": "G League; son maçlar 115-107, 110-109, 98-79",
+   "home": "Wisconsin Herd",
+   "away": "Cleveland Charge",
+   "startsAt": "2026-12-01T17:30:00.000Z",
+   "at": "2026-11-29T22:33:09.030Z"
+  },
+  "01M8KXZA56TF0MTZJ12K0MJ1NX": {
+   "sport": "basketball",
+   "lam": 155,
    "sd": 17,
-   "note": "Southern Indiana evinde orta tempo, Ball State zayıf savunma, veri az",
-   "home": "Southern Indiana",
-   "away": "Ball State",
-   "startsAt": "2026-11-28T19:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1DXKQCBXVQCZEHVHN3": {
-   "sport": "basketball",
-   "lam": 130,
-   "sd": 16,
-   "note": "George Mason sıkı savunma ve yavaş tempo, Marist düşük skorlu takım",
-   "home": "George Mason",
-   "away": "Marist",
-   "startsAt": "2026-11-28T19:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8CWK9P995ATKFA2W8AM9EGY": {
-   "sport": "basketball",
-   "lam": 145,
-   "sd": 17,
-   "note": "Son eşleşmeler 80-68, 82-69, 94-49, Braine lider ve hücumu güçlü",
-   "home": "Phantoms W",
-   "away": "Braine W",
-   "startsAt": "2026-11-28T19:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1D06KBKTA768XSKV62": {
-   "sport": "basketball",
-   "lam": 140,
-   "sd": 16,
-   "note": "Lig tabanı, iki takım orta tempo profili, veri az",
-   "home": "NC Wilmington",
-   "away": "Liberty",
-   "startsAt": "2026-11-28T20:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1DJR1TXFZQ4R2SY4SN": {
-   "sport": "basketball",
-   "lam": 150,
-   "sd": 17,
-   "note": "Toledo hücum ağırlıklı takım, veri az",
-   "home": "Valparaiso",
-   "away": "Toledo",
-   "startsAt": "2026-11-28T20:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1DM2HPKTXEC0R1V5CE": {
-   "sport": "basketball",
-   "lam": 142,
-   "sd": 16,
-   "note": "Lig tabanında kaldı, veri az",
-   "home": "UMKC",
-   "away": "Southeast Missouri State",
-   "startsAt": "2026-11-28T20:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8EP6FQ9JRSRMZF06REZV12V": {
-   "sport": "basketball",
-   "lam": 130,
-   "note": "Portekiz kadın ligi tabanı, veri az",
-   "home": "Uniao Sportiva W",
-   "away": "SC Coimbroes W",
-   "startsAt": "2026-11-28T20:15:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1D6QNAV7KPZ6E7PKH2": {
-   "sport": "basketball",
-   "lam": 130,
-   "sd": 16,
-   "note": "Merrimack yavaş tempo ve pres savunma, veri az",
-   "home": "Hofstra",
-   "away": "Merrimack Warriors",
-   "startsAt": "2026-11-28T20:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1DNSMHKNGVHN09YPMA": {
-   "sport": "basketball",
-   "lam": 132,
-   "sd": 16,
-   "note": "North Texas çok yavaş tempo savunma takımı, veri az",
-   "home": "Boise State",
-   "away": "North Texas",
-   "startsAt": "2026-11-28T20:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1DQ77N21JS7BC1VYZM": {
-   "sport": "basketball",
-   "lam": 138,
-   "sd": 16,
-   "note": "Towson savunma odaklı yavaş tempo, veri az",
-   "home": "Towson",
-   "away": "Buffalo",
-   "startsAt": "2026-11-28T20:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1D51S8RZ8QY7XZ66AG": {
-   "sport": "basketball",
-   "lam": 140,
-   "sd": 17,
-   "note": "Bu sezona ait skor verisi bulunamadı, NCAA alt-orta taban, veri az",
-   "home": "Furman",
-   "away": "Austin Peay",
-   "startsAt": "2026-11-28T21:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1D8ZJKV05BSYCSZRJP": {
-   "sport": "basketball",
-   "lam": 145,
-   "sd": 17,
-   "note": "Maç takvimde var ama skor verisi yok, NCAA taban, veri az",
-   "home": "Utah Valley State",
-   "away": "San Jose State",
-   "startsAt": "2026-11-28T21:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1DCAXK4JJHTRKQT389": {
-   "sport": "basketball",
-   "lam": 138,
-   "sd": 17,
-   "note": "Son karşılaşma 75-67 bitti, iki takım da düşük tempolu",
-   "home": "Mount St. Mary's",
-   "away": "Drexel",
-   "startsAt": "2026-11-28T21:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1DMAK8RM52F05TDBD2": {
-   "sport": "basketball",
-   "lam": 140,
-   "sd": 17,
-   "note": "Son karşılaşmalar 79-56, 80-76 ve 71-60 bitti, orta tempo",
-   "home": "Stony Brook",
-   "away": "Delaware",
-   "startsAt": "2026-11-28T21:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1D63TCFTXSJ69YX3M1": {
-   "sport": "basketball",
-   "lam": 142,
-   "sd": 17,
-   "note": "Son karşılaşma 78-67 bitti, UC Irvine savunması güçlü",
-   "home": "Seattle",
-   "away": "UC Irvine",
-   "startsAt": "2026-11-28T22:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1DADYH2X49YAWNBVB3": {
-   "sport": "basketball",
-   "lam": 142,
-   "sd": 17,
-   "note": "Geçmiş maçlar 74-64 ve 72-55 bitti, iki takım da zayıf ve düşük skorlu",
-   "home": "CSU Bakersfield",
-   "away": "Northern Arizona",
-   "startsAt": "2026-11-28T22:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1DC3FQB8FPBVEVSXW7": {
-   "sport": "basketball",
-   "lam": 145,
-   "sd": 17,
-   "note": "Son karşılaşma 78-71 bitti, Richmond favori",
-   "home": "Richmond Spiders",
-   "away": "VMI",
-   "startsAt": "2026-11-28T23:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1DW08KMX0TBKGCZ629": {
-   "sport": "basketball",
-   "lam": 152,
-   "sd": 17,
-   "note": "Son iki karşılaşma 99-94 ve 95-88 bitti, yüksek skorlu eşleşme",
-   "home": "North Dakota St",
-   "away": "Drake",
-   "startsAt": "2026-11-28T23:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1DXQBNYB7MV2ZJFRR6": {
-   "sport": "basketball",
-   "lam": 145,
-   "sd": 17,
-   "note": "Bu eşleşmeye ait veri bulunamadı, NCAA taban, veri az",
-   "home": "South Dakota St.",
-   "away": "South Alabama",
-   "startsAt": "2026-11-28T23:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1D8N2RPAFWMEP12ZQT": {
-   "sport": "basketball",
-   "lam": 147,
-   "sd": 17,
-   "note": "Skor verisi yok, Portland State tempolu oynar, veri az",
-   "home": "Southern Illinois",
-   "away": "Portland State",
-   "startsAt": "2026-11-29T00:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1DMSNVJNMKBW0PJ2R2": {
-   "sport": "basketball",
-   "lam": 147,
-   "sd": 17,
-   "note": "Yalnızca eski karşılaşmalar bulundu (87-75, 78-63), veri az",
-   "home": "Monmouth",
-   "away": "Saint Josephs Hawks",
-   "startsAt": "2026-11-29T00:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8FG9W1DRSZ3RFBD3Z4R7Q62": {
-   "sport": "basketball",
-   "lam": 154,
-   "sd": 17,
-   "note": "Son karşılaşma 90-80 bitti, Santa Clara hücumu güçlü",
-   "home": "Santa Clara",
-   "away": "Utah Tech",
-   "startsAt": "2026-11-29T00:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8EE5EWYJP1DAV04XEW4MJ2C": {
-   "sport": "basketball",
-   "lam": 148,
-   "sd": 17,
-   "note": "Son karşılaşmalar 85-71, 80-62 ve 77-76 bitti, Zaragoza güçlü",
-   "home": "Zaragoza W",
-   "away": "Jairis W",
-   "startsAt": "2026-11-29T11:15:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8EEQ12WE42F5BK4P9RNMYM0": {
-   "sport": "basketball",
-   "lam": 145,
-   "sd": 17,
-   "note": "Son karşılaşmalar 82-74 ve 67-66 bitti, dengeli maç",
-   "home": "Valencia W",
-   "away": "Estepona W",
-   "startsAt": "2026-11-29T11:15:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8EP6FQ9FSR9TD7J8ZAAFACV": {
-   "sport": "basketball",
-   "lam": 145,
-   "sd": 17,
-   "note": "Son karşılaşma 63-80 bitti, Veto favori",
-   "home": "HBA-Marsky Helsinki W",
-   "away": "Vimpelin Veto W",
-   "startsAt": "2026-11-29T13:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8EP6FQ9TJ8FMTVG2686S6NE": {
-   "sport": "basketball",
-   "lam": 138,
-   "sd": 17,
-   "note": "Son karşılaşmalar 75-66 ve 96-43 bitti, Panathinaikos çok üstün",
-   "home": "Panathinaikos W",
-   "away": "Giannina W",
-   "startsAt": "2026-11-29T13:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8EX9ACGQFD0QJT071MMHQAG": {
-   "sport": "basketball",
-   "lam": 135,
-   "sd": 16,
-   "note": "Son karşılaşmalar 60-57 ve 81-80 bitti, savunma ağırlıklı eşleşme",
-   "home": "Landes W",
-   "away": "Lattes Montpellier W",
-   "startsAt": "2026-11-29T14:30:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8EX9ACG63QFPJE13YYT8QWZ": {
-   "sport": "basketball",
-   "lam": 140,
-   "sd": 17,
-   "note": "Son karşılaşma 78-64 bitti, Lyon güçlü",
-   "home": "Lyon W",
-   "away": "Chartres W",
-   "startsAt": "2026-11-29T15:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8EX9ACGC7AVCH9Y2CDT3Z36": {
-   "sport": "basketball",
-   "lam": 145,
-   "note": "Kadın ligi tabanı, veri az",
-   "home": "Darica W",
-   "away": "Kirklareli W",
-   "startsAt": "2026-11-29T15:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8EX9ACGN97S3WXM78BXFWDD": {
-   "sport": "basketball",
-   "lam": 145,
-   "note": "Kadın ligi tabanı, veri az",
-   "home": "Herner W",
-   "away": "Keltern W",
-   "startsAt": "2026-11-29T15:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8EX9ACGRBKQNQNB759Q2KS4": {
-   "sport": "basketball",
-   "lam": 135,
-   "note": "Yunan kadın ligi tabanı, veri az",
-   "home": "Kronos W",
-   "away": "Amyntas W",
-   "startsAt": "2026-11-29T15:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8EX9ACGRQ4JATTBXZBKHBZD": {
-   "sport": "basketball",
-   "lam": 138,
-   "note": "Bourges savunmacı, kadın ligi tabanı, veri az",
-   "home": "Bourges W",
-   "away": "ESB Villeneuve W",
-   "startsAt": "2026-11-29T15:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8EX9ACGX66PF0GSCSAXDQK5": {
-   "sport": "basketball",
-   "lam": 140,
-   "note": "Kadın ligi tabanı, veri az",
-   "home": "Fribourg W",
-   "away": "Geneve W",
-   "startsAt": "2026-11-29T15:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8F0D56S8N4P28C3D1F00C2N": {
-   "sport": "basketball",
-   "lam": 148,
-   "note": "İsrail kadın ligi tabanı, veri az",
-   "home": "Hapoel Jerusalem W",
-   "away": "Hapoel Rishon LeZion W",
-   "startsAt": "2026-11-29T16:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8F0D56SCKB18SVP69G70BFD": {
-   "sport": "basketball",
-   "lam": 145,
-   "note": "Polonya kadın ligi tabanı, veri az",
-   "home": "Torun W",
-   "away": "Gorzow W",
-   "startsAt": "2026-11-29T16:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8F0D56SEVDX739HVJ0M8A8J": {
-   "sport": "basketball",
-   "lam": 148,
-   "note": "Kadın ligi tabanı, veri az",
-   "home": "Saarlouis W",
-   "away": "halfit Lions W",
-   "startsAt": "2026-11-29T16:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8F0D56SK9X0Y6B4D3ACBZMR": {
-   "sport": "basketball",
-   "lam": 132,
-   "note": "Yunan kadın ligi tabanı, veri az",
-   "home": "Panathlitikos W",
-   "away": "Proteas Voulas W",
-   "startsAt": "2026-11-29T16:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8BKFKB54AJSD0V11T8HMKNG": {
-   "sport": "basketball",
-   "lam": 152,
-   "note": "İtalya ikinci lig tabanı, veri az",
-   "home": "Caserta",
-   "away": "Montecatini",
-   "startsAt": "2026-11-29T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8F83GKN5E03FZBSQHFGT6SN": {
-   "sport": "basketball",
-   "lam": 130,
-   "note": "Kadın alt ligi tabanı, veri az",
-   "home": "Napoli W",
-   "away": "Frascati W",
-   "startsAt": "2026-11-29T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8F83GKN6A0F2KPZZBKMH16V": {
-   "sport": "basketball",
-   "lam": 138,
-   "note": "Kadın ligi tabanı, veri az",
-   "home": "Roseto W",
-   "away": "Campobasso W",
-   "startsAt": "2026-11-29T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8F83GKNBM5EEBYN91JM0N23": {
-   "sport": "basketball",
-   "lam": 138,
-   "note": "Kadın ligi tabanı, veri az",
-   "home": "Brixia W",
-   "away": "Broni W",
-   "startsAt": "2026-11-29T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8F83GKNF9V5K58N9TM8MVA9": {
-   "sport": "basketball",
-   "lam": 140,
-   "note": "Venezia favori, kadın ligi tabanı, veri az",
-   "home": "Venezia W",
-   "away": "Battipaglia W",
-   "startsAt": "2026-11-29T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8F83GKNR6F6SH7PP9V8836T": {
-   "sport": "basketball",
-   "lam": 138,
-   "note": "Kadın ligi tabanı, veri az",
-   "home": "San Martino W",
-   "away": "San Giovanni W",
-   "startsAt": "2026-11-29T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8F83GKNWFVPPR4ZVQJVETQB": {
-   "sport": "basketball",
-   "lam": 132,
-   "note": "Kadın alt ligi tabanı, veri az",
-   "home": "San Salvatore Selargius W",
-   "away": "Vicenza W",
-   "startsAt": "2026-11-29T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
-  },
-  "01M8F83GKNWV5V2H20CHM3AW5M": {
-   "sport": "basketball",
-   "lam": 138,
-   "note": "Kadın ligi tabanı, veri az",
-   "home": "Costa Masnaga W",
-   "away": "Derthona Basket W",
-   "startsAt": "2026-11-29T17:00:00.000Z",
-   "at": "2026-11-27T22:23:18.993Z"
+   "note": "Çekya kupası; Plzeň üstün, son maçlar 85-70 ve 86-57",
+   "home": "Liberecko",
+   "away": "Plzen",
+   "startsAt": "2026-12-01T18:00:00.000Z",
+   "at": "2026-11-29T22:33:09.030Z"
   }
  }
 }
