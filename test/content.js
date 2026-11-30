@@ -2230,14 +2230,42 @@
     if (diagOpen) main.querySelector('.kk-arb-diag')?.setAttribute('open', '');
   }
   let arbTimer = null;
-  async function renderArb(quiet = false) {
+  let arbManual = false;
+  function arbBusyUi(on, txt = '') {
+    arbManual = on;
+    const b = modal?.querySelector('.kk-arb-refresh');
+    if (b) { b.disabled = on; b.classList.toggle('is-busy', on); b.innerHTML = ICON.refresh + (on ? (txt || 'Taranıyor…') : 'Tara'); }
+    modal?.querySelector('.kk-refresh')?.classList.toggle('is-spin', on);
+  }
+  // Elle tarama: 6q oranları baştan okunur, 1xBet sekmesine eşleşen maçların oranlarını hemen yenilemesi söylenir.
+  async function arbManualScan() {
+    if (arbManual) return;
+    ARB_DET.clear();
+    try { chrome.storage.local.set({ xbForce: Date.now() }); } catch { /* eklenti yenilendi */ }
+    arbBusyUi(true);
+    try { await renderArb(false, true); } finally { arbBusyUi(false); }
+    const n = arbLast ? arbLast.list.filter((a) => a.profit > 0).length : 0;
+    const tw = modal?.querySelector('.kk-sub--arb .kk-arb-tools');
+    if (tw) {
+      let note = tw.querySelector('.kk-arb-done');
+      if (!note) { note = document.createElement('span'); note.className = 'kk-arb-done'; tw.prepend(note); }
+      note.textContent = 'Tarandı · ' + (n ? n + ' arbitraj' : 'arbitraj yok') + ' · 1xBet oranları yenileniyor';
+      clearTimeout(note._t);
+      note._t = setTimeout(() => note.remove(), 8000);
+    }
+  }
+  async function renderArb(quiet = false, manual = false) {
     const main = modal.querySelector('.kk-main');
     if (!quiet) {
       paintArb();
       if (!arbLast) main.insertAdjacentHTML('beforeend', '<div class="kk-wait"><div class="kk-spinner"></div><b>Arbitraj taranıyor…</b><span>6q bülteni ile 1xBet oranları karşılaştırılıyor.</span></div>');
     }
     try {
-      await arbScan((i, t) => { const b = main.querySelector('.kk-wait b'); if (b) b.textContent = '6q oranları okunuyor… ' + i + '/' + t; });
+      await arbScan((i, t) => {
+        const b = main.querySelector('.kk-wait b');
+        if (b) b.textContent = '6q oranları okunuyor… ' + i + '/' + t;
+        if (manual) arbBusyUi(true, '6q oranları ' + i + '/' + t);
+      });
     } catch (err) {
       if (!quiet) main.innerHTML = '<div class="kk-empty-box kk-empty-box--big is-bad"><b>Taranamadı</b><span>' + esc(err?.message || err) + '</span></div>';
       return;
@@ -2246,7 +2274,7 @@
     paintArb();
     if (!arbTimer) {
       arbTimer = setInterval(() => {
-        if (modal && !modal.hidden && tab === 'arb') renderArb(true);
+        if (modal && !modal.hidden && tab === 'arb') { if (!arbManual) renderArb(true); }
         else { clearInterval(arbTimer); arbTimer = null; }
       }, 30000);
     }
@@ -2374,7 +2402,7 @@
       if (mb) { setMode(mb.dataset.mode); return; }
       const tb = t.closest('.kk-tab');
       if (tb) { tab = tb.dataset.tab; gmTab = tab; renderMain(); return; }
-      if (t.closest('.kk-refresh')) { if (tab === 'arb') { ARB_DET.clear(); renderArb(); } else run(true); return; }
+      if (t.closest('.kk-refresh')) { if (tab === 'arb') arbManualScan(); else run(true); return; }
       const ib = t.closest('.kk-i');
       if (ib) { showTip(ib, true); return; }
       const b = t.closest('.kk-seg button');
@@ -2470,7 +2498,7 @@
         return;
       }
       if (t.closest('.kk-arb-near')) { ARBO.near = ARBO.near ? 0 : 1; saveArbo(); paintArb(); return; }
-      if (t.closest('.kk-arb-refresh')) { ARB_DET.clear(); renderArb(); return; }
+      if (t.closest('.kk-arb-refresh')) { arbManualScan(); return; }
       const ca = t.closest('.kk-copy-all');
       if (ca) {
         const list = curList();
