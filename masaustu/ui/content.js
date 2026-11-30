@@ -2038,7 +2038,7 @@
     let top = null;
     for (const cb of combosOf(new Set([...Object.keys(q), ...Object.keys(x)]))) {
       const xo = (k) => { const v = x[k]; if (!v) return null; return typeof v === 'object' ? { key: k, site: v.b || '1xBet', c: v.c } : { key: k, site: '1xBet', c: v }; };
-      const opts = cb.legs.map((k) => [q[k] ? { key: k, site: '6q', c: q[k] } : null, xo(k)].filter(Boolean));
+      const opts = cb.legs.map((k) => [q[k] ? { key: k, site: '6q', c: q[k] } : null, xo(k)].filter((o) => o && o.c >= 1.03));
       if (opts.some((o) => !o.length)) continue;
       let best = null;
       const walk = (i, pick) => {
@@ -2356,6 +2356,7 @@
     if (DESKTOP && !apiSt) { apiRefresh().then(() => paintArb()); }
     if (DESKTOP && apiSt && !apiSt.hasKey) { main.innerHTML = apiSetupHtml(); return; }
     const hero = (title, txt) => '<div class="kk-empty-box kk-scan-hero">' + ICON.spark + '<b>' + title + '</b><span>' + txt + '</span><button type="button" class="kk-btn kk-btn--primary kk-api-all">Tara</button></div>';
+    if (DESKTOP && !r && apiSt?.lastScan) { main.innerHTML = apiBarHtml(false) + '<div class="kk-wait"><div class="kk-spinner"></div><b>Son tarama yükleniyor…</b><span>6q bülteni okunup son taramanın oranlarıyla karşılaştırılıyor.</span></div>'; return; }
     if (DESKTOP && (!r || !apiSt?.lastScan)) { main.innerHTML = apiBarHtml(false) + hero('Taramaya hazır', '6q ile eşleşen bütün liglerin oranları OddsPapi\'den istenir. Önce kaç istek harcanacağını gösterir, onaylarsan tarar.'); return; }
     if (!r) { main.innerHTML = ''; return; }
     const mk = (a) => a.qid || a.home + '|' + a.away + '|' + a.start;
