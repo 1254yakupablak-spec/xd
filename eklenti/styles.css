@@ -490,3 +490,9 @@ select.kk-input option { background: #181d2c; color: #eef1f7; }
 .kk-arb-card footer em.is-down { color: var(--down); font-style: normal; }
 .kk-main:has(.kk-arb-head) { display: flex; flex-direction: column; min-height: 0; }
 .kk-arb-sp { width: auto; min-width: 170px; }
+
+.kk-arb-diag { margin: 0 0 8px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 10px; font-size: 12px; color: var(--mut); }
+.kk-arb-diag summary { cursor: pointer; color: var(--tx2); font-weight: 700; }
+.kk-arb-diag p { margin: 6px 0; }
+.kk-arb-diag textarea { width: 100%; margin-top: 6px; background: var(--bg); color: var(--tx); border: 1px solid var(--line); border-radius: 8px; font: 11px/1.4 ui-monospace, monospace; resize: vertical; }
+.kk-arb-diag .kk-chip { cursor: pointer; }
