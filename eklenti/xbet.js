@@ -168,7 +168,14 @@
   window.addEventListener('message', (ev) => {
     if (ev.source !== window || !ev.data) return;
     const d = ev.data;
-    if (d.__kxTpl) { meta.gameTpl = !!d.__kxTpl.game; meta.gamePath = d.__kxTpl.gamePath || ''; meta.listTpl = !!d.__kxTpl.list; meta.listPath = d.__kxTpl.listPath || ''; dirty = true; return; }
+    if (d.__kxTpl) {
+      const firstList = !meta.listTpl && !!d.__kxTpl.list;
+      meta.gameTpl = !!d.__kxTpl.game; meta.gamePath = d.__kxTpl.gamePath || ''; meta.listTpl = !!d.__kxTpl.list; meta.listPath = d.__kxTpl.listPath || '';
+      dirty = true;
+      // Liste kalıbı ilk öğrenildiğinde hemen istenir (arka plandaki sekmede zamanlayıcılar yavaşlayabiliyor).
+      if (firstList && !listing) refreshList().then(pump);
+      return;
+    }
     if (d.__kxDiag) { meta.diag = d.__kxDiag; dirty = true; return; }
     if (d.__kxFeed) {
       let path = '';
@@ -186,8 +193,12 @@
   });
 
   // Maç listesi: sayfanın kendi liste isteğinin kalıbıyla (öğrenildiyse), daha çok maç isteyerek.
+  let listing = false;
   async function refreshList() {
-    const r = await run({ kind: 'list' });
+    if (listing) return;
+    listing = true;
+    meta.listTry = Date.now();
+    const r = await run({ kind: 'list' }).finally(() => { listing = false; });
     const ok = r.ok && r.ids.length > 0;
     meta.listOk = ok;
     meta.listAt = Date.now();
@@ -208,6 +219,7 @@
       const worker = async () => {
         while (i < due.length && alive) {
           const id = due[i++];
+          meta.gameTry = Date.now();
           const r = await run({ kind: 'game', id });
           if (!r.ok) { meta.fails++; meta.err = `maç oranı alınamadı (${r.status})`; dirty = true; }
         }
@@ -219,7 +231,7 @@
     try { want = ((await chrome.storage.local.get('xbWant')).xbWant || []).map(String); } catch { alive = false; }
   }
   chrome.storage.onChanged.addListener((ch, area) => {
-    if (area === 'local' && ch.xbWant) { want = (ch.xbWant.newValue || []).map(String); pump(); }
+    if (area === 'local' && ch.xbWant) { want = (ch.xbWant.newValue || []).map(String); meta.want = want.length; dirty = true; pump(); }
   });
 
   (async () => {
