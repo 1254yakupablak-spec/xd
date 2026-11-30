@@ -3,7 +3,7 @@
 // chrome.storage'a yazar (xbGames, xbOdds, xbMeta). 6q sayfasındaki eklenti eşleşen maçların listesini
 // (xbWant) yazar; bu okuyucu o maçların oranlarını sırayla ister. Bahis yapmaz.
 (() => {
-  if (window.top !== window || window.__kxReader || !/1xbet/i.test(location.hostname)) return;
+  if (window.top !== window || window.__kxReader || !/1xbet|1xlite|^(www\.)?1x[a-z]*-\d+\./i.test(location.hostname)) return;
   window.__kxReader = true;
 
   // 1xBet branş no → ad (maç listesi gelince 1xBet'in kendi adlarıyla güncellenir).
