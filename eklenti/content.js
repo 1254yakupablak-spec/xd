@@ -2035,7 +2035,10 @@
     const hints = [];
     if (m.listOk === false) hints.push('Maç listesi otomatik alınamadı: 1xBet\'te Futbol ve Basketbol maç listelerini bir kez aç, eklenti görünen maçları okur.');
     if (!m.gameTpl && m.fails > 0) hints.push('Maç oranları istenemedi: 1xBet\'te herhangi bir maçın sayfasını bir kez aç, eklenti maç isteğini oradan öğrenir.');
-    return '<p class="kk-banner">1xBet: <b>' + (m.games || 0) + '</b> maç · <b>' + (m.odds || 0) + '</b> maçın bütün oranları · ' + minsAgo(m.at)
+    const dg = JSON.stringify({ v: chrome.runtime.getManifest?.().version, host: m.host, listOk: m.listOk, err: m.err, sports: m.sports, games: m.games, odds: m.odds, fails: m.fails, gameTpl: m.gameTpl, gamePath: m.gamePath, diag: m.diag || [], shapes: m.shapes || [] });
+    const diagBox = '<details class="kk-arb-diag"><summary>Tanı bilgisi (1xBet okunmuyorsa kopyalayıp gönder)</summary><p>1xBet sitesinin kullandığı istek adresleri ve gelen verinin biçimi. Çerez, kimlik ya da hesap bilgisi içermez.</p>'
+      + '<button type="button" class="kk-chip kk-arb-diag-copy">' + ICON.copy + 'Kopyala</button><textarea readonly rows="8">' + esc(dg) + '</textarea></details>';
+    return diagBox + '<p class="kk-banner">1xBet: <b>' + (m.games || 0) + '</b> maç · <b>' + (m.odds || 0) + '</b> maçın bütün oranları · ' + minsAgo(m.at)
       + ' &nbsp;|&nbsp; 6q ile eşleşen <b>' + r.pairs + '</b> maç, oranları hazır <b>' + r.ready + '</b>' + (m.err ? ' · <em class="is-down">' + esc(m.err) + '</em>' : '') + '</p>'
       + hints.map((h) => '<p class="kk-banner kk-banner--warn">' + esc(h) + '</p>').join('');
   }
@@ -2044,6 +2047,7 @@
     if (!main || tab !== 'arb') return;
     const r = arbLast;
     const keepScroll = main.querySelector('.kk-arb-list')?.scrollTop || 0;
+    const diagOpen = !!main.querySelector('.kk-arb-diag[open]');
     const head = '<div class="kk-arb-head"><div><h3>Arbitraj · 6q ↔ 1xBet</h3><p>Aynı maçta sonuçları iki siteye bölerek her sonuçta kâr. Bütün branşlar; pazarlar: maç sonucu, çifte şans, kazanan, Alt/Üst, takım Alt/Üst, karşılıklı gol, handikap. Uzatma dahil ve normal süre pazarları ayrı tutulur.</p></div>'
       + '<div class="kk-arb-tools">' + '<select class="kk-input kk-arb-sp" name="arbSp">' + [['all', 'Bütün branşlar'], ...[...new Set((arbLast?.list || []).map((a) => a.sp))].map((k) => [k, SP_TR[k] || k])].map(([v, l]) => '<option value="' + esc(v) + '"' + (v === ARBO.sp ? ' selected' : '') + '>' + esc(l) + '</option>').join('') + '</select>'
       + '<label class="kk-stake">Toplam tutar<input type="number" min="1" step="any" inputmode="decimal" name="arbStake" value="' + ARBO.stake + '"></label>'
@@ -2058,6 +2062,7 @@
     main.innerHTML = head + arbStatusHtml(r) + (n ? '<p class="kk-banner kk-banner--accent">' + ICON.spark + n + ' arbitraj bulundu · son tarama ' + minsAgo(r.at) + '. Oranlar hızlı değişir: oynamadan önce iki sitede de oranı kontrol et.</p>' : '') + body;
     const lst = main.querySelector('.kk-arb-list');
     if (lst) lst.scrollTop = keepScroll;
+    if (diagOpen) main.querySelector('.kk-arb-diag')?.setAttribute('open', '');
   }
   let arbTimer = null;
   async function renderArb(quiet = false) {
@@ -2287,6 +2292,12 @@
       if (t.closest('.kk-dd-clear')) { state.leagues = []; save(); refreshLeagues(); return; }
       if (t.closest('.kk-dd-close')) { modal.querySelector('.kk-dd-panel').hidden = true; return; }
       if (!t.closest('.kk-dd')) { const p = modal.querySelector('.kk-dd-panel'); if (p) p.hidden = true; }
+      const dcp = t.closest('.kk-arb-diag-copy');
+      if (dcp) {
+        const ta = modal.querySelector('.kk-arb-diag textarea');
+        navigator.clipboard?.writeText(ta?.value || '').then(() => { dcp.lastChild.textContent = 'Kopyalandı'; });
+        return;
+      }
       if (t.closest('.kk-arb-near')) { ARBO.near = ARBO.near ? 0 : 1; saveArbo(); paintArb(); return; }
       if (t.closest('.kk-arb-refresh')) { ARB_DET.clear(); renderArb(); return; }
       const ca = t.closest('.kk-copy-all');
