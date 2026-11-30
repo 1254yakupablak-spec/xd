@@ -835,3 +835,9 @@ html.kk-app-on body > *:not(.kk-modal):not(script):not(style):not(link) { visibi
 .kk-upd-act .kk-btn { width: auto; padding: 8px 14px; }
 
 .kk-arb-note { margin: 0 14px 8px; padding: 7px 10px; border-radius: 8px; background: rgba(61, 99, 240, 0.12); color: #b9c7ff; font-size: 12px; }
+
+/* ---------- 7.7: arbitraj sıralama/filtre ---------- */
+.kk-arb-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 8px; }
+.kk-arb-sel { width: auto; height: 34px; padding: 0 28px 0 10px; font-size: 12.5px; }
+.kk-arb-q { width: 150px; height: 34px; padding: 0 10px; font-size: 12.5px; }
+.kk-arb-count { margin: 0 0 8px; color: var(--mut); font-size: 12px; }
