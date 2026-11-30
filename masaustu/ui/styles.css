@@ -841,3 +841,4 @@ html.kk-app-on body > *:not(.kk-modal):not(script):not(style):not(link) { visibi
 .kk-arb-sel { width: auto; height: 34px; padding: 0 28px 0 10px; font-size: 12.5px; }
 .kk-arb-q { width: 150px; height: 34px; padding: 0 10px; font-size: 12.5px; }
 .kk-arb-count { margin: 0 0 8px; color: var(--mut); font-size: 12px; }
+.kk-ar-pick small.kk-ar-mkt { color: #8fa6ff; }
