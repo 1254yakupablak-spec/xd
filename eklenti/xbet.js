@@ -78,7 +78,7 @@
     if (!Object.keys(rec).length) return;
     const old = odds[id];
     // Liste yanıtı sadece ana oranları verir: ayrıntılı oranları silmesin, birleştirilir.
-    odds[id] = full ? { at: Date.now(), full: true, o: rec } : { at: old?.full ? old.at : Date.now(), full: !!old?.full, o: { ...(old?.o || {}), ...rec } };
+    odds[id] = full ? { v: 2, at: Date.now(), full: true, o: rec } : { v: 2, at: old?.full ? old.at : Date.now(), full: !!old?.full, o: { ...(old?.o || {}), ...rec } };
     dirty = true;
   }
   // Yanıttaki bütün maçları bulur; maçın oranlarını alır. Maç oranı yanıtında (gameEvents) takım adı yoksa maç
@@ -110,7 +110,7 @@
       const s = await chrome.storage.local.get(['xbGames', 'xbOdds']);
       // Eski sürümlerin yanlış okuduğu kayıtlar (istatistik sayfasındaki maçlar) alınmaz.
       games = { ...Object.fromEntries(Object.entries(s.xbGames || {}).filter(([, g]) => g.v === 2)), ...games };
-      odds = { ...Object.fromEntries(Object.entries(s.xbOdds || {}).filter(([id]) => games[id])), ...odds };
+      odds = { ...Object.fromEntries(Object.entries(s.xbOdds || {}).filter(([id, v]) => games[id] && v.v === 2)), ...odds };
     } catch { alive = false; }
   }
   // Birden çok 1xBet sekmesi açık olabilir: kayıt her seferinde depodakiyle birleştirilir (biri öbürünün maçlarını
@@ -124,7 +124,7 @@
     const mineG = Object.keys(games).length;
     const mineO = Object.values(odds).filter((v) => v.full).length;
     const G = { ...Object.fromEntries(Object.entries(st.xbGames || {}).filter(([, g]) => g.v === 2)), ...games };
-    const O = { ...(st.xbOdds || {}) };
+    const O = Object.fromEntries(Object.entries(st.xbOdds || {}).filter(([, v]) => v.v === 2));
     for (const [id, v] of Object.entries(odds)) if (!O[id] || (v.at >= O[id].at && (v.full || !O[id].full))) O[id] = v;
     for (const [id, g] of Object.entries(G)) if (g.start * 1000 < now - KEEP_PAST) { delete G[id]; delete O[id]; }
     for (const [id, v] of Object.entries(O)) if (!G[id] || now - v.at > 24 * 3600 * 1000) delete O[id];
@@ -150,6 +150,17 @@
     });
   }
   // Tanı: gelen verinin biçimi (adres, üst düzey alan adları, ilk kaydın alan adları, bulunan maç sayısı).
+  const sportIds = new Set();
+  function learnSports(data) {
+    const walk = (n, d = 0) => {
+      if (!n || typeof n !== 'object' || d > 4) return;
+      if (Array.isArray(n)) { n.forEach((v) => walk(v, d + 1)); return; }
+      if (n.sportId != null) sportIds.add(Number(n.sportId));
+      if (Array.isArray(n.sports)) for (const s of n.sports) if (s && s.id != null) sportIds.add(Number(s.id));
+    };
+    walk(data);
+    meta.sportIds = sportIds.size;
+  }
   function shape(url, data, found, ext) {
     let p = '';
     try { p = new URL(url, location.href).pathname; } catch { p = String(url).slice(0, 80); }
@@ -181,6 +192,7 @@
       let path = '';
       try { path = new URL(d.url, location.href).pathname; } catch { path = String(d.url); }
       const ids = FEED.test(path) ? absorb(d.data, FULL.test(path)) : [];
+      if (/leftMenuSports|champsBar|topChamps/i.test(path)) learnSports(d.data);
       shape(d.url, d.data, ids.length, !!d.tag);
       const cb = d.tag && waiting.get(d.tag);
       if (cb) { waiting.delete(d.tag); cb({ ok: true, ids, data: d.data }); }
@@ -198,7 +210,17 @@
     if (listing) return;
     listing = true;
     meta.listTry = Date.now();
-    const r = await run({ kind: 'list' }).finally(() => { listing = false; });
+    let r;
+    const bySport = {};
+    try {
+      r = await run({ kind: 'list' });
+      for (const sid of [...sportIds].slice(0, 40)) {
+        const rs = await run({ kind: 'list', sport: sid });
+        bySport[sid] = rs.ok ? rs.ids.length : String(rs.status);
+        if (rs.ok && rs.ids.length && !(r.ok && r.ids.length)) r = rs;
+      }
+    } finally { listing = false; }
+    meta.listBySport = bySport;
     const ok = r.ok && r.ids.length > 0;
     meta.listOk = ok;
     meta.listAt = Date.now();
