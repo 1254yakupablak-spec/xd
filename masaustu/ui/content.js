@@ -2033,6 +2033,18 @@
     return out;
   }
   // En iyi site dağılımı: her sonuç 6q ya da 1xBet'ten; iki site de kullanılmalı. Toplam 1/oran en küçük olan.
+  // Masaüstü: sadece seçili sitelerin oranları. Site site kayıt (by) varsa ondan, yoksa en iyi oran kaydından (n) süzülür.
+  const BOOK_LABEL = { pinnacle: 'Pinnacle', '1xbet': '1xBet', bet365: 'bet365', stake: 'Stake', marathonbet: 'Marathonbet', 'betfair-ex': 'Betfair', sbobet: 'SBOBET', melbet: 'Melbet' };
+  function apiOddsFor(xr) {
+    const sel = new Set((apiSt?.books || []).map((b) => BOOK_LABEL[b] || b));
+    const ok = (b) => !sel.size || sel.has(b);
+    if (xr.by) {
+      const out = {};
+      for (const [b, m] of Object.entries(xr.by)) { if (!ok(b)) continue; for (const [k, c] of Object.entries(m)) if (!out[k] || c > out[k].c) out[k] = { c, b }; }
+      return out;
+    }
+    return Object.fromEntries(Object.entries(xr.n).filter(([, v]) => ok(v.b)));
+  }
   function arbsFor(q, x) {
     const out = [];
     let top = null;
@@ -2191,7 +2203,7 @@
         if (!qd) continue;
         const xr = xo[p.x.id];
         // Masaüstü uygulaması (OddsPapi): oranlar hazır anahtarlarla ve en iyi site bilgisiyle gelir (n).
-        const xk = xr.n ? { ...xr.n } : xOdds(xr, p.sp);
+        const xk = xr.n ? apiOddsFor(xr) : xOdds(xr, p.sp);
         for (const a of arbsFor(qd.o, p.sw ? swapKeys(xk) : xk)) {
           if (a.legs.length > 2) continue;
           list.push({ ...a, qid: p.q.id, xLinks: xr.links || null, api: !!xr.n, sw: p.sw, manual: p.manual, xCid: p.x.cid, xLid: p.x.lid, xLeague: p.x.league, xSport: p.x.sportName, sp: p.sp, spName: p.spName, home: p.q.homeTeam, away: p.q.awayTeam, start: p.q.startTime, xHome: p.x.home, xAway: p.x.away, xAt: xr.at, qAt: qd.at });
@@ -2266,6 +2278,11 @@
   // Arbitraj kartı (sade): başlıkta maç + kâr; her oyun tek satır (site · ne oynanır · oran · yatır · bağlantı);
   // altta tek satırda toplam yatırım ve her sonuçta dönen para. "Ne olursa kazanır" seçimin üstüne gelince görünür.
   const sameName = (a, b) => slugX(a) === slugX(b);
+  // Pazarın sitedeki adı (sitede hangi bölüme bakılacağı belli olsun).
+  const MKT_6Q = { '1x2': 'Maç Sonucu', dc: 'Çifte Şans', ou: 'Toplam Gol', ouot: 'Toplam (uzatma dahil)', hou: 'Ev sahibi toplamı', aou: 'Deplasman toplamı', houot: 'Ev sahibi toplamı (uzatma dahil)', aouot: 'Deplasman toplamı (uzatma dahil)', btts: 'Karşılıklı Gol', w12: 'Kazanan (12)', winot: 'Kazanan (uzatma dahil)', ahot: 'Handikap (uzatma dahil)' };
+  const MKT_1X = { '1x2': '1X2', dc: 'Çifte Şans', ou: 'Toplam', ouot: 'Toplam (uzatmalar dahil)', hou: 'Bireysel Toplam 1', aou: 'Bireysel Toplam 2', houot: 'Bireysel Toplam 1 (uzatmalar dahil)', aouot: 'Bireysel Toplam 2 (uzatmalar dahil)', btts: 'Her İki Takım da Gol Atar', w12: 'Takım Galibiyetleri', winot: 'Takım Galibiyetleri', ahot: 'Handikap' };
+  const MKT_EN = { '1x2': '1X2', dc: 'Double Chance', ou: 'Total', ouot: 'Total (incl. OT)', hou: 'Team Total (home)', aou: 'Team Total (away)', houot: 'Team Total (home, incl. OT)', aouot: 'Team Total (away, incl. OT)', btts: 'Both Teams To Score', w12: 'Moneyline', winot: 'Moneyline (incl. OT)', ahot: 'Handicap (incl. OT)' };
+  const mktName = (site, a) => (site === '6q' ? MKT_6Q : site === '1xBet' ? MKT_1X : MKT_EN)[a.fam] || '';
   function arbCard(a) {
     const S = ARBO.stake > 0 ? ARBO.stake : 1000;
     const inv = a.legs.map((l) => 1 / l.c);
@@ -2281,7 +2298,8 @@
     const row = (l, i) => {
       const q = l.site === '6q';
       const p = pickText(l.key, a);
-      const sub = !q && xDiff ? '<small>' + esc(l.site) + ' adı: ' + esc(a.xHome) + ' – ' + esc(a.xAway) + (a.sw ? ' · ev/dep ters' : '') + '</small>' : '';
+      const mn = mktName(l.site, a);
+      const sub = (mn ? '<small class="kk-ar-mkt">' + esc(l.site) + "'de pazar: " + esc(mn) + '</small>' : '') + (!q && xDiff ? '<small>' + esc(l.site) + ' adı: ' + esc(a.xHome) + ' – ' + esc(a.xAway) + (a.sw ? ' · ev/dep ters' : '') + '</small>' : '');
       return '<div class="kk-ar">'
         + '<span class="kk-ar-site kk-ar-site--' + (q ? 'q' : 'x') + '">' + esc(q ? '6q' : l.site) + '</span>'
         + '<div class="kk-ar-pick" title="' + esc(p.how) + '"><b>' + esc(p.pick) + '</b>' + sub + '</div>'
@@ -2876,7 +2894,7 @@
         const set = new Set(apiSt?.books || []);
         if (set.has(ab.dataset.b)) set.delete(ab.dataset.b); else set.add(ab.dataset.b);
         if (!set.size) return;
-        ask({ type: 'apiSettings', books: [...set] }).then(async () => { await apiRefresh(); paintArb(); });
+        ask({ type: 'apiSettings', books: [...set] }).then(async () => { await apiRefresh(); paintArb(); renderArb(true); });
         return;
       }
       const dcp = t.closest('.kk-arb-diag-copy');
