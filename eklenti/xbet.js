@@ -274,13 +274,14 @@
 
   // 6q'daki eklentinin istediği maçlar: yakın maçların oranı 3 dakikada, uzaktakiler 10 dakikada bir yenilenir.
   let want = [];
+  let forceAt = 0; // 6q'da "Tara"ya basıldı: bundan eski oranlar hemen yenilenir
   let busy = false;
   const ttl = (g) => ((g.start * 1000 - Date.now()) < 24 * 3600 * 1000 ? 3 * 60 * 1000 : 10 * 60 * 1000);
   async function pump() {
     if (busy || !alive) return;
     busy = true;
     try {
-      const due = want.filter((id) => games[id] && (!odds[id]?.full || Date.now() - odds[id].at > ttl(games[id])));
+      const due = want.filter((id) => games[id] && (!odds[id]?.full || odds[id].at < forceAt || Date.now() - odds[id].at > ttl(games[id])));
       meta.due = due.length;
       meta.pumpAt = Date.now();
       dirty = true;
@@ -302,6 +303,7 @@
     meta.wantKnown = want.filter((id) => games[id]).length;
   }
   chrome.storage.onChanged.addListener((ch, area) => {
+    if (area === 'local' && ch.xbForce) { forceAt = Number(ch.xbForce.newValue) || 0; meta.forceAt = forceAt; dirty = true; pump(); }
     if (area === 'local' && ch.xbWant) { want = (ch.xbWant.newValue || []).map(String); meta.want = want.length; dirty = true; pump(); }
   });
 
