@@ -9,7 +9,22 @@
   window.__kxReader = true;
 
   const SPORT_NAMES = { 1: 'Football', 2: 'Ice Hockey', 3: 'Basketball', 4: 'Tennis', 6: 'Volleyball', 8: 'Handball' };
-  const LIST_EVERY = 20 * 60 * 1000; // bütün liglerin taranması
+  const LIST_EVERY = 30 * 60 * 1000; // bütün liglerin taranması
+  // 1xBet çok istek görünce "aşırı yük" (529) ya da bağlantı hatası döndürüyor: art arda 5 hatada istekler 10 dk durur.
+  let failRun = 0;
+  let pauseUntil = 0;
+  const paused = () => Date.now() < pauseUntil;
+  function noteResult(r) {
+    if (r.ok) { failRun = 0; return; }
+    if (r.status === 529 || r.status === 429 || r.status === 0 || r.status === 'zaman aşımı') failRun++;
+    if (failRun >= 5) {
+      pauseUntil = Date.now() + 10 * 60 * 1000;
+      failRun = 0;
+      meta.err = '1xBet istekleri reddediyor (' + r.status + '); 10 dk bekleniyor. Sürerse 1xBet sekmesini yenile.';
+      meta.pausedAt = Date.now();
+      dirty = true;
+    }
+  }
   const KEEP_PAST = 3 * 3600 * 1000;
   const FEED = /line-?feed|gameEvents|GetGameZip|Get1x2/i; // sadece maç bülteni yanıtları (istatistik, banner vb. değil)
   const FULL = /gameEvents|GetGameZip/i; // maçın bütün oranları (liste yanıtı sadece ana oranları verir)
@@ -220,7 +235,7 @@
     let reqs = 0;
     let leagues = 0;
     let found = 0;
-    const R = async (req) => { reqs++; return run(req); };
+    const R = async (req) => { reqs++; if (paused()) return { ok: false, status: 'duraklatıldı', ids: [] }; const r = await run(req); noteResult(r); return r; };
     const take = (r) => { if (r.ok && r.ids.length) { leagues++; found += r.ids.length; return true; } return false; };
     try {
       const top = await R({ kind: 'menu', ms: null });
@@ -240,7 +255,8 @@
             for (const su of subs) take(await R({ kind: 'list', ms: s + '.' + sp + '.' + su.id }));
           }
         };
-        await Promise.all([worker(), worker(), worker()]);
+        await worker(); // tek tek: 1xBet yoğun isteği engelliyor
+        if (paused()) break;
         meta.crawl = { running: true, at: t0, reqs, leagues, found, now: name };
         dirty = true;
       }
@@ -289,12 +305,14 @@
       const worker = async () => {
         while (i < due.length && alive) {
           const id = due[i++];
+          if (paused()) break;
           meta.gameTry = Date.now();
           const r = await run({ kind: 'game', id });
+          noteResult(r);
           if (!r.ok) { meta.fails++; meta.err = `maç oranı alınamadı (${r.status})`; dirty = true; }
         }
       };
-      await Promise.all([worker(), worker()]);
+      await worker();
     } finally { busy = false; }
   }
   async function readWant() {
