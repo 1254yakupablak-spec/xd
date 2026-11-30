@@ -156,6 +156,19 @@
       ], run.tag);
       return;
     }
+    // Menü ve lig listesi (yeni site): selectedMs = "bölüm.branş" ya da "bölüm.branş.lig" (bölüm 2 = TOP, 1 = A-Z).
+    if ((run.kind === 'menu' || (run.kind === 'list' && 'ms' in run)) && tpl.list) {
+      const u = new URL(tpl.list.url);
+      u.searchParams.set('lng', 'en');
+      if (run.ms) u.searchParams.set('selectedMs', run.ms); else u.searchParams.delete('selectedMs');
+      if (run.kind === 'menu') {
+        u.pathname = u.pathname.replace(/[^/]+$/, 'leftMenuSports');
+        for (const k of ['cfView', 'count', 'grMode']) u.searchParams.delete(k);
+      }
+      get(u.href, run.tag, tpl.list.headers);
+      return;
+    }
+    if (run.kind === 'menu') { post({ __kxFail: true, tag: run.tag, status: 'kalıp yok' }); return; }
     if (run.kind === 'list') {
       // Sayfanın kendi liste isteği öğrenildiyse: aynı adres ve başlıklarla, daha çok maç (count) ve İngilizce adlarla.
       // Site değiştirilmiş isteği kabul etmezse sırayla daha az değişikliğe, en sonda isteğin aynısına düşülür.
