@@ -2109,7 +2109,10 @@
       try { chrome.storage.local.set({ xbWant: pairs.slice(0, 400).map((p) => p.x.id) }); } catch { /* eklenti yenilendi */ }
       publishArbMissing(unmatched);
       if (lite) return { pairs: pairs.length, unmatched: unmatched.length };
-      const ready = pairs.filter((p) => xo[p.x.id]?.full);
+      // 1xBet oranı 20 dakikadan eskiyse karşılaştırılmaz (oranlar değişmiş olabilir: sahte arbitraj).
+      const XB_MAX_AGE = 20 * 60 * 1000;
+      const ready = pairs.filter((p) => xo[p.x.id]?.full && Date.now() - xo[p.x.id].at <= XB_MAX_AGE);
+      const stale = pairs.filter((p) => xo[p.x.id]?.full && Date.now() - xo[p.x.id].at > XB_MAX_AGE).length;
       let n = 0;
       await pool(ready, 6, async (p) => {
         const h = ARB_DET.get(p.q.id);
@@ -2128,7 +2131,7 @@
         }
       }
       list.sort((a, b) => b.profit - a.profit);
-      arbLast = { at: Date.now(), unmatched: unmatched.length, mstat, meta: st.xbMeta || null, metaBy: st.xbMetaBy || {}, xGames: Object.keys(xg).length, pairs: pairs.length, ready: ready.length, list };
+      arbLast = { at: Date.now(), stale, unmatched: unmatched.length, mstat, meta: st.xbMeta || null, metaBy: st.xbMetaBy || {}, xGames: Object.keys(xg).length, pairs: pairs.length, ready: ready.length, list };
       return arbLast;
     })();
     try { return await arbBusy; } finally { arbBusy = null; }
@@ -2223,12 +2226,16 @@
       return '<div class="kk-empty-box kk-empty-box--big">' + ICON.spark + '<b>1xBet okunmuyor</b><span>Chrome\'da yeni bir sekmede 1xBet\'i aç (1xbet.com ya da 1xlite-… gibi kullandığın ayna adres) ve açık bırak. Eklenti oradan maçları ve oranları okur; bir iki dakika sonra burası dolar. Eklentiyi yeni yüklediysen 1xBet sekmesini bir kez yenile.</span></div>';
     }
     const hints = [];
+    const tabsB = Object.values(r.metaBy || {});
+    if (m.blocked || tabsB.some((t) => t.blocked)) hints.push('1xBet bu sekmeyi engelledi ("Erişim reddedildi" sayfası). 1xBet sekmesini yenile; sürerse başka bir 1xBet ayna adresi aç. Bu sırada 1xBet oranları güncellenmez.');
+    else if (/reddediyor|zaman aşımı/.test(m.err || '')) hints.push('1xBet istekleri cevapsız kalıyor (' + m.err + '). 1xBet sekmesinde sayfa açılıyor mu kontrol et, açılmıyorsa sekmeyi yenile.');
+    if (r.stale) hints.push(r.stale + ' eşleşen maçın 1xBet oranı 20 dakikadan eski: bu maçlar hesaba katılmadı. 1xBet sekmesi oranları yeniledikçe geri gelir.');
     if (!m.listTpl) hints.push('1xBet sekmesinde bir maç listesi aç (ör. Futbol), eklenti listeyi nasıl isteyeceğini oradan öğrenir.');
     else if (m.listOk === false) hints.push('Maç listesi otomatik alınamadı: 1xBet\'te branşların maç listelerini gez, eklenti görünen maçları da okur.');
     if (!m.gameTpl) hints.push('1xBet\'te herhangi bir maçın sayfasını bir kez aç, eklenti maç oranlarını nasıl isteyeceğini oradan öğrenir.');
     const tabs = Object.values(r.metaBy || {}).length ? Object.values(r.metaBy) : [m];
     const ago = (t) => (t ? Math.round((Date.now() - t) / 1000) + ' sn' : null);
-    const dg = JSON.stringify({ v: chrome.runtime.getManifest?.().version, games: m.games, odds: m.odds, pairs: r.pairs, ready: r.ready, found: r.list.length, eslesme: r.mstat, tabs: tabs.map((t) => ({ ver: t.ver || "eski", crawl: t.crawl, want: t.want, wantKnown: t.wantKnown, due: t.due, pumpAt: ago(t.pumpAt), listTry: ago(t.listTry), gameTry: ago(t.gameTry), host: t.host, ago: Math.round((Date.now() - (t.at || 0)) / 60000), listOk: t.listOk, err: t.err, mine: t.mineGames, mineOdds: t.mineOdds, fails: t.fails, listTpl: t.listTpl, listPath: t.listPath, gameTpl: t.gameTpl, gamePath: t.gamePath, diag: t.diag || [], shapes: t.shapes || [] })) });
+    const dg = JSON.stringify({ v: chrome.runtime.getManifest?.().version, games: m.games, odds: m.odds, pairs: r.pairs, ready: r.ready, found: r.list.length, eslesme: r.mstat, tabs: tabs.map((t) => ({ ver: t.ver || "eski", crawl: t.crawl, want: t.want, wantKnown: t.wantKnown, due: t.due, dueLeagues: t.dueLeagues, blocked: t.blocked, pumpAt: ago(t.pumpAt), listTry: ago(t.listTry), gameTry: ago(t.gameTry), host: t.host, ago: Math.round((Date.now() - (t.at || 0)) / 60000), listOk: t.listOk, err: t.err, mine: t.mineGames, mineOdds: t.mineOdds, fails: t.fails, listTpl: t.listTpl, listPath: t.listPath, gameTpl: t.gameTpl, gamePath: t.gamePath, diag: t.diag || [], shapes: t.shapes || [] })) });
     const diagBox = '<details class="kk-arb-diag"><summary>Tanı bilgisi (1xBet okunmuyorsa kopyalayıp gönder)</summary><p>1xBet sitesinin kullandığı istek adresleri ve gelen verinin biçimi. Çerez, kimlik ya da hesap bilgisi içermez.</p>'
       + '<button type="button" class="kk-chip kk-arb-diag-copy">' + ICON.copy + 'Kopyala</button><textarea readonly rows="8">' + esc(dg) + '</textarea></details>';
     const tabLine = tabs.length > 1 ? '<p class="kk-banner">Açık 1xBet sekmeleri: ' + tabs.map((t) => esc(t.host) + ' (' + (t.mineGames || 0) + ' maç' + (t.err ? ', ' + esc(t.err) : '') + ')').join(' · ') + '</p>' : '';
