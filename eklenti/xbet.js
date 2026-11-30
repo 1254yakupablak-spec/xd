@@ -48,6 +48,8 @@
       si: si ?? null,
       sportName: str(o.SE) || str(so?.nameEng) || str(o.sportNameEng) || str(so?.name) || str(o.SN) || str(o.sportName) || SPORT_NAMES[si] || null,
       // alt oyun (yarı, korner …): ana maç değil
+      cid: o.constId ?? o.mainConstId ?? o.CI ?? null,
+      lid: o.liga?.id ?? o.LI ?? null,
       sub: !!(str(o.TG) || str(o.PN) || (o.mainGameId != null && o.id != null && String(o.mainGameId) !== String(o.id))),
       v: 2,
     };
