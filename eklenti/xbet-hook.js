@@ -33,7 +33,7 @@
   // ---------- tanı ----------
   const diag = [];
   let diagT = null;
-  const SHOW = /^(sports|lng|mode|count|gr|partner|country|getempty|grmode|markettype|issubgames|groupevents|countevents|virtualsports|champs|cfview|ref|sport|sportid|type)$/i;
+  const SHOW = /^(sports|lng|mode|count|gr|partner|country|getempty|grmode|markettype|issubgames|groupevents|countevents|virtualsports|champs|cfview|ref|sport|sportid|type|selectedms|champs|champids|sportids|ms|subsportid|champ)$/i;
   function note(url, status, size, src, hdrs = null) {
     let u;
     try { u = new URL(url, location.href); } catch { return; }
