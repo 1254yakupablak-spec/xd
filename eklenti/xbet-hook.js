@@ -39,7 +39,7 @@
     try { u = new URL(url, location.href); } catch { return; }
     if (u.origin !== location.origin || SKIP.test(u.pathname) || !/service-api|feed|line|game|sport|event|champ/i.test(u.pathname)) return;
     const q = [...u.searchParams].map(([k, v]) => (SHOW.test(k) ? `${k}=${v.slice(0, 24)}` : k)).join('&');
-    const key = `${src} ${u.pathname}`;
+    const key = src === 'ext' ? `${src} ${u.pathname}?${q}` : `${src} ${u.pathname}`;
     const i = diag.findIndex((d) => d.key === key);
     if (i >= 0) diag.splice(i, 1);
     diag.push({ key, p: u.pathname, q, st: status, n: size, src, h: hdrs ? Object.keys(hdrs).join(',') : undefined, at: Date.now() });
@@ -160,8 +160,16 @@
       // Sayfanın kendi liste isteği öğrenildiyse: aynı adres ve başlıklarla, daha çok maç (count) ve İngilizce adlarla.
       // Site değiştirilmiş isteği kabul etmezse sırayla daha az değişikliğe, en sonda isteğin aynısına düşülür.
       if (tpl.list) {
-        const v = (count, en) => { const u = new URL(tpl.list.url); if (count && u.searchParams.has('count')) u.searchParams.set('count', String(count)); if (en && u.searchParams.has('lng')) u.searchParams.set('lng', 'en'); return [u.href, tpl.list.headers]; };
-        tryAll('list3', [v(1000, true), v(1000, false), v(300, true), v(0, true), v(0, false)], run.tag);
+        // sport: branş numarası (sitenin parametre adı bilinmiyor: sırayla sports / sportId / sport denenir).
+        const v = (count, en, sk) => {
+          const u = new URL(tpl.list.url);
+          if (count && u.searchParams.has('count')) u.searchParams.set('count', String(count));
+          if (en && u.searchParams.has('lng')) u.searchParams.set('lng', 'en');
+          if (sk) u.searchParams.set(sk, String(run.sport));
+          return [u.href, tpl.list.headers];
+        };
+        if (run.sport) tryAll('listSp', [v(0, true, 'sports'), v(0, true, 'sportId'), v(0, true, 'sport')], run.tag);
+        else tryAll('list3', [v(0, true), v(0, false)], run.tag);
         return;
       }
       if (!run.sport) { post({ __kxFail: true, tag: run.tag, status: 'kalıp yok' }); return; }
