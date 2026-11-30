@@ -214,13 +214,9 @@
     const bySport = {};
     try {
       r = await run({ kind: 'list' });
-      for (const sid of [...sportIds].slice(0, 40)) {
-        const rs = await run({ kind: 'list', sport: sid });
-        bySport[sid] = rs.ok ? rs.ids.length : String(rs.status);
-        if (rs.ok && rs.ids.length && !(r.ok && r.ids.length)) r = rs;
-      }
     } finally { listing = false; }
-    meta.listBySport = bySport;
+    delete meta.listBySport;
+    void bySport;
     const ok = r.ok && r.ids.length > 0;
     meta.listOk = ok;
     meta.listAt = Date.now();
@@ -237,6 +233,9 @@
     busy = true;
     try {
       const due = want.filter((id) => games[id] && (!odds[id]?.full || Date.now() - odds[id].at > ttl(games[id])));
+      meta.due = due.length;
+      meta.pumpAt = Date.now();
+      dirty = true;
       let i = 0;
       const worker = async () => {
         while (i < due.length && alive) {
@@ -251,6 +250,8 @@
   }
   async function readWant() {
     try { want = ((await chrome.storage.local.get('xbWant')).xbWant || []).map(String); } catch { alive = false; }
+    meta.want = want.length;
+    meta.wantKnown = want.filter((id) => games[id]).length;
   }
   chrome.storage.onChanged.addListener((ch, area) => {
     if (area === 'local' && ch.xbWant) { want = (ch.xbWant.newValue || []).map(String); meta.want = want.length; dirty = true; pump(); }
@@ -262,6 +263,6 @@
     await readWant();
     // Sayfa kendi listesini yüklesin, kalıp öğrenilsin diye biraz beklenir.
     setTimeout(async () => { await refreshList(); pump(); }, 6000);
-    setInterval(async () => { dirty = true; if (Date.now() - meta.listAt > LIST_EVERY) await refreshList(); pump(); }, 60 * 1000);
+    setInterval(async () => { dirty = true; await readWant(); if (Date.now() - meta.listAt > LIST_EVERY) await refreshList(); pump(); }, 60 * 1000);
   })();
 })();
