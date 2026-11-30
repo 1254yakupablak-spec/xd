@@ -2145,6 +2145,9 @@
     if (!host || !a.xCid || !a.xLid || !/^[a-z0-9.-]+$/i.test(host)) return null;
     return 'https://' + host + '/tr/line/' + slugX(a.xSport || 'football') + '/' + a.xLid + '-' + slugX(a.xLeague) + '/' + a.xCid + '-' + slugX(a.xHome + ' ' + a.xAway);
   }
+  // Arbitraj kartı (sade): başlıkta maç + kâr; her oyun tek satır (site · ne oynanır · oran · yatır · bağlantı);
+  // altta tek satırda toplam yatırım ve her sonuçta dönen para. "Ne olursa kazanır" seçimin üstüne gelince görünür.
+  const sameName = (a, b) => slugX(a) === slugX(b);
   function arbCard(a) {
     const S = ARBO.stake > 0 ? ARBO.stake : 1000;
     const inv = a.legs.map((l) => 1 / l.c);
@@ -2152,32 +2155,31 @@
     const stakes = inv.map((v) => (S * v) / sum);
     const ret = S / sum;
     const t = Date.parse(a.start);
-    const odd = a.profit > 0.12; // çok yüksek kâr: büyük ihtimalle pazar/maç eşleşmesi yanlış
+    const odd = a.profit > 0.12;
     const stale = Date.now() - a.xAt > 10 * 60 * 1000;
-    const title = (FAM_TR[a.fam] || a.fam) + (a.line != null && a.fam !== 'ahot' ? ' · ' + a.line : '');
+    const title = (FAM_TR[a.fam] || a.fam) + (a.line != null && a.fam !== 'ahot' ? ' ' + a.line : '');
     const link = xLink(a);
-    const legHtml = (l, i) => {
+    const xDiff = a.sw || !sameName(a.xHome, a.home) || !sameName(a.xAway, a.away);
+    const row = (l, i) => {
       const q = l.site === '6q';
       const p = pickText(l.key, a);
-      return '<div class="kk-ac-leg kk-ac-leg--' + (q ? 'q' : 'x') + '">'
-        + '<div class="kk-ac-leg-top"><span class="kk-ac-step">' + (i + 1) + '</span><span class="kk-site kk-site--' + (q ? 'q' : 'x') + '">' + l.site + '</span>'
-        + (q ? '<span class="kk-ac-where">6q · Spor bülteni</span>'
-          : (link ? '<a class="kk-ac-open" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">1xBet\'te aç ' + ICON.out + '</a>' : '<span class="kk-ac-where">1xBet</span>'))
-        + '</div>'
-        + '<div class="kk-ac-pick">' + esc(p.pick) + '</div>'
-        + '<div class="kk-ac-how">' + esc(p.how) + '</div>'
-        + (!q ? '<div class="kk-ac-xname">1xBet\'te maç: <b>' + esc(a.xHome) + ' – ' + esc(a.xAway) + '</b>' + (a.sw ? ' <em>(ev/deplasman ters yazılı)</em>' : '') + '</div>' : '')
-        + '<div class="kk-ac-nums"><span><small>Oran</small><b>' + String(Math.round(l.c * 1000) / 1000) + '</b></span><span><small>Yatır</small><b class="kk-ac-stake">' + fmtN(stakes[i]) + '</b></span><span><small>Tutarsa</small><b>' + fmtN(stakes[i] * l.c) + '</b></span></div>'
+      const sub = !q && xDiff ? '<small>1xBet\'te: ' + esc(a.xHome) + ' – ' + esc(a.xAway) + (a.sw ? ' · ev/dep ters' : '') + '</small>' : '';
+      return '<div class="kk-ar">'
+        + '<span class="kk-ar-site kk-ar-site--' + (q ? 'q' : 'x') + '">' + (q ? '6q' : '1xBet') + '</span>'
+        + '<div class="kk-ar-pick" title="' + esc(p.how) + '"><b>' + esc(p.pick) + '</b>' + sub + '</div>'
+        + '<div class="kk-ar-num"><small>Oran</small><b>' + String(Math.round(l.c * 100) / 100) + '</b></div>'
+        + '<div class="kk-ar-num kk-ar-num--stake"><small>Yatır</small><b>' + fmtN(stakes[i]) + '</b></div>'
+        + (q ? '<span class="kk-ar-go"></span>' : link ? '<a class="kk-ar-go is-link" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" title="1xBet\'te maçı aç">' + ICON.out + '</a>' : '<span class="kk-ar-go"></span>')
         + '</div>';
     };
-    return '<article class="kk-ac ' + (a.profit > 0 ? 'is-up' : 'is-near') + (odd ? ' is-odd' : '') + '">'
-      + '<header class="kk-ac-head"><div class="kk-ac-match"><span class="kk-ac-meta">' + esc(spTr(a)) + ' · ' + esc(day(t)) + ' ' + esc(hm(t)) + '</span>'
-      + '<b>' + esc(a.home) + ' <span>–</span> ' + esc(a.away) + '</b><small>' + esc(title) + '</small></div>'
-      + '<div class="kk-ac-profit"><b>' + (a.profit >= 0 ? '+' : '−') + '%' + Math.abs(a.profit * 100).toFixed(2) + '</b><small>' + (a.profit > 0 ? 'garanti kâr' : 'zarar') + '</small></div></header>'
-      + (odd ? '<p class="kk-arb-warn">Kâr çok yüksek: maç ya da pazar yanlış eşleşmiş olabilir. İki sitede de aynı maç ve aynı pazar mı, oynamadan önce kontrol et.</p>' : '')
-      + '<div class="kk-ac-legs">' + a.legs.map(legHtml).join('') + '</div>'
-      + '<footer class="kk-ac-foot"><span>Toplam <b>' + fmtN(S) + '</b> yatır → hangi sonuç çıkarsa çıksın <b>' + fmtN(ret) + '</b> geri al <b class="' + tone(ret - S) + '">(' + (ret - S >= 0 ? '+' : '−') + fmtN(Math.abs(ret - S)) + ')</b></span>'
-      + '<span class="kk-ac-age">' + (a.manual ? 'görev eşleştirdi · ' : '') + '1xBet oranı ' + (stale ? '<em class="is-down">' + minsAgo(a.xAt) + '</em>' : minsAgo(a.xAt)) + '</span></footer></article>';
+    return '<article class="kk-ac2' + (a.profit > 0 ? ' is-up' : ' is-near') + (odd ? ' is-odd' : '') + '">'
+      + '<header><div class="kk-ac2-title"><b>' + esc(a.home) + ' – ' + esc(a.away) + '</b>'
+      + '<small>' + esc(spTr(a)) + ' · ' + esc(day(t)) + ' ' + esc(hm(t)) + ' · ' + esc(title) + '</small></div>'
+      + '<span class="kk-ac2-pct">' + (a.profit >= 0 ? '+' : '−') + '%' + Math.abs(a.profit * 100).toFixed(2) + '</span></header>'
+      + (odd ? '<p class="kk-arb-warn">Kâr çok yüksek: yanlış eşleşme olabilir, iki sitede kontrol et.</p>' : '')
+      + '<div class="kk-ac2-rows">' + a.legs.map(row).join('') + '</div>'
+      + '<footer><span><b>' + fmtN(S) + '</b> yatır → her sonuçta <b>' + fmtN(ret) + '</b> al <b class="' + tone(ret - S) + '">' + (ret - S >= 0 ? '+' : '−') + fmtN(Math.abs(ret - S)) + '</b></span>'
+      + '<em class="' + (stale ? 'is-down' : '') + '">' + (a.manual ? 'görev eşleştirdi · ' : '') + '1xBet ' + minsAgo(a.xAt) + '</em></footer></article>';
   }
   function arbStatusHtml(r) {
     const m = r?.meta;
