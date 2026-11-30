@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "KOKLEYİCİ SPORTS",
-  "version": "5.10.0",
+  "version": "5.10.1",
   "description": "6q Goal Mix kupon asistanı ve 6q ↔ 1xBet arbitraj tarayıcı.",
   "permissions": [
     "storage",
