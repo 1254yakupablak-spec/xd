@@ -15,7 +15,7 @@
   const FULL = /gameEvents|GetGameZip/i; // maçın bütün oranları (liste yanıtı sadece ana oranları verir)
   let games = {};
   let odds = {};
-  let meta = { host: location.hostname, listOk: null, listAt: 0, gameTpl: false, listTpl: false, err: null, fails: 0 };
+  let meta = { ver: (() => { try { return chrome.runtime.getManifest().version; } catch { return '?'; } })(), host: location.hostname, listOk: null, listAt: 0, gameTpl: false, listTpl: false, err: null, fails: 0 };
   let dirty = false;
   let alive = true;
 
