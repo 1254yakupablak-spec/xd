@@ -8,15 +8,15 @@
   "portableSha256": "9eb1cfa70405b28bc0c662bde0cc64dcb6390e85043cedec4f424f7f6b7fabea"
  },
  "ui": {
-  "version": "7.7.3",
+  "version": "7.7.4",
   "minApp": "1.1.0",
-  "notes": "Maç listesi 72 saate çıktı (6q ile aynı); U21/rezerv takımlar eşleşiyor.",
+  "notes": "Tarama ilerlemesi tek çubukta, tarama bitene kadar.",
   "files": {
-   "content.js": "5742cd27ae6804d56a6e64e620a0f817fc933c1b756f43eef80dcea9324e5f04",
+   "content.js": "eb098b7c31c190e7821b918172ba41e578cb445d402f8497d72e0fe214516497",
    "styles.css": "3796b6fb2abeebbf6663e9ba0f18ee38c6288a01b71e25c558ce61eb14181064",
    "background.js": "4927b79bf6e31a7fd7d656076c43bd2af92fd56a45e424ef2b606e6b24f94ebf",
    "teams.json": "c5fbcc048c0ca7b93adc71b705e33f8244c3c1b4d7b35a5468ab1e8964ca275b",
-   "manifest.json": "c5b1f29b61ee6d0b8ad4fc1fd88a97f7ad36568cbf3e1e6f9d9b9abcbc2e14ba"
+   "manifest.json": "38ad2be653b0692d3dfb6d36797817597b9ad475518e07002cb610f2376859ea"
   }
  }
 }
