@@ -794,3 +794,21 @@ html.kk-app-on body > *:not(.kk-modal):not(script):not(style):not(link) { visibi
 .kk-all-nums b.is-bad { color: #ff7a7a; }
 .kk-all-act { display: flex; justify-content: flex-end; gap: 8px; padding: 0 18px 18px; }
 .kk-all-act .kk-btn { width: auto; }
+
+/* ---------- 7.3: ortadaki Tara ---------- */
+.kk-scan-hero { min-height: 340px; justify-content: center; }
+.kk-scan-hero .kk-btn { width: auto; margin-top: 14px; padding: 12px 34px; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
+.kk-scan-hero .kk-btn svg, .kk-api-all svg { width: 15px; height: 15px; }
+.kk-api-all { display: inline-flex; align-items: center; gap: 6px; }
+.kk-api-all.is-busy svg { animation: kk-spin 1s linear infinite; }
+@keyframes kk-spin { to { transform: rotate(360deg); } }
+.kk-ar-site--q + .kk-ar-pick ~ .kk-ar-go.is-link { color: var(--acc); }
+
+/* ---------- 7.3: hızlı geçişler (kısa, gecikmesiz) ---------- */
+.kk-ind { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), width 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease; }
+.kk-main.kk-anim-in > * { animation: kk-fade 0.16s ease-out both; animation-delay: 0s !important; }
+.kk-anim-in .kk-arb-list > .kk-ac2, .kk-anim-in .kk-rows > .kk-row { animation: none; }
+.kk-shell .kk-sub { animation: none; }
+.kk-pane > * { animation: kk-fade 0.16s ease-out both; }
+.kk-mode, .kk-tab, .kk-sport button { transition: color 0.15s ease, transform 0.1s ease; }
+.kk-api-bar .kk-api-all { margin-left: auto; }
