@@ -9,7 +9,7 @@
   window.__kxReader = true;
 
   const SPORT_NAMES = { 1: 'Football', 2: 'Ice Hockey', 3: 'Basketball', 4: 'Tennis', 6: 'Volleyball', 8: 'Handball' };
-  const LIST_EVERY = 5 * 60 * 1000;
+  const LIST_EVERY = 20 * 60 * 1000; // bütün liglerin taranması
   const KEEP_PAST = 3 * 3600 * 1000;
   const FEED = /line-?feed|gameEvents|GetGameZip|Get1x2/i; // sadece maç bülteni yanıtları (istatistik, banner vb. değil)
   const FULL = /gameEvents|GetGameZip/i; // maçın bütün oranları (liste yanıtı sadece ana oranları verir)
@@ -206,7 +206,53 @@
 
   // Maç listesi: sayfanın kendi liste isteğinin kalıbıyla (öğrenildiyse), daha çok maç isteyerek.
   let listing = false;
+  // Bütün ligler: menüden (bölüm → branş → lig / ülke grubu → alt lig) gezilir, her ligin maçları ayrı istenir.
+  // Sadece 6q'da da olan branşlar. Ülke grubunda (ör. İngiltere) maç gelmez; grubun alt ligleri istenir.
+  const CRAWL_SPORTS = /^(football|basketball|tennis|ice hockey|volleyball|handball|baseball|american football|esports|cricket|rugby|water polo|bandy|floorball|boxing|australian rules)$/i;
+  const secOf = (data, s) => (Array.isArray(data) ? data.find((x) => x.menuSectionId === s) : null);
+  const ligasOf = (data, s, sp) => (secOf(data, s)?.sports || []).find((x) => x.id === sp)?.ligas || [];
+  async function crawl() {
+    if (listing) return;
+    listing = true;
+    const t0 = Date.now();
+    let reqs = 0;
+    let leagues = 0;
+    let found = 0;
+    const R = async (req) => { reqs++; return run(req); };
+    const take = (r) => { if (r.ok && r.ids.length) { leagues++; found += r.ids.length; return true; } return false; };
+    try {
+      const top = await R({ kind: 'menu', ms: null });
+      if (!top.ok) { meta.err = 'menü alınamadı (' + top.status + ')'; return; }
+      const jobs = [];
+      for (const s of [2, 1]) for (const sp of secOf(top.data, s)?.sports || []) if (CRAWL_SPORTS.test(String(sp.name || '')) && sp.gamesCount > 0) jobs.push([s, sp.id, sp.name]);
+      for (const [s, sp, name] of jobs) {
+        const m = await R({ kind: 'menu', ms: s + '.' + sp });
+        const ligas = ligasOf(m.data, s, sp).filter((l) => l.gamesCount > 0);
+        let i = 0;
+        const worker = async () => {
+          while (i < ligas.length && alive) {
+            const l = ligas[i++];
+            if (take(await R({ kind: 'list', ms: s + '.' + sp + '.' + l.id }))) continue;
+            const g = await R({ kind: 'menu', ms: s + '.' + sp + '.' + l.id });
+            const subs = (ligasOf(g.data, s, sp).find((x) => x.id === l.id)?.subLigas || []).filter((x) => x.gamesCount > 0);
+            for (const su of subs) take(await R({ kind: 'list', ms: s + '.' + sp + '.' + su.id }));
+          }
+        };
+        await Promise.all([worker(), worker(), worker()]);
+        meta.crawl = { running: true, at: t0, reqs, leagues, found, now: name };
+        dirty = true;
+      }
+      meta.crawl = { at: Date.now(), took: Math.round((Date.now() - t0) / 1000), sports: jobs.length, reqs, leagues, found };
+      meta.listOk = found > 0;
+      meta.err = found > 0 ? null : 'tarama maç bulamadı';
+    } finally {
+      listing = false;
+      meta.listAt = Date.now();
+      dirty = true;
+    }
+  }
   async function refreshList() {
+    if (meta.listTpl) return crawl();
     if (listing) return;
     listing = true;
     meta.listTry = Date.now();
