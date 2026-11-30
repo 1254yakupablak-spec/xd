@@ -6,7 +6,8 @@
   if (window.top !== window || window.__kxReader || !/1xbet/i.test(location.hostname)) return;
   window.__kxReader = true;
 
-  const SPORT = { 1: 'football', 3: 'basketball' };
+  // 1xBet branş no → ad (maç listesi gelince 1xBet'in kendi adlarıyla güncellenir).
+  const SPORT_NAMES = { 1: 'Football', 2: 'Ice Hockey', 3: 'Basketball', 4: 'Tennis', 6: 'Volleyball', 8: 'Handball' };
   const LIST_EVERY = 5 * 60 * 1000;
   const KEEP_PAST = 3 * 3600 * 1000;
   let games = {};
@@ -39,7 +40,8 @@
       id: String(id), home, away, start,
       homeEng: str(o.O1E) || engOf(o.opponent1), awayEng: str(o.O2E) || engOf(o.opponent2),
       league: str(o.L) || str(o.LE) || nameOf(o.liga) || nameOf(o.league) || '',
-      sport: SPORT[si] || null,
+      si: si ?? null,
+      sportName: str(o.SE) || str(o.SN) || str(o.sportName) || str(o.sport?.name) || SPORT_NAMES[si] || null,
       sub: !!(str(o.TG) || str(o.PN)), // alt oyun (yarı, korner …): ana maç değil
     };
   }
@@ -69,7 +71,7 @@
     const g = asGame(node);
     if (g && !g.sub) {
       const old = games[g.id] || {};
-      games[g.id] = { ...old, ...g, sport: g.sport || old.sport || null, seenAt: Date.now() };
+      games[g.id] = { ...old, ...g, sportName: g.sportName || old.sportName || null, seenAt: Date.now() };
       const rec = {};
       for (const k of ['E', 'AE', 'GE', 'eventGroups', 'centralBlockEventGroups', 'events']) if (node[k]) oddsDeep(rec, node[k]);
       if (Object.keys(rec).length) {
@@ -124,7 +126,7 @@
     if (d.__kxFeed) {
       const ids = absorb(d.data);
       const cb = d.tag && waiting.get(d.tag);
-      if (cb) { waiting.delete(d.tag); cb({ ok: true, ids }); }
+      if (cb) { waiting.delete(d.tag); cb({ ok: true, ids, data: d.data }); }
       return;
     }
     if (d.__kxFail) {
@@ -133,13 +135,25 @@
     }
   });
 
+  // Bütün branşlar: önce 1xBet'in branş listesi (adlarıyla), sonra her branşın maç listesi.
   async function refreshList() {
     let ok = false;
-    for (const sp of [1, 3]) {
+    let ids = [];
+    const sr = await run({ kind: 'sports' });
+    const arr = sr.ok ? (Array.isArray(sr.data?.Value) ? sr.data.Value : Array.isArray(sr.data) ? sr.data : []) : [];
+    for (const x of arr) {
+      const id = x.I ?? x.id;
+      const nm = str(x.N) || str(x.name);
+      if (id != null && nm) { SPORT_NAMES[id] = nm; ids.push(id); }
+    }
+    if (!ids.length) ids = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 26, 29, 30, 31, 40, 66];
+    meta.sports = ids.length;
+    for (const sp of ids) {
       const r = await run({ kind: 'list', sport: sp });
       if (r.ok && r.ids.length) ok = true;
-      else meta.err = `maç listesi alınamadı (${r.status ?? 'boş'})`;
+      else if (!r.ok) meta.err = `maç listesi alınamadı (${r.status})`;
     }
+    if (!ok && !meta.err) meta.err = 'maç listesi boş geldi';
     meta.listOk = ok;
     meta.listAt = Date.now();
     if (ok) meta.err = null;
