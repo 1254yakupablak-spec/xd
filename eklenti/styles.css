@@ -812,3 +812,16 @@ html.kk-app-on body > *:not(.kk-modal):not(script):not(style):not(link) { visibi
 .kk-pane > * { animation: kk-fade 0.16s ease-out both; }
 .kk-mode, .kk-tab, .kk-sport button { transition: color 0.15s ease, transform 0.1s ease; }
 .kk-api-bar .kk-api-all { margin-left: auto; }
+
+/* ---------- 7.3: tarama ilerlemesi ---------- */
+.kk-scan-prog { margin-bottom: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--s1); }
+.kk-scan-prog-top { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.kk-scan-prog-top b { font-size: 18px; color: #fff; font-variant-numeric: tabular-nums; min-width: 52px; }
+.kk-scan-prog-top span { color: var(--mut); font-size: 13px; }
+.kk-scan-prog-track { height: 6px; border-radius: 99px; background: var(--s3); overflow: hidden; }
+.kk-scan-prog-track i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--acc); transition: width 0.35s ease; }
+
+.kk-all-sp { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.kk-all-sp span { padding: 4px 10px; border-radius: 99px; background: var(--s2); border: 1px solid var(--line); font-size: 12.5px; color: var(--mut); }
+.kk-all-sp b { color: var(--tx); margin-left: 3px; }
+.kk-main:has(> .kk-scan-prog) .kk-scan-hero { display: none; }
