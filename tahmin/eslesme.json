@@ -1,0 +1,51 @@
+{
+ "at": "2026-11-30T01:43:31.909Z",
+ "count": 5,
+ "pairs": {
+  "21004430": {
+   "x": "773500195",
+   "sw": false,
+   "home": "Tekstilshik",
+   "away": "FC Enisey",
+   "startsAt": "2026-11-30T15:00:00.000Z",
+   "note": "Tekstilshik = Tekstilshchik Ivanovo, Enisey = Yenisey Krasnoyarsk",
+   "at": "2026-11-30T01:43:31.494Z"
+  },
+  "21009646": {
+   "x": "775092399",
+   "sw": false,
+   "home": "Geelong Venom W",
+   "away": "Townsville Fire W",
+   "startsAt": "2026-12-01T08:00:00.000Z",
+   "note": "Aynı WNBL kadın maçı",
+   "at": "2026-11-30T01:43:31.495Z"
+  },
+  "21040600": {
+   "x": "774522100",
+   "sw": false,
+   "home": "FC Ahrobiznes Volochysk",
+   "away": "Kolos Kovalivka 2",
+   "startsAt": "2026-11-30T10:00:00.000Z",
+   "note": "Ahrobiznes = Agrobiznes Volochisk, Kolos 2 = Kolos II",
+   "at": "2026-11-30T01:43:31.495Z"
+  },
+  "21050008": {
+   "x": "774521198",
+   "sw": false,
+   "home": "FC Chernihiv",
+   "away": "Probiy Horodenka",
+   "startsAt": "2026-11-30T10:00:00.000Z",
+   "note": "FC Chernihiv = Chernigov, Horodenka = Gorodenka",
+   "at": "2026-11-30T01:43:31.495Z"
+  },
+  "21076883": {
+   "x": "775253085",
+   "sw": false,
+   "home": "Woori Bank Won Women",
+   "away": "Shinhan Bank S-Birds W",
+   "startsAt": "2026-11-30T10:00:00.000Z",
+   "note": "Aynı WKBL kadın maçı",
+   "at": "2026-11-30T01:43:31.495Z"
+  }
+ }
+}
