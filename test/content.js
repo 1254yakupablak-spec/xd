@@ -1798,13 +1798,12 @@
   // normal bültenindeki maçlarla eşleştirilir (saat ± 15 dk + takım adları), eşleşen maçların 1xBet'ten istenmesi
   // için liste yazılır (xbWant), iki sitenin aynı pazarları karşılaştırılır. Arbitraj: her sonucu bir sitede,
   // toplam 1/oran < 1 olacak şekilde oynamak (her sonuçta kâr). Bahis yapılmaz, sadece gösterilir.
-  // 6q pazar no → ortak aile. Basketbolda pazarlar uzatmalar dahil.
-  const Q_MAP = {
-    football: { 1: '1x2', 7: 'dc', 2: 'ou', 101: 'hou', 102: 'aou', 17: 'btts' },
-    basketball: { 1: '1x2', 7: 'dc', 28: 'ou', 221: 'hou', 220: 'aou', 226: 'win', 342: 'ah' },
-  };
+  // 6q pazar no → ortak aile (numaralar bütün branşlarda aynı). "ot" ile bitenler uzatmalar dahil; normal süre
+  // pazarlarıyla asla karşılaştırılmaz (yoksa sahte arbitraj çıkar).
+  const Q_FAM = { 1: '1x2', 7: 'dc', 2: 'ou', 28: 'ouot', 101: 'hou', 102: 'aou', 221: 'houot', 220: 'aouot', 17: 'btts', 52: 'w12', 226: 'winot', 342: 'ahot' };
   const numOf = (x) => { const v = parseFloat(String(x ?? '').replace(',', '.')); return Number.isFinite(v) ? v : null; };
   const lk = (x) => String(Math.round(x * 100) / 100);
+  const OU_FAMS = ['ou', 'ouot', 'hou', 'houot', 'aou', 'aouot'];
   // 6q seçimi → anahtar. Handikapta her seçeneğin çizgisi kendi tarafına göre ("1" +6.5 = ev +6.5, "2" −6.5 =
   // deplasman −6.5); anahtar ev sahibinin handikabıdır.
   function qKey(fam, o) {
@@ -1812,18 +1811,20 @@
     const L = numOf(o.line);
     if (fam === '1x2') return /^[1X2]$/.test(n) ? '1x2|' + n : null;
     if (fam === 'dc') return /^(1X|12|X2)$/.test(n) ? 'dc|' + n : null;
-    if (fam === 'win') return /^[12]$/.test(n) ? 'win|' + n : null;
+    if (fam === 'w12' || fam === 'winot') return /^[12]$/.test(n) ? fam + '|' + n : null;
     if (fam === 'btts') return /^yes$/i.test(n) ? 'btts|Y' : /^no$/i.test(n) ? 'btts|N' : null;
-    if (fam === 'ah') return L == null || !/^[12]$/.test(n) ? null : 'ah|' + lk(n === '1' ? L : -L) + '|' + n;
+    if (fam === 'ahot') return L == null || !/^[12]$/.test(n) ? null : 'ahot|' + lk(n === '1' ? L : -L) + '|' + n;
     if (L == null) return null;
     return /^over$/i.test(n) ? fam + '|' + lk(L) + '|O' : /^under$/i.test(n) ? fam + '|' + lk(L) + '|U' : null;
   }
-  function qOdds(d, sp) {
-    const map = Q_MAP[sp] || {};
+  function qOdds(d) {
     const out = {};
-    for (const m of d?.markets || []) {
-      const fam = map[m.marketTypeId];
-      if (!fam || m.status !== 'OPEN') continue;
+    const ms = d?.markets || [];
+    // "12" (52): beraberliği olan branşlarda "1 ya da 2" demek olabilir; sadece 1X2 pazarı olmayan maçlarda kazanan sayılır.
+    const hasDraw = ms.some((m) => m.marketTypeId === 1);
+    for (const m of ms) {
+      const fam = Q_FAM[m.marketTypeId];
+      if (!fam || m.status !== 'OPEN' || (fam === 'w12' && hasDraw)) continue;
       for (const o of m.outcomes || []) {
         if (!o.active) continue;
         const k = qKey(fam, o);
@@ -1833,11 +1834,14 @@
     }
     return out;
   }
+  // 1xBet'te toplam ve handikap pazarı uzatmalar dahil olan branşlar (diğerlerinde normal süre).
+  const XB_OT = new Set(['basketball', 'baseball', 'american-football']);
   // 1xBet tür kodu (T) + çizgi (P) → anahtar. 1-3 maç sonucu, 4-6 çifte şans, 7/8 handikap (ev / deplasman
   // handikabı), 9/10 toplam Üst/Alt, 11-14 takım toplamları, 180/181 karşılıklı gol, 401/402 kazanan (uzatma dahil).
-  function xKey(t, p) {
+  function xKey(t, p, ot) {
     const P = numOf(p);
     const L = (f) => (P == null ? null : f);
+    const o = ot ? 'ot' : '';
     switch (Number(t)) {
       case 1: return '1x2|1';
       case 2: return '1x2|X';
@@ -1845,28 +1849,31 @@
       case 4: return 'dc|1X';
       case 5: return 'dc|12';
       case 6: return 'dc|X2';
-      case 7: return L('ah|' + lk(P) + '|1');
-      case 8: return L('ah|' + lk(-P) + '|2');
-      case 9: return L('ou|' + lk(P) + '|O');
-      case 10: return L('ou|' + lk(P) + '|U');
-      case 11: return L('hou|' + lk(P) + '|O');
-      case 12: return L('hou|' + lk(P) + '|U');
-      case 13: return L('aou|' + lk(P) + '|O');
-      case 14: return L('aou|' + lk(P) + '|U');
+      case 7: return ot ? L('ahot|' + lk(P) + '|1') : null;
+      case 8: return ot ? L('ahot|' + lk(-P) + '|2') : null;
+      case 9: return L('ou' + o + '|' + lk(P) + '|O');
+      case 10: return L('ou' + o + '|' + lk(P) + '|U');
+      case 11: return L('hou' + o + '|' + lk(P) + '|O');
+      case 12: return L('hou' + o + '|' + lk(P) + '|U');
+      case 13: return L('aou' + o + '|' + lk(P) + '|O');
+      case 14: return L('aou' + o + '|' + lk(P) + '|U');
       case 180: return 'btts|Y';
       case 181: return 'btts|N';
-      case 401: return 'win|1';
-      case 402: return 'win|2';
+      case 401: return 'winot|1';
+      case 402: return 'winot|2';
       default: return null;
     }
   }
-  function xOdds(rec) {
+  function xOdds(rec, slug) {
     const out = {};
+    const ot = XB_OT.has(slug);
     for (const [k, c] of Object.entries(rec?.o || {})) {
       const i = k.indexOf('|');
-      const kk = xKey(k.slice(0, i), k.slice(i + 1));
+      const kk = xKey(k.slice(0, i), k.slice(i + 1), ot);
       if (kk && c > 1) out[kk] = c;
     }
+    // Beraberliği olmayan maç (tenis, voleybol, e-spor …): 1 ve 2 kazanan demek.
+    if (!out['1x2|X'] && out['1x2|1'] && out['1x2|2']) { out['w12|1'] = out['1x2|1']; out['w12|2'] = out['1x2|2']; }
     return out;
   }
   // Karşılaştırılan sonuç kümeleri (her biri tek başına bütün sonuçları kapsar).
@@ -1875,17 +1882,14 @@
     const seen = new Set();
     for (const k of keys) {
       const p = k.split('|');
-      if (['ou', 'hou', 'aou'].includes(p[0])) {
-        const base = p[0] + '|' + p[1];
-        if (!seen.has(base)) { seen.add(base); out.push({ fam: p[0], line: p[1], legs: [base + '|O', base + '|U'] }); }
-      } else if (p[0] === 'ah') {
-        const base = 'ah|' + p[1];
-        if (!seen.has(base)) { seen.add(base); out.push({ fam: 'ah', line: p[1], legs: [base + '|1', base + '|2'] }); }
-      }
+      const two = OU_FAMS.includes(p[0]) ? ['O', 'U'] : p[0] === 'ahot' ? ['1', '2'] : null;
+      if (!two) continue;
+      const base = p[0] + '|' + p[1];
+      if (!seen.has(base)) { seen.add(base); out.push({ fam: p[0], line: p[1], legs: two.map((x) => base + '|' + x) }); }
     }
     out.push({ fam: '1x2', legs: ['1x2|1', '1x2|X', '1x2|2'] });
     out.push({ fam: 'msdc', legs: ['1x2|1', 'dc|X2'] }, { fam: 'msdc', legs: ['1x2|X', 'dc|12'] }, { fam: 'msdc', legs: ['1x2|2', 'dc|1X'] });
-    out.push({ fam: 'btts', legs: ['btts|Y', 'btts|N'] }, { fam: 'win', legs: ['win|1', 'win|2'] });
+    out.push({ fam: 'btts', legs: ['btts|Y', 'btts|N'] }, { fam: 'winot', legs: ['winot|1', 'winot|2'] }, { fam: 'w12', legs: ['w12|1', 'w12|2'] });
     return out;
   }
   // En iyi site dağılımı: her sonuç 6q ya da 1xBet'ten; iki site de kullanılmalı. Toplam 1/oran en küçük olan.
@@ -1897,8 +1901,7 @@
       let best = null;
       const walk = (i, pick) => {
         if (i === opts.length) {
-          const sites = new Set(pick.map((l) => l.site));
-          if (sites.size < 2) return;
+          if (new Set(pick.map((l) => l.site)).size < 2) return;
           const sum = pick.reduce((t, l) => t + 1 / l.c, 0);
           if (!best || sum < best.sum) best = { sum, legs: [...pick] };
           return;
@@ -1909,6 +1912,23 @@
       if (best && best.sum < 1.02) out.push({ ...cb, legs: best.legs, sum: best.sum, profit: 1 / best.sum - 1 });
     }
     return out;
+  }
+  // Branş adı → 6q kısa adı (1xBet'in İngilizce adlarıyla eşleştirmek için).
+  const SPORT_ALIAS = { soccer: 'football', 'ice-hockey': 'ice-hockey', hockey: 'ice-hockey', esports: 'e-games', 'e-sports': 'e-games', cybersport: 'e-games', 'water-polo': 'waterpolo', rugby: 'rugby-union', 'aussie-rules': 'australian-rules', 'australian-football': 'australian-rules' };
+  const slugOf = (n) => { const k = String(n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return SPORT_ALIAS[k] || k; };
+  const XB_SI = { 1: 'football', 2: 'ice-hockey', 3: 'basketball', 4: 'tennis', 6: 'volleyball', 8: 'handball' };
+  const xSlug = (g) => (g.sportName ? slugOf(g.sportName) : XB_SI[g.si] || null);
+  // 6q branş listesi ve her branşın maç öncesi bülteni (10 dk önbellek).
+  let qSports = null;
+  const qBooks = new Map();
+  async function arbBook(sp) {
+    if (sp.slug === 'football' || sp.slug === 'basketball') return loadBook(sp.slug);
+    const h = qBooks.get(sp.id);
+    if (h && Date.now() - h.at < FRESH) return h.v;
+    const leagues = (await getJ('/sports/' + sp.id + '/leagues')).data || [];
+    const v = (await pool(leagues, 6, async (l) => (await getJ('/leagues/' + l.id + '/events?status=upcoming')).data || [])).flat().filter(Boolean);
+    qBooks.set(sp.id, { at: Date.now(), v });
+    return v;
   }
   const ARB_DET = new Map(); // 6q maç no → { at, o }
   let arbLast = null;
@@ -1922,13 +1942,23 @@
       await loadAliases();
       const now = Date.now();
       const pairs = [];
-      for (const sp of SPORT_KEYS) {
-        const xs = Object.values(xg).filter((g) => g.sport === sp && g.start * 1000 > now);
+      if (!qSports) { const r = await getJ('/sports'); qSports = (r.data || r || []).map((x) => ({ id: x.id, name: x.name, slug: x.slug || slugOf(x.name) })); }
+      const bySlug = new Map();
+      for (const g of Object.values(xg)) {
+        if (!(g.start * 1000 > now)) continue;
+        const k = xSlug(g);
+        if (!k) continue;
+        if (!bySlug.has(k)) bySlug.set(k, []);
+        bySlug.get(k).push(g);
+      }
+      for (const spo of qSports) {
+        const sp = spo.slug;
+        const xs = bySlug.get(sp) || [];
         if (!xs.length) continue;
-        const book = (await loadBook(sp)).filter((e) => { const t = Date.parse(e.startTime); return t > now + 2 * 60 * 1000 && t < now + 72 * 3600 * 1000; });
+        const book = (await arbBook(spo)).filter((e) => { const t = Date.parse(e.startTime); return t > now + 2 * 60 * 1000 && t < now + 72 * 3600 * 1000; });
         const gm = book.map((e) => ({ id: e.id, home: e.homeTeam, away: e.awayTeam, startsAt: e.startTime, e }));
         const m = matchEvents(gm, xs);
-        for (const g of gm) { const x = m.get(g.id); if (x) pairs.push({ sp, q: g.e, x }); }
+        for (const g of gm) { const x = m.get(g.id); if (x) pairs.push({ sp, spName: spo.name, q: g.e, x }); }
       }
       pairs.sort((a, b) => Date.parse(a.q.startTime) - Date.parse(b.q.startTime));
       // 1xBet okuyucusu bu maçların bütün oranlarını ister (yakın maçlar önce).
@@ -1938,7 +1968,7 @@
       await pool(ready, 6, async (p) => {
         const h = ARB_DET.get(p.q.id);
         const ttl = Date.parse(p.q.startTime) - Date.now() < 24 * 3600 * 1000 ? 3 * 60 * 1000 : 10 * 60 * 1000;
-        if (!h || Date.now() - h.at > ttl) ARB_DET.set(p.q.id, { at: Date.now(), o: qOdds(await getJ('/events/' + p.q.id), p.sp) });
+        if (!h || Date.now() - h.at > ttl) ARB_DET.set(p.q.id, { at: Date.now(), o: qOdds(await getJ('/events/' + p.q.id)) });
         onStep(++n, ready.length);
       });
       const list = [];
@@ -1946,8 +1976,8 @@
         const qd = ARB_DET.get(p.q.id);
         if (!qd) continue;
         const xr = xo[p.x.id];
-        for (const a of arbsFor(qd.o, xOdds(xr))) {
-          list.push({ ...a, sp: p.sp, home: p.q.homeTeam, away: p.q.awayTeam, start: p.q.startTime, xHome: p.x.home, xAway: p.x.away, xAt: xr.at, qAt: qd.at });
+        for (const a of arbsFor(qd.o, xOdds(xr, p.sp))) {
+          list.push({ ...a, sp: p.sp, spName: p.spName, home: p.q.homeTeam, away: p.q.awayTeam, start: p.q.startTime, xHome: p.x.home, xAway: p.x.away, xAt: xr.at, qAt: qd.at });
         }
       }
       list.sort((a, b) => b.profit - a.profit);
@@ -1962,16 +1992,18 @@
   const saveArbo = () => localStorage.setItem('kkArb', JSON.stringify(ARBO));
   const fmtN = (v) => v.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const minsAgo = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'az önce' : m + ' dk önce'; };
-  const FAM_TR = { ou: 'Toplam Alt/Üst', hou: 'Ev sahibi Alt/Üst', aou: 'Deplasman Alt/Üst', ah: 'Handikap', '1x2': 'Maç sonucu (1X2)', msdc: 'Maç sonucu + çifte şans', btts: 'Karşılıklı gol', win: 'Kazanan' };
+  const FAM_TR = { ou: 'Toplam Alt/Üst', ouot: 'Toplam Alt/Üst (uzatma dahil)', hou: 'Ev sahibi Alt/Üst', houot: 'Ev sahibi Alt/Üst (uzatma dahil)', aou: 'Deplasman Alt/Üst', aouot: 'Deplasman Alt/Üst (uzatma dahil)', ahot: 'Handikap (uzatma dahil)', '1x2': 'Maç sonucu (1X2)', msdc: 'Maç sonucu + çifte şans', btts: 'Karşılıklı gol', winot: 'Kazanan (uzatma dahil)', w12: 'Kazanan' };
+  const SP_TR = { football: 'Futbol', basketball: 'Basketbol', tennis: 'Tenis', 'ice-hockey': 'Buz hokeyi', volleyball: 'Voleybol', handball: 'Hentbol', baseball: 'Beyzbol', 'american-football': 'Amerikan futbolu', 'e-games': 'E-spor', cricket: 'Kriket', 'rugby-union': 'Rugby', waterpolo: 'Sutopu', bandy: 'Bandy', floorball: 'Floorball', boxing: 'Boks', 'australian-rules': 'Avustralya futbolu', 'horse-racing': 'At yarışı' };
+  const spTr = (a) => SP_TR[a.sp] || a.spName || a.sp;
   function selLabel(k, a) {
     const [fam, x, y] = k.split('|');
-    const ot = a.sp === 'basketball' ? ' (uzatma dahil)' : '';
     if (fam === '1x2') return x === '1' ? 'MS 1 · ' + a.home : x === 'X' ? 'MS X · beraberlik' : 'MS 2 · ' + a.away;
     if (fam === 'dc') return 'Çifte şans ' + x;
-    if (fam === 'win') return 'Kazanan · ' + (x === '1' ? a.home : a.away) + ot;
+    if (fam === 'w12' || fam === 'winot') return 'Kazanan · ' + (x === '1' ? a.home : a.away) + (fam === 'winot' ? ' (uzatma dahil)' : '');
     if (fam === 'btts') return x === 'Y' ? 'KG Var' : 'KG Yok';
-    if (fam === 'ah') { const h = Number(x); const v = y === '1' ? h : -h; return 'Handikap ' + (y === '1' ? a.home : a.away) + ' ' + (v > 0 ? '+' : '') + v + ot; }
-    const who = fam === 'hou' ? a.home + ' ' : fam === 'aou' ? a.away + ' ' : '';
+    if (fam === 'ahot') { const h = Number(x); const v = y === '1' ? h : -h; return 'Handikap ' + (y === '1' ? a.home : a.away) + ' ' + (v > 0 ? '+' : '') + v + ' (uzatma dahil)'; }
+    const ot = fam.endsWith('ot') ? ' (uzatma dahil)' : '';
+    const who = fam.startsWith('hou') ? a.home + ' ' : fam.startsWith('aou') ? a.away + ' ' : '';
     return who + x + ' ' + (y === 'O' ? 'Üst' : 'Alt') + ot;
   }
   function arbCard(a) {
@@ -1983,9 +2015,9 @@
     const t = Date.parse(a.start);
     const odd = a.profit > 0.12; // çok yüksek kâr: büyük ihtimalle pazar/maç eşleşmesi yanlış
     const stale = Date.now() - a.xAt > 10 * 60 * 1000;
-    const title = (FAM_TR[a.fam] || a.fam) + (a.line != null && a.fam !== 'ah' ? ' ' + a.line : '');
+    const title = (FAM_TR[a.fam] || a.fam) + (a.line != null && a.fam !== 'ahot' ? ' · ' + a.line : '');
     return '<article class="kk-arb-card ' + (a.profit > 0 ? 'is-up' : 'is-near') + (odd ? ' is-odd' : '') + '">'
-      + '<header><div><b>' + esc(a.home) + ' – ' + esc(a.away) + '</b><small>' + (a.sp === 'basketball' ? 'Basketbol' : 'Futbol') + ' · ' + esc(day(t)) + ' ' + esc(hm(t)) + ' · ' + esc(title) + '</small></div>'
+      + '<header><div><b>' + esc(a.home) + ' – ' + esc(a.away) + '</b><small>' + esc(spTr(a)) + ' · ' + esc(day(t)) + ' ' + esc(hm(t)) + ' · ' + esc(title) + '</small></div>'
       + '<span class="kk-arb-pct">' + (a.profit >= 0 ? '+' : '−') + '%' + Math.abs(a.profit * 100).toFixed(2) + '</span></header>'
       + (odd ? '<p class="kk-arb-warn">Kâr çok yüksek: maç ya da pazar yanlış eşleşmiş olabilir. İki sitede de aynı maç ve aynı pazar mı, oynamadan önce kontrol et.</p>' : '')
       + '<table class="kk-arb-table"><thead><tr><th>Site</th><th>Seçim</th><th>Oran</th><th>Yatır</th><th>Dönüş</th></tr></thead><tbody>'
@@ -2012,8 +2044,8 @@
     if (!main || tab !== 'arb') return;
     const r = arbLast;
     const keepScroll = main.querySelector('.kk-arb-list')?.scrollTop || 0;
-    const head = '<div class="kk-arb-head"><div><h3>Arbitraj · 6q ↔ 1xBet</h3><p>Aynı maçta sonuçları iki siteye bölerek her sonuçta kâr. Pazarlar: maç sonucu, çifte şans, Alt/Üst, takım Alt/Üst, karşılıklı gol; basketbolda uzatmalar dahil toplam, takım toplamı, handikap, kazanan.</p></div>'
-      + '<div class="kk-arb-tools">' + seg('arbSp', ARBO.sp, [['all', 'Tümü'], ['football', 'Futbol'], ['basketball', 'Basketbol']])
+    const head = '<div class="kk-arb-head"><div><h3>Arbitraj · 6q ↔ 1xBet</h3><p>Aynı maçta sonuçları iki siteye bölerek her sonuçta kâr. Bütün branşlar; pazarlar: maç sonucu, çifte şans, kazanan, Alt/Üst, takım Alt/Üst, karşılıklı gol, handikap. Uzatma dahil ve normal süre pazarları ayrı tutulur.</p></div>'
+      + '<div class="kk-arb-tools">' + '<select class="kk-input kk-arb-sp" name="arbSp">' + [['all', 'Bütün branşlar'], ...[...new Set((arbLast?.list || []).map((a) => a.sp))].map((k) => [k, SP_TR[k] || k])].map(([v, l]) => '<option value="' + esc(v) + '"' + (v === ARBO.sp ? ' selected' : '') + '>' + esc(l) + '</option>').join('') + '</select>'
       + '<label class="kk-stake">Toplam tutar<input type="number" min="1" step="any" inputmode="decimal" name="arbStake" value="' + ARBO.stake + '"></label>'
       + '<button type="button" class="kk-chip kk-arb-near' + (ARBO.near ? ' is-on' : '') + '">Yakın olanlar</button>'
       + '<button type="button" class="kk-chip kk-arb-refresh">' + ICON.refresh + 'Tara</button></div></div>';
@@ -2138,6 +2170,7 @@
         renderForm();
         return;
       }
+      if (t.name === 'arbSp') { ARBO.sp = t.value; saveArbo(); paintArb(); return; }
       if (t.name === 'arbStake') {
         const v = Number(String(t.value).replace(',', '.'));
         ARBO.stake = v > 0 ? v : 1000;
