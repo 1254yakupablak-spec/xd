@@ -1,5 +1,5 @@
 {
- "version": "6.4.0",
+ "version": "6.4.1",
  "files": [
   "BENIOKU.md",
   "background.js",
@@ -28,11 +28,11 @@
   "icons/icon16.png": "64d4c9b6afdaea94dbcf1e1419135c805f725acd",
   "icons/icon32.png": "f7458ff7d8e9d9920235686bb2b882ae12645b1e",
   "icons/icon48.png": "0b0255c08909759294514c14c865ec16ac42d8b1",
-  "manifest.json": "096141b26ee2672c4b4c4d0eb7ecb8782e293c75",
+  "manifest.json": "4d56369f9b1e5961b3fda6ac96bcca78df0594bb",
   "popup.css": "3d7196c2aa4bbc100beffd165f551eeb04816b91",
   "popup.html": "7b5a629a2223e6363bfe76a00aad889eb2a5fe77",
   "popup.js": "a28155764a9b4603f5d0e7c072e9aab0aaf43d17",
-  "styles.css": "87d73734c4fbcb3e22c211906df3c4aa6bedf90c",
+  "styles.css": "2d7ad26a3c3a26244d5affcf5ce55f30d3489f3f",
   "teams.json": "18a0dd814f5a0d54311be4dcc656978f92e17b8b",
   "update.css": "07cd06f5f68d360e488e515f69e3103231cd9bca",
   "update.html": "0bc3e46772901f05a32a9ab976344eb69c12d03a",
