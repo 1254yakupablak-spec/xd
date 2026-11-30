@@ -8,15 +8,15 @@
   "portableSha256": "7c283ef6fa2aedb76aa25b3c8cfe10d4abdb8380072855ab298997035ff7e197"
  },
  "ui": {
-  "version": "7.6.2",
+  "version": "7.7.0",
   "minApp": "1.1.0",
-  "notes": "6q sayfası artık arada görünmüyor; eşleşen bütün maçların arbitrajları listede.",
+  "notes": "Arbitrajda sıralama ve filtreler (kâr, saat, branş, gün, takım arama).",
   "files": {
-   "content.js": "c6e04acd29da09ad884a42c493f609e2ba270592e5fc98caa4f0b92b7b40e626",
+   "content.js": "22190dd02e7f6524edc024ec3dbe72d1bb265c1f4e2916fcbeb3ad08599be749",
    "styles.css": "285f767198f406d78d92cb867bc7b754e1d6919de3406ce87e04143f0b5453f0",
    "background.js": "4927b79bf6e31a7fd7d656076c43bd2af92fd56a45e424ef2b606e6b24f94ebf",
    "teams.json": "c5fbcc048c0ca7b93adc71b705e33f8244c3c1b4d7b35a5468ab1e8964ca275b",
-   "manifest.json": "a4e31978cb3685c959b1fb3bddc286a843ceed743adedf159f28344b9c82cc39"
+   "manifest.json": "1979f2fd9d79fdc91a1e14450548714a2390621744324be7ca58c728f55c1295"
   }
  }
 }
