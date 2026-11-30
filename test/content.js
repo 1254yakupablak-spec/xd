@@ -24,7 +24,7 @@
     basketball: { key: 'basketball', label: 'Basketbol', book: 48242, market: 28, normal: true, dataKey: 'kkDataBb', lockKey: 'kkLockBb', unit: 'sayı', margin: 1.08, legs: 5 },
   };
   const SPORT_KEYS = Object.keys(SPORTS);
-  const PAGE_RE = /\/sportsbook\/goal-mix/;
+  const PAGE_RE = /./; // eklenti 6q'nun her sayfasında
   const COLLECT_HOURS = 168; // arka planda bu kadar saat (7 gün) içinde başlayacak bütün maçlar toplanır
   const MAX_EVENTS = 1200;
   // Uzak maçların oranları seyrek değişir: yenileme aralığı maça kalan süreye göre (siteyi gereksiz sorgulamamak için).
@@ -2511,18 +2511,19 @@
     });
   }
 
+  // Açma düğmesi 6q'nun bütün sayfalarında. Site sayfayı yeniden çizip düğmeyi (ya da pencereyi) silerse geri eklenir.
   function sync() {
-    const on = PAGE_RE.test(location.pathname);
-    if (on && !fab) {
+    if (!document.body) return;
+    if (!fab) {
       fab = document.createElement('button');
       fab.type = 'button';
       fab.className = 'kk-fab';
-      fab.innerHTML = `${ICON.spark}<span>KOKLEYİCİ</span>`;
+      fab.innerHTML = `${ICON.spark}<span>KOKLEYİCİ Kupon Asistanı</span>`;
       fab.addEventListener('click', openModal);
-      document.body.appendChild(fab);
     }
-    if (fab) fab.hidden = !on;
-    if (!on && modal) modal.hidden = true;
+    if (!fab.isConnected) document.body.appendChild(fab);
+    fab.hidden = !!modal && !modal.hidden;
+    if (modal && !modal.isConnected) document.body.appendChild(modal);
   }
   sync();
   setInterval(sync, 1000);
