@@ -1,5 +1,5 @@
 {
- "version": "5.9.5",
+ "version": "5.9.6",
  "files": [
   "BENIOKU.md",
   "background.js",
@@ -23,12 +23,12 @@
  "hashes": {
   "BENIOKU.md": "8e8dbf514638986d09d626da9896974485608cb6",
   "background.js": "6ad228216d594ecfa586fca0646957250aa30299",
-  "content.js": "aeb0e66dbdd05ec4427976f9ad70a886256638a2",
+  "content.js": "6d16e3054d0af101cd71c950aeee9906f518198f",
   "icons/icon128.png": "500dbc3a25638fdadfb8627e5cfbaddfef66439e",
   "icons/icon16.png": "64d4c9b6afdaea94dbcf1e1419135c805f725acd",
   "icons/icon32.png": "f7458ff7d8e9d9920235686bb2b882ae12645b1e",
   "icons/icon48.png": "0b0255c08909759294514c14c865ec16ac42d8b1",
-  "manifest.json": "f48b3a7c1430ba891ca0932c2edb4c8030d47efc",
+  "manifest.json": "1528f77336a755b2e141804bd17fc5fbaa1dc842",
   "popup.css": "3d7196c2aa4bbc100beffd165f551eeb04816b91",
   "popup.html": "7b5a629a2223e6363bfe76a00aad889eb2a5fe77",
   "popup.js": "a28155764a9b4603f5d0e7c072e9aab0aaf43d17",
@@ -38,6 +38,6 @@
   "update.html": "0bc3e46772901f05a32a9ab976344eb69c12d03a",
   "update.js": "24b0577c2e6e6ca2bee35820222d33df4183f514",
   "xbet-hook.js": "f0aabc998d59022e8c447a5ac3258f3c76285bfa",
-  "xbet.js": "604f0fe67464ec9b9e532829605eac09631d5275"
+  "xbet.js": "0e54f544c25f18b70bcb242c28f6c1e05649d43e"
  }
 }
