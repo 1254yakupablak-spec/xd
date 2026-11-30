@@ -2395,8 +2395,31 @@
       + '<div class="kk-set-sec"><h4>Kısayollar</h4><p>Ctrl+1 Goal Mix · Ctrl+2 Arbitraj · F5 yenile</p></div></section>';
   }
   let arbManual = false;
+  let scanPct = 0;
+  function scanProg(pct, txt) {
+    scanPct = Math.max(0, Math.min(100, Math.round(pct)));
+    arbBusyUi(true, '%' + scanPct + ' · ' + txt);
+  }
+  if (DESKTOP && chrome?.storage?.onChanged) {
+    chrome.storage.onChanged.addListener((ch) => {
+      const p = ch.apiProg?.newValue;
+      if (!p || !arbManual || !p.n) return;
+      if (p.phase === 'fix') scanProg(2 + (p.i / p.n) * 10, 'Maç listesi ' + (p.i + 1) + '/' + p.n);
+      else scanProg(20 + (p.i / p.n) * 78, 'Oranlar ' + Math.min(p.i + 1, p.n) + '/' + p.n + ' istek');
+    });
+  }
   function arbBusyUi(on, txt = '') {
     arbManual = on;
+    if (DESKTOP && modal) {
+      const main = modal.querySelector('.kk-main');
+      let bar = modal.querySelector('.kk-scan-prog');
+      if (on && tab === 'arb' && main) {
+        if (!bar || !main.contains(bar)) { bar = document.createElement('div'); bar.className = 'kk-scan-prog'; bar.innerHTML = '<div class="kk-scan-prog-top"><b></b><span></span></div><div class="kk-scan-prog-track"><i></i></div>'; main.prepend(bar); }
+        bar.querySelector('b').textContent = '%' + scanPct;
+        bar.querySelector('span').textContent = String(txt).replace(/^%\d+ · /, '') || 'Taranıyor…';
+        bar.querySelector('i').style.width = scanPct + '%';
+      } else if (!on) { bar?.remove(); scanPct = 0; }
+    }
     const b = modal?.querySelector('.kk-arb-refresh');
     if (b) { b.disabled = on; b.classList.toggle('is-busy', on); b.innerHTML = ICON.refresh + (on ? (txt || 'Taranıyor…') : 'Tara'); }
     modal?.querySelector('.kk-refresh')?.classList.toggle('is-spin', on);
@@ -2405,20 +2428,23 @@
   // Elle tarama: 6q oranları baştan okunur, 1xBet sekmesine eşleşen maçların oranlarını hemen yenilemesi söylenir.
   // Masaüstü: maç listesi (gerekirse) → eşleştirme → eşleşen maçların ligleri için oran isteği (kota sınırında).
   // Tüm ligler için onay penceresi: kaç istek gideceğini ve kalan hakkı gösterir.
+  const SP_API_TR = { soccer: 'Futbol', football: 'Futbol', basketball: 'Basketbol', tennis: 'Tenis', 'ice hockey': 'Buz hokeyi', volleyball: 'Voleybol', handball: 'Hentbol', 'table tennis': 'Masa tenisi', baseball: 'Beyzbol', 'american football': 'Amerikan futbolu' };
   function confirmAll(p) {
     return new Promise((resolve) => {
       let box = modal.querySelector('.kk-all-dlg');
       if (!box) { box = document.createElement('div'); box.className = 'kk-lp kk-set-dlg kk-all-dlg'; modal.querySelector('.kk-shell').appendChild(box); }
-      const over = p.left != null && p.needed > p.left;
-      const after = p.left != null ? Math.max(0, p.left - p.needed) : null;
+      const over = p.left != null && p.needed > p.left - (p.fixReqs || 0);
+      const after = p.left != null ? Math.max(0, p.left - (p.fixReqs || 0) - p.needed) : null;
       box.hidden = false;
       box.innerHTML = '<div class="kk-lp-back kk-all-no"></div><section class="kk-lp-box kk-set-box" role="dialog" aria-label="Tüm ligleri tara">'
-        + '<header class="kk-lp-head"><div><h3>Tüm ligleri tara</h3><p>6q ile eşleşen ' + p.games + ' maç · ' + p.tours + ' lig · ' + p.books + ' site</p></div></header>'
+        + '<header class="kk-lp-head"><div><h3>Tara</h3><p>6q ile eşleşen ' + p.games + ' maç · ' + p.tours + ' lig/turnuva · ' + p.books + ' site</p></div></header>'
         + '<div class="kk-set-sec"><div class="kk-all-nums">'
         + '<div><span>Bu tarama</span><b>' + p.needed + ' istek</b></div>'
-        + '<div><span>Kalan hakkın</span><b>' + (p.left ?? '?') + '</b></div>'
+        + '<div><span>Kalan hakkın</span><b>' + (p.left != null ? Math.max(0, p.left - (p.fixReqs || 0)) : '?') + '</b></div>'
         + '<div><span>Taramadan sonra</span><b' + (over ? ' class="is-bad"' : '') + '>' + (after ?? '?') + '</b></div></div>'
-        + '<p>Bir istek bir sitenin 5 ligdeki bütün maçlarını getirir. Daha az site seçersen tarama daha az istek harcar.</p>'
+        + '<div class="kk-all-sp">' + Object.entries(p.bySport || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => '<span>' + esc(SP_API_TR[k.toLowerCase()] || k) + ' <b>' + v + '</b></span>').join('') + '</div>'
+        + (p.fixReqs ? '<p>Maç listesi yenilendi: ' + p.fixReqs + ' istek harcandı (6 saatte bir, her branş 1 istek).</p>' : '')
+        + '<p>Bütün branşlar birlikte taranır. OddsPapi bir istekte bir sitenin en çok 5 lig ya da turnuvasını verir; istek sayısı bu yüzden lig sayısına ve seçili site sayısına göre değişir.</p>'
         + (over ? '<p class="kk-api-err">Kalan hakkın yetmiyor: hak bitince tarama durur, o ana kadar gelen oranlar kullanılır.</p>' : '')
         + '</div><div class="kk-all-act"><button type="button" class="kk-btn kk-all-no">Vazgeç</button><button type="button" class="kk-btn kk-btn--primary kk-all-yes">' + p.needed + ' istekle tara</button></div></section>';
       const done = (v) => { box.hidden = true; box.innerHTML = ''; resolve(v); };
@@ -2427,19 +2453,21 @@
     });
   }
   async function apiScan(all = false) {
-    arbBusyUi(true, 'Maç listesi');
-    const f = await ask({ type: 'apiFixtures' });
+    scanProg(1, 'Maç listesi');
+    try { if (!qSports) { const r = await getJ('/sports'); qSports = (r.data || r || []).map((x) => ({ id: x.id, name: x.name, slug: x.slug || slugOf(x.name) })); } } catch { /* 6q branş listesi alınamadı: ana branşlar */ }
+    const f = await ask({ type: 'apiFixtures', sports: (qSports || []).map((q) => q.slug) });
     if (!f?.ok) throw new Error(f?.error || 'maç listesi alınamadı');
-    arbBusyUi(true, 'Eşleştiriliyor');
-    await arbScan(undefined, true);
+    scanProg(12, '6q ile eşleştiriliyor');
+    await arbScan((i, t) => scanProg(12 + (i / t) * 7, '6q ile eşleştiriliyor ' + i + '/' + t), true);
     if (all) {
       const p = await ask({ type: 'apiPlan' });
       if (!p?.ok) throw new Error(p?.error || 'plan alınamadı');
       if (!p.v.needed) throw new Error('6q ile eşleşen maç yok');
-      arbBusyUi(true, 'Onay bekleniyor');
+      scanProg(19, 'Onay bekleniyor');
+      p.v.fixReqs = f.reqs || 0;
       if (!(await confirmAll(p.v))) { const e = new Error('vazgeçildi'); e.cancel = true; e.reqs = f.reqs || 0; throw e; }
     }
-    arbBusyUi(true, all ? 'Tüm ligler taranıyor' : 'Oranlar istenecek');
+    scanProg(20, 'Oranlar isteniyor');
     const o = await ask({ type: 'apiOdds', all });
     if (!o?.ok) throw new Error(o?.error || 'oranlar alınamadı');
     await apiRefresh();
@@ -2454,7 +2482,7 @@
       let info = null;
       let err = null;
       let cancel = false;
-      try { info = await apiScan(all); await renderArb(false, true); } catch (e) { if (e?.cancel) { cancel = true; info = { reqs: e.reqs }; await apiRefresh(); } else err = e?.message || String(e); } finally { arbBusyUi(false); }
+      try { info = await apiScan(all); scanProg(99, 'Arbitrajlar hesaplanıyor'); await renderArb(false, true); } catch (e) { if (e?.cancel) { cancel = true; info = { reqs: e.reqs }; await apiRefresh(); } else err = e?.message || String(e); } finally { arbBusyUi(false); }
       const tw = modal?.querySelector('.kk-sub--arb .kk-arb-tools');
       if (tw) {
         let note = tw.querySelector('.kk-arb-done');
