@@ -28,7 +28,7 @@
     else if (typeof h === 'object') Object.assign(out, h);
     return out;
   }
-  const tellTpl = () => post({ __kxTpl: { game: !!tpl.game, gamePath: tpl.game?.path || '', params: tpl.params || null } });
+  const tellTpl = () => post({ __kxTpl: { game: !!tpl.game, gamePath: tpl.game?.path || '', list: !!tpl.list, listPath: tpl.list?.path || '', params: tpl.params || null } });
 
   // ---------- tanı ----------
   const diag = [];
@@ -57,6 +57,11 @@
     if (u.origin !== location.origin) return;
     const p = Object.fromEntries([...u.searchParams].filter(([k]) => /^(partner|country|gr|ref|cfview|whence)$/i.test(k)));
     if (Object.keys(p).length && /feed/i.test(u.pathname)) { tpl.params = { ...(tpl.params || {}), ...p }; tpl.headers = headers || tpl.headers; }
+    // Maç listesi isteği (yeni: main-line-feed/v3/games1x2, eski: LineFeed/Get1x2_VZip). Canlı akış değil.
+    if (/\/(games1x2|Get1x2_VZip)$/i.test(u.pathname) && !/live/i.test(u.pathname)) {
+      const cnt = Number(u.searchParams.get('count')) || 0;
+      if (!tpl.list || cnt >= (tpl.list.count || 0) || Date.now() - (tpl.list.at || 0) > 3600e3) tpl.list = { url: u.href, path: u.pathname, headers, count: cnt, at: Date.now() };
+    }
     if (/game/i.test(u.pathname) && !NOT_ODDS.test(u.pathname)) {
       const param = [...u.searchParams].find(([k, v]) => /^(id|gameid|eventid|game|i)$/i.test(k) && /^\d{6,}$/.test(v))?.[0];
       if (param) tpl.game = { url: u.href, param, path: u.pathname, headers, at: Date.now() };
@@ -152,6 +157,14 @@
       return;
     }
     if (run.kind === 'list') {
+      // Sayfanın kendi liste isteği öğrenildiyse: aynı adres ve başlıklarla, daha çok maç (count) ve İngilizce adlarla.
+      // Site değiştirilmiş isteği kabul etmezse sırayla daha az değişikliğe, en sonda isteğin aynısına düşülür.
+      if (tpl.list) {
+        const v = (count, en) => { const u = new URL(tpl.list.url); if (count && u.searchParams.has('count')) u.searchParams.set('count', String(count)); if (en && u.searchParams.has('lng')) u.searchParams.set('lng', 'en'); return [u.href, tpl.list.headers]; };
+        tryAll('list3', [v(1000, true), v(1000, false), v(300, true), v(0, true), v(0, false)], run.tag);
+        return;
+      }
+      if (!run.sport) { post({ __kxFail: true, tag: run.tag, status: 'kalıp yok' }); return; }
       const p = qs({ sports: run.sport, count: 1000, mode: 4, getEmpty: true, ...base });
       const p2 = qs({ sports: run.sport, count: 1000, mode: 4, getEmpty: true, ...min });
       tryAll('list', [
@@ -165,10 +178,12 @@
     if (run.kind === 'game') {
       const urls = [];
       if (tpl.game) {
-        const u = new URL(tpl.game.url);
-        u.searchParams.set(tpl.game.param, String(run.id));
-        if (u.searchParams.has('lng')) u.searchParams.set('lng', 'en');
-        urls.push([u.href, tpl.game.headers]);
+        for (const en of [true, false]) {
+          const u = new URL(tpl.game.url);
+          u.searchParams.set(tpl.game.param, String(run.id));
+          if (en && u.searchParams.has('lng')) u.searchParams.set('lng', 'en');
+          urls.push([u.href, tpl.game.headers]);
+        }
       }
       const p = qs({ id: run.id, isSubGames: true, GroupEvents: true, countevents: 1000, grMode: 4, marketType: 1, ...base });
       urls.push([`${O}/service-api/LineFeed/GetGameZip?${p}`, tpl.headers], [`${O}/service-api/LineFeed/GetGameZip?${p}`, JH]);
