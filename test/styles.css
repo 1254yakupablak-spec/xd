@@ -625,3 +625,6 @@ select.kk-input option { background: #181d2c; color: #eef1f7; }
 .kk-arb-tools .kk-chip.is-busy svg, .kk-icon-btn.is-spin svg { animation: kk-spin 0.9s linear infinite; }
 @keyframes kk-spin { to { transform: rotate(360deg); } }
 .kk-arb-done { color: var(--up); font-size: 12px; font-weight: 700; white-space: nowrap; }
+/* 6.4.1: çok kartta satırlar ezilmesin (liste kaydırılır) */
+.kk-arb-list { grid-auto-rows: max-content; align-content: start; }
+.kk-ac2, .kk-ac { min-height: max-content; }
