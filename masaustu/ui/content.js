@@ -2360,6 +2360,10 @@
       + hints.map((h) => '<p class="kk-banner kk-banner--warn">' + esc(h) + '</p>').join('');
   }
   function paintArb() {
+    paintArbRaw();
+    if (DESKTOP && arbManual) arbBusyUi(true, busyTxt);
+  }
+  function paintArbRaw() {
     const main = modal?.querySelector('.kk-main');
     if (!main || tab !== 'arb') return;
     const r = arbLast;
@@ -2385,6 +2389,7 @@
     if (DESKTOP && !apiSt) { apiRefresh().then(() => paintArb()); }
     if (DESKTOP && apiSt && !apiSt.hasKey) { main.innerHTML = apiSetupHtml(); return; }
     const hero = (title, txt) => '<div class="kk-empty-box kk-scan-hero">' + ICON.spark + '<b>' + title + '</b><span>' + txt + '</span><button type="button" class="kk-btn kk-btn--primary kk-api-all">Tara</button></div>';
+    if (DESKTOP && !r && arbManual) { main.innerHTML = apiBarHtml(false); return; }
     if (DESKTOP && !r && apiSt?.lastScan) { main.innerHTML = apiBarHtml(false) + '<div class="kk-wait"><div class="kk-spinner"></div><b>Son tarama yükleniyor…</b><span>6q bülteni okunup son taramanın oranlarıyla karşılaştırılıyor.</span></div>'; return; }
     if (DESKTOP && (!r || !apiSt?.lastScan)) { main.innerHTML = apiBarHtml(false) + hero('Taramaya hazır', '6q ile eşleşen bütün liglerin oranları OddsPapi\'den istenir. Önce kaç istek harcanacağını gösterir, onaylarsan tarar.'); return; }
     if (!r) { main.innerHTML = ''; return; }
@@ -2505,8 +2510,10 @@
       else scanProg(20 + (p.i / p.n) * 78, 'Oranlar ' + Math.min(p.i + 1, p.n) + '/' + p.n + ' istek');
     });
   }
+  let busyTxt = '';
   function arbBusyUi(on, txt = '') {
     arbManual = on;
+    if (on && txt) busyTxt = txt;
     if (DESKTOP && modal) {
       const main = modal.querySelector('.kk-main');
       let bar = modal.querySelector('.kk-scan-prog');
@@ -2518,9 +2525,9 @@
       } else if (!on) { bar?.remove(); scanPct = 0; }
     }
     const b = modal?.querySelector('.kk-arb-refresh');
-    if (b) { b.disabled = on; b.classList.toggle('is-busy', on); b.innerHTML = ICON.refresh + (on ? (txt || 'Taranıyor…') : 'Tara'); }
+    if (b) { b.disabled = on; b.classList.toggle('is-busy', on); b.innerHTML = ICON.refresh + (on ? (DESKTOP ? 'Taranıyor…' : (txt || 'Taranıyor…')) : 'Tara'); }
     modal?.querySelector('.kk-refresh')?.classList.toggle('is-spin', on);
-    modal?.querySelectorAll('.kk-api-all').forEach((x) => { x.disabled = on; x.classList.toggle('is-busy', on); x.innerHTML = (x.classList.contains('kk-chip') ? ICON.refresh : '') + (on ? (txt || 'Taranıyor…') : 'Tara'); });
+    modal?.querySelectorAll('.kk-api-all').forEach((x) => { x.disabled = on; x.classList.toggle('is-busy', on); x.innerHTML = (x.classList.contains('kk-chip') ? ICON.refresh : '') + (on ? 'Taranıyor…' : 'Tara'); });
   }
   // Elle tarama: 6q oranları baştan okunur, 1xBet sekmesine eşleşen maçların oranlarını hemen yenilemesi söylenir.
   // Masaüstü: maç listesi (gerekirse) → eşleştirme → eşleşen maçların ligleri için oran isteği (kota sınırında).
@@ -2579,7 +2586,7 @@
       let info = null;
       let err = null;
       let cancel = false;
-      try { info = await apiScan(all); scanProg(99, 'Arbitrajlar hesaplanıyor'); await renderArb(false, true); } catch (e) { if (e?.cancel) { cancel = true; info = { reqs: e.reqs }; await apiRefresh(); } else err = e?.message || String(e); } finally { arbBusyUi(false); }
+      try { info = await apiScan(all); scanProg(96, 'Arbitrajlar hesaplanıyor'); await renderArb(false, true); scanProg(100, 'Bitti'); await new Promise((res) => setTimeout(res, 400)); } catch (e) { if (e?.cancel) { cancel = true; info = { reqs: e.reqs }; await apiRefresh(); } else err = e?.message || String(e); } finally { arbBusyUi(false); }
       const tw = modal?.querySelector('.kk-sub--arb .kk-arb-tools');
       if (tw) {
         let note = tw.querySelector('.kk-arb-done');
@@ -2622,6 +2629,7 @@
     try {
       await arbScan((i, t, ph) => {
         const lbl = ph === 'book' ? '6q bülteni' : '6q oranları';
+        if (manual && DESKTOP) { scanProg(96 + (i / t) * 3, 'Arbitrajlar hesaplanıyor ' + i + '/' + t); return; }
         const b = main.querySelector('.kk-wait b');
         if (b) b.textContent = lbl + ' okunuyor… ' + i + '/' + t;
         if (manual) arbBusyUi(true, lbl + ' ' + i + '/' + t);
