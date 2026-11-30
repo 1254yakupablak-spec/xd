@@ -2241,6 +2241,15 @@
   const selLabel = (k, a) => pickText(k, a).pick;
   // 1xBet maç sayfası: https://<ayna>/tr/line/<branş>/<lig no>-<lig>/<sabit maç no>-<ev>-<dep>
   const slugX = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  let XB_HOST = 'https://1xbet.com';
+  if (DESKTOP) ask({ type: 'appSettings' }).then((r) => { if (r?.ok && r.v.xbet) XB_HOST = r.v.xbet; }).catch(() => {});
+  const XB_SP = { soccer: 'football', 'ice hockey': 'ice-hockey', 'american football': 'american-football', 'aussie rules': 'australian-rules', waterpolo: 'water-polo' };
+  function fixXbLink(u, a) {
+    const m = /^https:\/\/(?:www\.)?1xbet\.com\/line\/(\d+)\/?$/i.exec(String(u || ''));
+    if (!m) return u;
+    const spn = String(a.xSport || '').toLowerCase();
+    return XB_HOST + '/tr/line/' + (XB_SP[spn] || slugX(spn) || 'football') + '/0-' + (slugX(a.xLeague) || 'lig') + '/' + m[1] + '-' + (slugX(a.xHome + ' ' + a.xAway) || 'mac');
+  }
   function qLink(a) {
     if (!a.qid || !/^\d+$/.test(String(a.qid))) return null;
     return location.origin + '/sportsbook/' + (slugX(a.sp) || 'spor') + '/lig/' + (slugX(a.home + ' vs ' + a.away) || 'mac') + '-' + a.qid;
@@ -2274,7 +2283,7 @@
         + '<div class="kk-ar-pick" title="' + esc(p.how) + '"><b>' + esc(p.pick) + '</b>' + sub + '</div>'
         + '<div class="kk-ar-num"><small>Oran</small><b>' + String(Math.round(l.c * 100) / 100) + '</b></div>'
         + '<div class="kk-ar-num kk-ar-num--stake"><small>Yatır</small><b>' + fmtN(stakes[i]) + '</b></div>'
-        + (() => { const u = q ? qLink(a) : (a.xLinks?.[l.site] || (l.site === '1xBet' ? link : null)); return u && /^https:\/\//.test(u) ? '<a class="kk-ar-go is-link" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" title="' + esc(l.site) + ' sitesinde maçı aç">' + ICON.out + '</a>' : '<span class="kk-ar-go"></span>'; })()
+        + (() => { const u = q ? qLink(a) : l.site === '1xBet' ? fixXbLink(a.xLinks?.[l.site], a) || link : a.xLinks?.[l.site]; return u && /^https:\/\//.test(u) ? '<a class="kk-ar-go is-link" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" title="' + esc(l.site) + ' sitesinde maçı aç">' + ICON.out + '</a>' : '<span class="kk-ar-go"></span>'; })()
         + '</div>';
     };
     return '<article class="kk-ac2' + (a.profit > 0 ? ' is-pos' : ' is-near') + (odd ? ' is-odd' : '') + '">'
@@ -2388,6 +2397,8 @@
       + (msg ? '<p class="kk-set-msg">' + esc(msg) + '</p>' : '')
       + '<div class="kk-set-sec"><h4>6q adresi</h4><p>6q\'nun adresi değişirse (yeni ayna adres) buraya yaz. Uygulama yeni adresle yeniden yüklenir.</p>'
       + '<div class="kk-api-form"><input class="kk-input kk-set-site" type="url" value="' + esc(site) + '" placeholder="https://6q.net" spellcheck="false"><button type="button" class="kk-btn kk-btn--primary kk-set-site-save">Kaydet</button></div></div>'
+      + '<div class="kk-set-sec"><h4>1xBet adresi</h4><p>Arbitraj kartlarındaki 1xBet bağlantıları bu adreste açılır. Ayna adres değişince yeni adresi yaz.</p>'
+      + '<div class="kk-api-form"><input class="kk-input kk-set-xb" type="url" value="' + esc(a?.v?.xbet || XB_HOST) + '" placeholder="https://1xbet.com" spellcheck="false"><button type="button" class="kk-btn kk-btn--primary kk-set-xb-save">Kaydet</button></div></div>'
       + '<div class="kk-set-sec"><h4>OddsPapi anahtarı</h4>'
       + (st?.hasKey ? '<p>Kayıtlı anahtar: <b>' + esc(st.keyHint || '') + '</b> · kalan istek <b>' + (left ?? '?') + '</b>' + (st.limit ? ' / ' + st.limit : '') + '</p>' : '<p>Henüz anahtar girilmedi. <a href="https://oddspapi.io/en/sign-up" target="_blank" rel="noopener noreferrer">oddspapi.io</a>\'da ücretsiz hesap açıp hesap ayarlarındaki API anahtarını yapıştır.</p>')
       + '<div class="kk-api-form"><input class="kk-input kk-set-key" type="password" placeholder="' + (st?.hasKey ? 'Yeni anahtar (değiştirmek için)' : 'API anahtarı') + '" autocomplete="off" spellcheck="false"><button type="button" class="kk-btn kk-btn--primary kk-set-key-save">' + (st?.hasKey ? 'Değiştir' : 'Kaydet ve doğrula') + '</button></div>'
@@ -2763,6 +2774,11 @@
       if (t.closest('.kk-set-site-save')) {
         const v = String(modal.querySelector('.kk-set-site')?.value || '').trim();
         ask({ type: 'appSettings', site: v }).then((r) => { if (!r?.ok) openSettings('Adres kaydedilemedi: ' + (r?.error || '')); });
+        return;
+      }
+      if (t.closest('.kk-set-xb-save')) {
+        const v = String(modal.querySelector('.kk-set-xb')?.value || '').trim();
+        ask({ type: 'appSettings', xbet: v }).then((r) => { if (r?.ok) { XB_HOST = r.v.xbet; paintArb(); } openSettings(r?.ok ? '1xBet adresi kaydedildi.' : 'Adres kaydedilemedi: ' + (r?.error || '')); });
         return;
       }
       if (t.closest('.kk-set-key-save')) {
