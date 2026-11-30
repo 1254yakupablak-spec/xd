@@ -2109,7 +2109,10 @@
       try { chrome.storage.local.set({ xbWant: pairs.slice(0, 400).map((p) => p.x.id) }); } catch { /* eklenti yenilendi */ }
       publishArbMissing(unmatched);
       if (lite) return { pairs: pairs.length, unmatched: unmatched.length };
-      const ready = pairs.filter((p) => xo[p.x.id]?.full);
+      // 1xBet oranı 20 dakikadan eskiyse karşılaştırılmaz (oranlar değişmiş olabilir: sahte arbitraj).
+      const XB_MAX_AGE = 20 * 60 * 1000;
+      const ready = pairs.filter((p) => xo[p.x.id]?.full && Date.now() - xo[p.x.id].at <= XB_MAX_AGE);
+      const stale = pairs.filter((p) => xo[p.x.id]?.full && Date.now() - xo[p.x.id].at > XB_MAX_AGE).length;
       let n = 0;
       await pool(ready, 6, async (p) => {
         const h = ARB_DET.get(p.q.id);
@@ -2128,7 +2131,7 @@
         }
       }
       list.sort((a, b) => b.profit - a.profit);
-      arbLast = { at: Date.now(), unmatched: unmatched.length, mstat, meta: st.xbMeta || null, metaBy: st.xbMetaBy || {}, xGames: Object.keys(xg).length, pairs: pairs.length, ready: ready.length, list };
+      arbLast = { at: Date.now(), stale, unmatched: unmatched.length, mstat, meta: st.xbMeta || null, metaBy: st.xbMetaBy || {}, xGames: Object.keys(xg).length, pairs: pairs.length, ready: ready.length, list };
       return arbLast;
     })();
     try { return await arbBusy; } finally { arbBusy = null; }
@@ -2223,6 +2226,10 @@
       return '<div class="kk-empty-box kk-empty-box--big">' + ICON.spark + '<b>1xBet okunmuyor</b><span>Chrome\'da yeni bir sekmede 1xBet\'i aç (1xbet.com ya da 1xlite-… gibi kullandığın ayna adres) ve açık bırak. Eklenti oradan maçları ve oranları okur; bir iki dakika sonra burası dolar. Eklentiyi yeni yüklediysen 1xBet sekmesini bir kez yenile.</span></div>';
     }
     const hints = [];
+    const tabsB = Object.values(r.metaBy || {});
+    if (m.blocked || tabsB.some((t) => t.blocked)) hints.push('1xBet bu sekmeyi engelledi ("Erişim reddedildi" sayfası). 1xBet sekmesini yenile; sürerse başka bir 1xBet ayna adresi aç. Bu sırada 1xBet oranları güncellenmez.');
+    else if (/reddediyor|zaman aşımı/.test(m.err || '')) hints.push('1xBet istekleri cevapsız kalıyor (' + m.err + '). 1xBet sekmesinde sayfa açılıyor mu kontrol et, açılmıyorsa sekmeyi yenile.');
+    if (r.stale) hints.push(r.stale + ' eşleşen maçın 1xBet oranı 20 dakikadan eski: bu maçlar hesaba katılmadı. 1xBet sekmesi oranları yeniledikçe geri gelir.');
     if (!m.listTpl) hints.push('1xBet sekmesinde bir maç listesi aç (ör. Futbol), eklenti listeyi nasıl isteyeceğini oradan öğrenir.');
     else if (m.listOk === false) hints.push('Maç listesi otomatik alınamadı: 1xBet\'te branşların maç listelerini gez, eklenti görünen maçları da okur.');
     if (!m.gameTpl) hints.push('1xBet\'te herhangi bir maçın sayfasını bir kez aç, eklenti maç oranlarını nasıl isteyeceğini oradan öğrenir.');
