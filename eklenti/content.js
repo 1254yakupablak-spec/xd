@@ -1914,7 +1914,7 @@
     return out;
   }
   // Branş adı → 6q kısa adı (1xBet'in İngilizce adlarıyla eşleştirmek için).
-  const SPORT_ALIAS = { soccer: 'football', 'ice-hockey': 'ice-hockey', hockey: 'ice-hockey', esports: 'e-games', 'e-sports': 'e-games', cybersport: 'e-games', 'water-polo': 'waterpolo', rugby: 'rugby-union', 'aussie-rules': 'australian-rules', 'australian-football': 'australian-rules' };
+  const SPORT_ALIAS = { futbol: 'football', basketbol: 'basketball', tenis: 'tennis', 'buz-hokeyi': 'ice-hockey', voleybol: 'volleyball', hentbol: 'handball', beyzbol: 'baseball', 'amerikan-futbolu': 'american-football', 'e-spor': 'e-games', espor: 'e-games', kriket: 'cricket', ragbi: 'rugby-union', sutopu: 'waterpolo', boks: 'boxing', 'masa-tenisi': 'table-tennis', soccer: 'football', 'ice-hockey': 'ice-hockey', hockey: 'ice-hockey', esports: 'e-games', 'e-sports': 'e-games', cybersport: 'e-games', 'water-polo': 'waterpolo', rugby: 'rugby-union', 'aussie-rules': 'australian-rules', 'australian-football': 'australian-rules' };
   const slugOf = (n) => { const k = String(n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return SPORT_ALIAS[k] || k; };
   const XB_SI = { 1: 'football', 2: 'ice-hockey', 3: 'basketball', 4: 'tennis', 6: 'volleyball', 8: 'handball' };
   const xSlug = (g) => (g.sportName ? slugOf(g.sportName) : XB_SI[g.si] || null);
@@ -2033,10 +2033,11 @@
       return '<div class="kk-empty-box kk-empty-box--big">' + ICON.spark + '<b>1xBet okunmuyor</b><span>Chrome\'da yeni bir sekmede 1xBet\'i aç (1xbet.com ya da 1xlite-… gibi kullandığın ayna adres) ve açık bırak. Eklenti oradan maçları ve oranları okur; bir iki dakika sonra burası dolar. Eklentiyi yeni yüklediysen 1xBet sekmesini bir kez yenile.</span></div>';
     }
     const hints = [];
-    if (m.listOk === false) hints.push('Maç listesi otomatik alınamadı: 1xBet\'te Futbol ve Basketbol maç listelerini bir kez aç, eklenti görünen maçları okur.');
-    if (!m.gameTpl && m.fails > 0) hints.push('Maç oranları istenemedi: 1xBet\'te herhangi bir maçın sayfasını bir kez aç, eklenti maç isteğini oradan öğrenir.');
+    if (!m.listTpl) hints.push('1xBet sekmesinde bir maç listesi aç (ör. Futbol), eklenti listeyi nasıl isteyeceğini oradan öğrenir.');
+    else if (m.listOk === false) hints.push('Maç listesi otomatik alınamadı: 1xBet\'te branşların maç listelerini gez, eklenti görünen maçları da okur.');
+    if (!m.gameTpl) hints.push('1xBet\'te herhangi bir maçın sayfasını bir kez aç, eklenti maç oranlarını nasıl isteyeceğini oradan öğrenir.');
     const tabs = Object.values(r.metaBy || {}).length ? Object.values(r.metaBy) : [m];
-    const dg = JSON.stringify({ v: chrome.runtime.getManifest?.().version, games: m.games, odds: m.odds, tabs: tabs.map((t) => ({ host: t.host, ago: Math.round((Date.now() - (t.at || 0)) / 60000), listOk: t.listOk, err: t.err, sports: t.sports, mine: t.mineGames, mineOdds: t.mineOdds, fails: t.fails, gameTpl: t.gameTpl, gamePath: t.gamePath, diag: t.diag || [], shapes: t.shapes || [] })) });
+    const dg = JSON.stringify({ v: chrome.runtime.getManifest?.().version, games: m.games, odds: m.odds, tabs: tabs.map((t) => ({ host: t.host, ago: Math.round((Date.now() - (t.at || 0)) / 60000), listOk: t.listOk, err: t.err, mine: t.mineGames, mineOdds: t.mineOdds, fails: t.fails, listTpl: t.listTpl, listPath: t.listPath, gameTpl: t.gameTpl, gamePath: t.gamePath, diag: t.diag || [], shapes: t.shapes || [] })) });
     const diagBox = '<details class="kk-arb-diag"><summary>Tanı bilgisi (1xBet okunmuyorsa kopyalayıp gönder)</summary><p>1xBet sitesinin kullandığı istek adresleri ve gelen verinin biçimi. Çerez, kimlik ya da hesap bilgisi içermez.</p>'
       + '<button type="button" class="kk-chip kk-arb-diag-copy">' + ICON.copy + 'Kopyala</button><textarea readonly rows="8">' + esc(dg) + '</textarea></details>';
     const tabLine = tabs.length > 1 ? '<p class="kk-banner">Açık 1xBet sekmeleri: ' + tabs.map((t) => esc(t.host) + ' (' + (t.mineGames || 0) + ' maç' + (t.err ? ', ' + esc(t.err) : '') + ')').join(' · ') + '</p>' : '';
