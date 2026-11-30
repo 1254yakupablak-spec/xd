@@ -193,14 +193,33 @@
   // ---------- adlar ----------
   const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
     .replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, ' ').trim();
-  const STOP = new Set(['fc', 'cf', 'sc', 'ac', 'fk', 'sk', 'cd', 'club', 'de', 'the', 'and', 'afc', 'united', 'city']);
+  // Genel kulüp kelimeleri (benzerliği düşürmesin): FC, SK, Esporte Clube, Futebol SAD …
+  const STOP = new Set(['fc', 'cf', 'sc', 'ac', 'fk', 'sk', 'cd', 'club', 'de', 'the', 'and', 'afc', 'united', 'city', 'esporte', 'clube', 'ec', 'futebol', 'sad', 'rfc', 'sl', 'jeugd', 'royal', 'bk', 'kk', 'hc', 'hk', 'ks', 'cs', 'da', 'do', 'del', 'la']);
+  // Yazım farkı: biri öbürünün başıysa, ya da 6+ harfte tek harf farkı / ortak baş kısım kısa olanın %80'i.
+  function lev1(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+  }
+  function tokEq(w, v) {
+    if (w === v) return true;
+    if (v.length >= 4 && w.length >= 4 && (v.startsWith(w) || w.startsWith(v))) return true;
+    if (w.length >= 6 && v.length >= 6) {
+      if (lev1(w, v)) return true;
+      let p = 0;
+      while (p < w.length && w[p] === v[p]) p++;
+      if (p >= 6 && p >= 0.8 * Math.min(w.length, v.length)) return true;
+    }
+    return false;
+  }
   const toks = (s) => new Set(norm(s).split(' ').filter((w) => w.length > 1 && !STOP.has(w)));
   function sim(a, b) {
     const A = toks(a);
     const B = toks(b);
     if (!A.size || !B.size) return 0;
     let n = 0;
-    for (const w of A) if (B.has(w) || [...B].some((v) => v.length >= 4 && w.length >= 4 && (v.startsWith(w) || w.startsWith(v)))) n++;
+    for (const w of A) if (B.has(w) || [...B].some((v) => tokEq(w, v))) n++;
     return n / Math.min(A.size, B.size);
   }
   // Yaş grubu / yedek takım farkı eşleşmeyi bozmasın diye ayrıca bakılır.
@@ -474,9 +493,9 @@
   };
   // Yaş grubu (U19, U21) ve kadın takımı; yedek takım ("II", "B", "Castilla", "Fortuna") ayrıca: tablodaki satırında
   // "... ii" ya da "... b" adı geçen takım yedek sayılır. İki taraf aynı olmalı, yoksa ana takım yedekle karışır.
-  const ageTag = (n) => (norm(n).match(/\b(u\d\d|women|w)\b/g) || []).sort().join(',');
-  const reserve = (n) => /\b(ii|b|reserves?|jong)\b/.test(norm(n)) || !!rowsOf(n)?.some((r) => r.some((x) => /\s(ii|b)$/.test(x)));
-  const sameKind = (a, b) => ageTag(a) === ageTag(b) && reserve(a) === reserve(b);
+  const ageTag = (n) => [...new Set((norm(n).replace(/\bwomen\b/g, 'w').match(/\b(u\d\d|w)\b/g) || []))].sort().join(',');
+  const reserve = (n) => /\b(ii|b|reserves?|jong|gelisim)\b/.test(norm(n)) || !!rowsOf(n)?.some((r) => r.some((x) => /\s(ii|b)$/.test(x)));
+  const sameKind = (a, b) => ageTag(a) === ageTag(b) && (/u\d\d/.test(ageTag(a)) || reserve(a) === reserve(b));
   const nameScore = (g, names) => Math.max(0, ...names.filter(Boolean).map((x) => (sameClub(g, x) ? 1 : sim(g, x))));
 
   // Goal Mix maçlarını başka bir listeyle (form için veri servisi) saat ±15 dk ve takım adlarıyla eşleştirir.
@@ -501,6 +520,19 @@
         if (h >= 0.5 && a >= 0.5 && (!best || h + a > best.s)) best = { e, s: h + a };
       }
       if (best) out.set(g.id, best.e);
+    }
+    // İkinci tur: eşleşmeyen maç için ± 5 dk içinde bir takımı tam tutan (benzerlik 1) tek aday varsa ve başka
+    // hiçbir aday iki takımdan birine benzemiyorsa kabul edilir (kısaltma: "Academia De Balompie Boliviano" = "ABB").
+    const used = new Set([...out.values()].map((e) => e.id));
+    for (const g of gm) {
+      if (out.has(g.id)) continue;
+      const t = Date.parse(g.startsAt) / 1000;
+      const near = (byMin.get(Math.round(t / 60)) || []).filter((e) => Math.abs(e.start - t) <= 5 * 60 && !used.has(e.id)
+        && sameKind(g.home, e.homeEng || e.home) && sameKind(g.away, e.awayEng || e.away));
+      const sc = near.map((e) => ({ e, h: nameScore(g.home, [e.home, e.homeEng]), a: nameScore(g.away, [e.away, e.awayEng]) }));
+      const strong = sc.filter((x) => Math.max(x.h, x.a) >= 1);
+      const any = sc.filter((x) => x.h >= 0.5 || x.a >= 0.5);
+      if (strong.length === 1 && any.length === 1) { out.set(g.id, strong[0].e); used.add(strong[0].e.id); }
     }
     return out;
   }
