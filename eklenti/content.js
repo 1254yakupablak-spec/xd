@@ -13,6 +13,8 @@
 (() => {
   if (window.top !== window || window.__kkGoalMix) return;
   window.__kkGoalMix = true;
+  // Masaüstü uygulaması (Electron) içinde mi: 6q sayfası gizli, arayüz tam pencere, oran kaynağı OddsPapi.
+  const DESKTOP = !!window.kkDesktop;
 
   const API = 'https://sb.6q.net/v1';
   const FOOTBALL = 6046;
@@ -1284,6 +1286,7 @@
     if (mode === 'arb') { if (tab !== 'arb') gmTab = tab; tab = 'arb'; } else tab = gmTab || 'build';
     renderMain();
   }
+  if (DESKTOP) window.kkSetMode = (m) => { if (modal) setMode(m); };
   function paintMode() {
     const sh = modal?.querySelector('.kk-shell');
     if (!sh) return;
@@ -1624,6 +1627,11 @@
   }
 
   function statusHtml() {
+    if (tab === 'arb' && DESKTOP) {
+      if (!apiSt?.hasKey) return '<span class="kk-status is-off"><i></i>OddsPapi kurulmadı</span>';
+      const left = apiSt.limit != null ? Math.max(0, apiSt.limit - (apiSt.used || 0)) : '?';
+      return '<span class="kk-status"><i></i>OddsPapi · kalan ' + left + ' istek</span>';
+    }
     if (tab === 'arb') {
       const m = arbLast?.meta;
       if (!m?.at) return '<span class="kk-status is-off"><i></i>1xBet okunmuyor</span>';
@@ -1978,12 +1986,14 @@
   function arbsFor(q, x) {
     const out = [];
     for (const cb of combosOf(new Set([...Object.keys(q), ...Object.keys(x)]))) {
-      const opts = cb.legs.map((k) => [q[k] ? { key: k, site: '6q', c: q[k] } : null, x[k] ? { key: k, site: '1xBet', c: x[k] } : null].filter(Boolean));
+      const xo = (k) => { const v = x[k]; if (!v) return null; return typeof v === 'object' ? { key: k, site: v.b || '1xBet', c: v.c } : { key: k, site: '1xBet', c: v }; };
+      const opts = cb.legs.map((k) => [q[k] ? { key: k, site: '6q', c: q[k] } : null, xo(k)].filter(Boolean));
       if (opts.some((o) => !o.length)) continue;
       let best = null;
       const walk = (i, pick) => {
         if (i === opts.length) {
-          if (new Set(pick.map((l) => l.site)).size < 2) return;
+          // En az bir bacak 6q'da, en az bir bacak başka sitede (iki dış site arasındaki fırsat gösterilmez).
+          if (!pick.some((l) => l.site === '6q') || pick.every((l) => l.site === '6q')) return;
           const sum = pick.reduce((t, l) => t + 1 / l.c, 0);
           if (!best || sum < best.sum) best = { sum, legs: [...pick] };
           return;
@@ -2110,7 +2120,8 @@
       publishArbMissing(unmatched);
       if (lite) return { pairs: pairs.length, unmatched: unmatched.length };
       // 1xBet oranı 20 dakikadan eskiyse karşılaştırılmaz (oranlar değişmiş olabilir: sahte arbitraj).
-      const XB_MAX_AGE = 20 * 60 * 1000;
+      // OddsPapi elle taranır (kota): oranları 3 saat geçerli sayılır; 1xBet sekmesi sürekli yenilediği için 20 dk.
+      const XB_MAX_AGE = st.xbMeta?.api ? 3 * 3600 * 1000 : 20 * 60 * 1000;
       const ready = pairs.filter((p) => xo[p.x.id]?.full && Date.now() - xo[p.x.id].at <= XB_MAX_AGE);
       const stale = pairs.filter((p) => xo[p.x.id]?.full && Date.now() - xo[p.x.id].at > XB_MAX_AGE).length;
       let n = 0;
@@ -2125,9 +2136,10 @@
         const qd = ARB_DET.get(p.q.id);
         if (!qd) continue;
         const xr = xo[p.x.id];
-        const xk = xOdds(xr, p.sp);
+        // Masaüstü uygulaması (OddsPapi): oranlar hazır anahtarlarla ve en iyi site bilgisiyle gelir (n).
+        const xk = xr.n ? { ...xr.n } : xOdds(xr, p.sp);
         for (const a of arbsFor(qd.o, p.sw ? swapKeys(xk) : xk)) {
-          list.push({ ...a, sw: p.sw, manual: p.manual, xCid: p.x.cid, xLid: p.x.lid, xLeague: p.x.league, xSport: p.x.sportName, sp: p.sp, spName: p.spName, home: p.q.homeTeam, away: p.q.awayTeam, start: p.q.startTime, xHome: p.x.home, xAway: p.x.away, xAt: xr.at, qAt: qd.at });
+          list.push({ ...a, xLinks: xr.links || null, api: !!xr.n, sw: p.sw, manual: p.manual, xCid: p.x.cid, xLid: p.x.lid, xLeague: p.x.league, xSport: p.x.sportName, sp: p.sp, spName: p.spName, home: p.q.homeTeam, away: p.q.awayTeam, start: p.q.startTime, xHome: p.x.home, xAway: p.x.away, xAt: xr.at, qAt: qd.at });
         }
       }
       list.sort((a, b) => b.profit - a.profit);
@@ -2201,13 +2213,13 @@
     const row = (l, i) => {
       const q = l.site === '6q';
       const p = pickText(l.key, a);
-      const sub = !q && xDiff ? '<small>1xBet\'te: ' + esc(a.xHome) + ' – ' + esc(a.xAway) + (a.sw ? ' · ev/dep ters' : '') + '</small>' : '';
+      const sub = !q && xDiff ? '<small>' + esc(l.site) + ' adı: ' + esc(a.xHome) + ' – ' + esc(a.xAway) + (a.sw ? ' · ev/dep ters' : '') + '</small>' : '';
       return '<div class="kk-ar">'
-        + '<span class="kk-ar-site kk-ar-site--' + (q ? 'q' : 'x') + '">' + (q ? '6q' : '1xBet') + '</span>'
+        + '<span class="kk-ar-site kk-ar-site--' + (q ? 'q' : 'x') + '">' + esc(q ? '6q' : l.site) + '</span>'
         + '<div class="kk-ar-pick" title="' + esc(p.how) + '"><b>' + esc(p.pick) + '</b>' + sub + '</div>'
         + '<div class="kk-ar-num"><small>Oran</small><b>' + String(Math.round(l.c * 100) / 100) + '</b></div>'
         + '<div class="kk-ar-num kk-ar-num--stake"><small>Yatır</small><b>' + fmtN(stakes[i]) + '</b></div>'
-        + (q ? '<span class="kk-ar-go"></span>' : link ? '<a class="kk-ar-go is-link" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" title="1xBet\'te maçı aç">' + ICON.out + '</a>' : '<span class="kk-ar-go"></span>')
+        + (() => { const u = q ? null : (a.xLinks?.[l.site] || (l.site === '1xBet' ? link : null)); return u && /^https:\/\//.test(u) ? '<a class="kk-ar-go is-link" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" title="' + esc(l.site) + ' sitesinde maçı aç">' + ICON.out + '</a>' : '<span class="kk-ar-go"></span>'; })()
         + '</div>';
     };
     return '<article class="kk-ac2' + (a.profit > 0 ? ' is-pos' : ' is-near') + (odd ? ' is-odd' : '') + '">'
@@ -2217,11 +2229,17 @@
       + (odd ? '<p class="kk-arb-warn">Kâr çok yüksek: yanlış eşleşme olabilir, iki sitede kontrol et.</p>' : '')
       + '<div class="kk-ac2-rows">' + a.legs.map(row).join('') + '</div>'
       + '<footer><span><b>' + fmtN(S) + '</b> yatır → her sonuçta <b>' + fmtN(ret) + '</b> al <b class="' + tone(ret - S) + '">' + (ret - S >= 0 ? '+' : '−') + fmtN(Math.abs(ret - S)) + '</b></span>'
-      + '<em class="' + (stale ? 'is-down' : '') + '">' + (a.manual ? 'görev eşleştirdi · ' : '') + '1xBet ' + minsAgo(a.xAt) + '</em></footer></article>';
+      + '<em class="' + (stale ? 'is-down' : '') + '">' + (a.manual ? 'görev eşleştirdi · ' : '') + (a.api ? 'oranlar ' : '1xBet ') + minsAgo(a.xAt) + '</em></footer></article>';
   }
   function arbStatusHtml(r) {
     const m = r?.meta;
     const age = m?.at ? (Date.now() - m.at) / 60000 : Infinity;
+    if (m?.api || DESKTOP) {
+      if (!m) return '';
+      return '<p class="kk-banner">OddsPapi: <b>' + (m.games || 0) + '</b> maç · <b>' + (m.odds || 0) + '</b> maçın oranları · liste ' + minsAgo(m.listAt || m.at)
+        + ' &nbsp;|&nbsp; 72 saatte 6q <b>' + Object.values(r.mstat?.bySport || {}).reduce((t, v) => t + v.q, 0) + '</b> maç; eşleşen <b>' + r.pairs + '</b>, oranları hazır <b>' + r.ready + '</b>'
+        + (r.stale ? ' · ' + r.stale + ' maçın oranı 3 saatten eski' : '') + (m.err ? ' · <em class="is-down">' + esc(m.err) + '</em>' : '') + '</p>';
+    }
     if (!m || age > 15) {
       return '<div class="kk-empty-box kk-empty-box--big">' + ICON.spark + '<b>1xBet okunmuyor</b><span>Chrome\'da yeni bir sekmede 1xBet\'i aç (1xbet.com ya da 1xlite-… gibi kullandığın ayna adres) ve açık bırak. Eklenti oradan maçları ve oranları okur; bir iki dakika sonra burası dolar. Eklentiyi yeni yüklediysen 1xBet sekmesini bir kez yenile.</span></div>';
     }
@@ -2260,18 +2278,46 @@
     paintMode();
     const sw = modal.querySelector('.kk-status-wrap');
     if (sw) sw.innerHTML = statusHtml();
-    if (!r) { main.innerHTML = ''; return; }
+    if (DESKTOP && !apiSt) { apiRefresh().then(() => paintArb()); }
+    if (DESKTOP && apiSt && !apiSt.hasKey) { main.innerHTML = apiSetupHtml(); return; }
+    if (!r) { main.innerHTML = DESKTOP ? apiBarHtml() + '<div class="kk-empty-box">' + ICON.spark + '<b>Taramaya hazır</b><span>Sağ üstteki "Tara"ya bas: maç listesi ve eşleşen liglerin oranları OddsPapi\'den istenir.</span></div>' : ''; return; }
     const list = r.list.filter((a) => (ARBO.sp === 'all' || a.sp === ARBO.sp) && (a.profit > 0 || (ARBO.near && a.profit > -0.02)));
     const n = r.list.filter((a) => a.profit > 0 && (ARBO.sp === 'all' || a.sp === ARBO.sp)).length;
     const body = !r.meta || Date.now() - (r.meta.at || 0) > 15 * 60 * 1000 ? '' : list.length
       ? '<div class="kk-arb-list">' + list.slice(0, 150).map(arbCard).join('') + '</div>'
       : '<div class="kk-empty-box">' + ICON.spark + '<b>' + (r.ready ? 'Şu an arbitraj yok' : 'Oranlar bekleniyor') + '</b><span>' + (r.ready ? r.ready + ' eşleşen maçın oranları karşılaştırıldı, her sonuçta kâr eden dağılım yok. Liste 30 saniyede bir yenilenir; "Yakın olanlar" ile %2\'ye kadar zararlıları görebilirsin.' : 'Eşleşen maçların 1xBet oranları okunuyor; 1xBet sekmesi açık kalsın.') + '</span></div>';
-    main.innerHTML = head + arbStatusHtml(r) + (n ? '<p class="kk-banner kk-banner--accent">' + ICON.spark + n + ' arbitraj bulundu · son tarama ' + minsAgo(r.at) + '. Oranlar hızlı değişir: oynamadan önce iki sitede de oranı kontrol et.</p>' : '') + body;
+    main.innerHTML = head + (DESKTOP ? apiBarHtml() : '') + arbStatusHtml(r) + (n ? '<p class="kk-banner kk-banner--accent">' + ICON.spark + n + ' arbitraj bulundu · son tarama ' + minsAgo(r.at) + '. Oranlar hızlı değişir: oynamadan önce iki sitede de oranı kontrol et.</p>' : '') + body;
     const lst = main.querySelector('.kk-arb-list');
     if (lst) lst.scrollTop = keepScroll;
     if (diagOpen) main.querySelector('.kk-arb-diag')?.setAttribute('open', '');
   }
   let arbTimer = null;
+  // Masaüstü uygulamasında (Electron) 1xBet sekmesi yerine OddsPapi kullanılır. Her kullanıcı kendi ücretsiz anahtarını girer.
+  let apiSt = null; // { hasKey, keyHint, books, perScan, used, limit, plan, lastScan, err }
+  async function apiRefresh() { if (!DESKTOP) return null; const r = await ask({ type: 'apiStatus' }); apiSt = r?.ok ? r.v : { err: r?.error || 'durum alınamadı' }; return apiSt; }
+  const BOOKS = [['pinnacle', 'Pinnacle'], ['1xbet', '1xBet'], ['bet365', 'bet365'], ['stake', 'Stake'], ['marathonbet', 'Marathonbet'], ['betfair-ex', 'Betfair Borsa'], ['sbobet', 'SBOBET'], ['melbet', 'Melbet']];
+  function apiSetupHtml() {
+    const err = apiSt?.err ? '<p class="kk-api-err">' + esc(apiSt.err) + '</p>' : '';
+    return '<section class="kk-api-setup"><h3>Oran kaynağını kur (OddsPapi)</h3>'
+      + '<p>Arbitraj için diğer sitelerin oranları OddsPapi servisinden alınır. Herkes kendi ücretsiz hesabını açar; anahtar sadece bu bilgisayarda saklanır.</p>'
+      + '<ol class="kk-api-steps">'
+      + '<li><b>Ücretsiz hesap aç.</b> <a href="https://oddspapi.io/en/sign-up" target="_blank" rel="noopener noreferrer">oddspapi.io</a> adresinde e-postanla kaydol ve e-postanı doğrula. Kart bilgisi istenmez.</li>'
+      + '<li><b>API anahtarını kopyala.</b> Giriş yaptıktan sonra hesap ayarlarında (Account / API key) <code>3f8a1c2e-…</code> biçiminde bir anahtar görürsün.</li>'
+      + '<li><b>Buraya yapıştır ve doğrula.</b> Doğrulama kotandan istek harcamaz; planını ve kalan isteklerini gösterir.</li></ol>'
+      + '<div class="kk-api-form"><input class="kk-input kk-api-key" type="password" placeholder="API anahtarı (ör. 3f8a1c2e-9b47-…)" autocomplete="off" spellcheck="false">'
+      + '<button type="button" class="kk-btn kk-btn--primary kk-api-save">Kaydet ve doğrula</button></div>' + err
+      + '<p class="kk-api-note">Ücretsiz plan ayda 250 istek verir ve bütün siteleri (Pinnacle, 1xBet, bet365 …) içerir. Bir istek, bir sitenin 5 ligdeki bütün maçlarını getirir. Uygulama sadece sen "Tara"ya basınca istek harcar.</p></section>';
+  }
+  function apiBarHtml() {
+    if (!apiSt?.hasKey) return '';
+    const books = apiSt.books || [];
+    const left = apiSt.limit != null ? Math.max(0, apiSt.limit - (apiSt.used || 0)) : null;
+    return '<div class="kk-api-bar"><span class="kk-api-quota' + (left != null && left < 20 ? ' is-low' : '') + '">OddsPapi · kalan istek <b>' + (left ?? '?') + '</b>' + (apiSt.limit ? ' / ' + apiSt.limit : '') + '</span>'
+      + '<span class="kk-api-books">' + BOOKS.map(([k, n]) => '<button type="button" class="kk-chip kk-api-book' + (books.includes(k) ? ' is-on' : '') + '" data-b="' + k + '">' + esc(n) + '</button>').join('') + '</span>'
+      + '<label class="kk-api-budget">Tarama başına en çok <input type="number" min="1" max="50" name="apiPerScan" value="' + (apiSt.perScan || 8) + '"> istek</label>'
+      + (apiSt.lastScan ? '<span class="kk-api-last">son tarama ' + minsAgo(apiSt.lastScan) + '</span>' : '')
+      + '<button type="button" class="kk-chip kk-api-reset" title="Anahtarı değiştir">Anahtar</button></div>';
+  }
   let arbManual = false;
   function arbBusyUi(on, txt = '') {
     arbManual = on;
@@ -2280,8 +2326,41 @@
     modal?.querySelector('.kk-refresh')?.classList.toggle('is-spin', on);
   }
   // Elle tarama: 6q oranları baştan okunur, 1xBet sekmesine eşleşen maçların oranlarını hemen yenilemesi söylenir.
+  // Masaüstü: maç listesi (gerekirse) → eşleştirme → eşleşen maçların ligleri için oran isteği (kota sınırında).
+  async function apiScan() {
+    arbBusyUi(true, 'Maç listesi');
+    const f = await ask({ type: 'apiFixtures' });
+    if (!f?.ok) throw new Error(f?.error || 'maç listesi alınamadı');
+    arbBusyUi(true, 'Eşleştiriliyor');
+    await arbScan(undefined, true);
+    arbBusyUi(true, 'Oranlar istenecek');
+    const o = await ask({ type: 'apiOdds' });
+    if (!o?.ok) throw new Error(o?.error || 'oranlar alınamadı');
+    await apiRefresh();
+    return { reqs: (f.reqs || 0) + (o.reqs || 0), fixtures: o.fixtures || 0 };
+  }
   async function arbManualScan() {
     if (arbManual) return;
+    if (DESKTOP) {
+      if (!apiSt?.hasKey) { await apiRefresh(); paintArb(); return; }
+      ARB_DET.clear();
+      arbBusyUi(true);
+      let info = null;
+      let err = null;
+      try { info = await apiScan(); await renderArb(false, true); } catch (e) { err = e?.message || String(e); } finally { arbBusyUi(false); }
+      const tw = modal?.querySelector('.kk-sub--arb .kk-arb-tools');
+      if (tw) {
+        let note = tw.querySelector('.kk-arb-done');
+        if (!note) { note = document.createElement('span'); note.className = 'kk-arb-done'; tw.prepend(note); }
+        const n = arbLast ? arbLast.list.filter((a) => a.profit > 0).length : 0;
+        note.textContent = err ? 'Hata: ' + err : 'Tarandı · ' + (info?.reqs || 0) + ' istek · ' + (n ? n + ' arbitraj' : 'arbitraj yok');
+        note.classList.toggle('is-err', !!err);
+        clearTimeout(note._t);
+        note._t = setTimeout(() => note.remove(), 10000);
+      }
+      paintArb();
+      return;
+    }
     ARB_DET.clear();
     try { chrome.storage.local.set({ xbForce: Date.now() }); } catch { /* eklenti yenilendi */ }
     arbBusyUi(true);
@@ -2353,7 +2432,7 @@
       + `<div class="kk-brand"><span class="kk-logo">${ICON.spark}</span><div><h2>KOKLEYİCİ</h2><p>6q asistanı</p></div></div>`
       + '<nav class="kk-modes" role="tablist" aria-label="Bölüm">'
       + `<button type="button" class="kk-mode" data-mode="gm" role="tab">${ICON.ball}<span><b>Goal Mix</b><small>Adil oranla kupon önerisi</small></span></button>`
-      + `<button type="button" class="kk-mode" data-mode="arb" role="tab">${ICON.swap}<span><b>Arbitraj</b><small>6q ↔ 1xBet, her sonuçta kâr</small></span><em hidden>0</em></button></nav>`
+      + `<button type="button" class="kk-mode" data-mode="arb" role="tab">${ICON.swap}<span><b>Arbitraj</b><small>6q ↔ diğer siteler, her sonuçta kâr</small></span><em hidden>0</em></button></nav>`
       + `<div class="kk-top-right"><span class="kk-status-wrap"></span><button type="button" class="kk-icon-btn kk-refresh" title="Maç verisini yenile">${ICON.refresh}</button>`
       + `<button type="button" class="kk-icon-btn kk-x" aria-label="Kapat">${ICON.close}</button></div></header>`
       + '<div class="kk-sub kk-sub--gm">'
@@ -2415,6 +2494,7 @@
         renderForm();
         return;
       }
+      if (t.name === 'apiPerScan') { const v = Math.max(1, Math.min(50, Number(t.value) || 8)); ask({ type: 'apiSettings', perScan: v }).then(apiRefresh); return; }
       if (t.name === 'arbSp') { ARBO.sp = t.value; saveArbo(); paintArb(); return; }
       if (t.name === 'arbStake') {
         const v = Number(String(t.value).replace(',', '.'));
@@ -2438,7 +2518,7 @@
     });
     modal.addEventListener('click', (ev) => {
       const t = ev.target;
-      if (t.closest('.kk-x') || t.classList.contains('kk-backdrop')) { modal.hidden = true; return; }
+      if (t.closest('.kk-x') || t.classList.contains('kk-backdrop')) { if (!DESKTOP) modal.hidden = true; return; }
       const spb = t.closest('.kk-sport button');
       if (spb) { switchSport(spb.dataset.sport); return; }
       const mb = t.closest('.kk-mode');
@@ -2534,6 +2614,23 @@
       if (t.closest('.kk-dd-clear')) { state.leagues = []; save(); refreshLeagues(); return; }
       if (t.closest('.kk-dd-close')) { modal.querySelector('.kk-dd-panel').hidden = true; return; }
       if (!t.closest('.kk-dd')) { const p = modal.querySelector('.kk-dd-panel'); if (p) p.hidden = true; }
+      if (t.closest('.kk-api-save')) {
+        const inp = modal.querySelector('.kk-api-key');
+        const key = String(inp?.value || '').trim();
+        const b = t.closest('.kk-api-save');
+        b.disabled = true; b.textContent = 'Doğrulanıyor…';
+        ask({ type: 'apiSettings', key }).then(async (r) => { if (!r?.ok) apiSt = { ...(apiSt || {}), hasKey: false, err: r?.error || 'anahtar doğrulanamadı' }; else await apiRefresh(); paintArb(); });
+        return;
+      }
+      if (t.closest('.kk-api-reset')) { apiSt = { ...(apiSt || {}), hasKey: false, err: null }; paintArb(); return; }
+      const ab = t.closest('.kk-api-book');
+      if (ab) {
+        const set = new Set(apiSt?.books || []);
+        if (set.has(ab.dataset.b)) set.delete(ab.dataset.b); else set.add(ab.dataset.b);
+        if (!set.size) return;
+        ask({ type: 'apiSettings', books: [...set] }).then(async () => { await apiRefresh(); paintArb(); });
+        return;
+      }
       const dcp = t.closest('.kk-arb-diag-copy');
       if (dcp) {
         const ta = modal.querySelector('.kk-arb-diag textarea');
@@ -2576,7 +2673,7 @@
       }
     });
     document.addEventListener('keydown', (ev) => {
-      if (ev.key !== 'Escape' || !modal || modal.hidden) return;
+      if (ev.key !== 'Escape' || !modal || modal.hidden || DESKTOP) return;
       if (modal.querySelector('.kk-lp:not([hidden])')) { closeLeagues(false); return; }
       modal.hidden = true;
     });
@@ -2585,6 +2682,19 @@
   // Açma düğmesi 6q'nun bütün sayfalarında. Site sayfayı yeniden çizip düğmeyi (ya da pencereyi) silerse geri eklenir.
   function sync() {
     if (!document.body) return;
+    if (DESKTOP) {
+      // 6q sayfasını gizle (sitenin kendi çizimi html/body sınıflarını sıfırlayabildiği için ayrı stil öğesiyle).
+      if (!document.getElementById('kk-app-style')) {
+        const st = document.createElement('style');
+        st.id = 'kk-app-style';
+        st.textContent = 'html, body { overflow: hidden !important; background: #0c0f16 !important; } body > *:not(.kk-modal):not(script):not(style):not(link) { visibility: hidden !important; }';
+        (document.head || document.documentElement).appendChild(st);
+      }
+      if (!modal) { openModal().then(() => { modal.classList.add('kk-app'); window.kkReady = true; }); return; }
+      modal.hidden = false;
+      if (!modal.isConnected) document.body.appendChild(modal);
+      return;
+    }
     if (!fab) {
       fab = document.createElement('button');
       fab.type = 'button';
