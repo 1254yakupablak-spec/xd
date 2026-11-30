@@ -1,22 +1,22 @@
 {
  "app": {
-  "version": "1.2.0",
-  "notes": "6q sayfası artık arada görünmüyor; eşleşen bütün maçların arbitrajları listede.",
-  "installer": "https://github.com/1254yakupablak-spec/xd/releases/download/v1.2.0/KOKLEYICI-Kurulum-1.2.0.exe",
-  "installerSha256": "566940f430a86c8b16ca0c584b6e9717b25c5592fc7f911d0eec572e7a302cd4",
-  "portable": "https://github.com/1254yakupablak-spec/xd/releases/download/v1.2.0/KOKLEYICI-Tasinabilir-1.2.0.exe",
-  "portableSha256": "7c283ef6fa2aedb76aa25b3c8cfe10d4abdb8380072855ab298997035ff7e197"
+  "version": "1.3.0",
+  "notes": "Site seçimi artık kartlara uygulanıyor; sıralama ve filtreler.",
+  "installer": "https://github.com/1254yakupablak-spec/xd/releases/download/v1.3.0/KOKLEYICI-Kurulum-1.3.0.exe",
+  "installerSha256": "b820efeda2d8d32f769848e95ab4617ce256ee1db025687ff56ba899b8d37577",
+  "portable": "https://github.com/1254yakupablak-spec/xd/releases/download/v1.3.0/KOKLEYICI-Tasinabilir-1.3.0.exe",
+  "portableSha256": "a4b66d96467af992a6f0f420aa545c401ec3314933bbe73eec3cd54de714ee46"
  },
  "ui": {
-  "version": "7.7.0",
+  "version": "7.7.1",
   "minApp": "1.1.0",
-  "notes": "Arbitrajda sıralama ve filtreler (kâr, saat, branş, gün, takım arama).",
+  "notes": "Site seçimi artık kartlara uygulanıyor; sıralama ve filtreler.",
   "files": {
-   "content.js": "22190dd02e7f6524edc024ec3dbe72d1bb265c1f4e2916fcbeb3ad08599be749",
-   "styles.css": "285f767198f406d78d92cb867bc7b754e1d6919de3406ce87e04143f0b5453f0",
+   "content.js": "8a188d3a95bbf924244f3eff4fa0ad0df48f0ff3662f70937312a0291aeca968",
+   "styles.css": "3796b6fb2abeebbf6663e9ba0f18ee38c6288a01b71e25c558ce61eb14181064",
    "background.js": "4927b79bf6e31a7fd7d656076c43bd2af92fd56a45e424ef2b606e6b24f94ebf",
    "teams.json": "c5fbcc048c0ca7b93adc71b705e33f8244c3c1b4d7b35a5468ab1e8964ca275b",
-   "manifest.json": "1979f2fd9d79fdc91a1e14450548714a2390621744324be7ca58c728f55c1295"
+   "manifest.json": "60528009719f3ee55bb77a5981fbeb20297978e80ef9c7a70fa376ab53809ccb"
   }
  }
 }
