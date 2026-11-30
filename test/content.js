@@ -2172,7 +2172,7 @@
         + (q ? '<span class="kk-ar-go"></span>' : link ? '<a class="kk-ar-go is-link" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" title="1xBet\'te maçı aç">' + ICON.out + '</a>' : '<span class="kk-ar-go"></span>')
         + '</div>';
     };
-    return '<article class="kk-ac2' + (a.profit > 0 ? ' is-up' : ' is-near') + (odd ? ' is-odd' : '') + '">'
+    return '<article class="kk-ac2' + (a.profit > 0 ? ' is-pos' : ' is-near') + (odd ? ' is-odd' : '') + '">'
       + '<header><div class="kk-ac2-title"><b>' + esc(a.home) + ' – ' + esc(a.away) + '</b>'
       + '<small>' + esc(spTr(a)) + ' · ' + esc(day(t)) + ' ' + esc(hm(t)) + ' · ' + esc(title) + '</small></div>'
       + '<span class="kk-ac2-pct">' + (a.profit >= 0 ? '+' : '−') + '%' + Math.abs(a.profit * 100).toFixed(2) + '</span></header>'
