@@ -628,3 +628,34 @@ select.kk-input option { background: #181d2c; color: #eef1f7; }
 /* 6.4.1: çok kartta satırlar ezilmesin (liste kaydırılır) */
 .kk-arb-list { grid-auto-rows: max-content; align-content: start; }
 .kk-ac2, .kk-ac { min-height: max-content; }
+
+/* ---------- 7.0: masaüstü / OddsPapi ---------- */
+.kk-api-setup { max-width: 720px; margin: 24px auto; padding: 24px 26px; border: 1px solid var(--line2); border-radius: 16px; background: var(--s1); }
+.kk-api-setup h3 { margin: 0 0 6px; font-size: 18px; }
+.kk-api-setup p { color: var(--tx2); }
+.kk-api-steps { margin: 14px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: var(--tx2); }
+.kk-api-steps b { color: var(--tx); }
+.kk-api-steps a { color: var(--acc); }
+.kk-api-steps code { padding: 1px 6px; border-radius: 6px; background: var(--s3); color: var(--tx); }
+.kk-api-form { display: flex; gap: 8px; margin: 14px 0 6px; }
+.kk-api-form .kk-input { flex: 1; }
+.kk-api-err { color: var(--down) !important; font-weight: 700; }
+.kk-api-note { font-size: 12px; color: var(--mut) !important; }
+.kk-api-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--s1); font-size: 12.5px; }
+.kk-api-quota b { color: var(--acc); }
+.kk-api-quota.is-low b { color: var(--down); }
+.kk-api-books { display: flex; flex-wrap: wrap; gap: 4px; }
+.kk-api-books .kk-chip { cursor: pointer; padding: 3px 9px; font-size: 11.5px; }
+.kk-api-books .kk-chip.is-on { border-color: var(--acc); color: var(--acc); background: var(--acc-soft); }
+.kk-api-budget input { width: 54px; margin: 0 4px; padding: 3px 6px; border: 1px solid var(--line2); border-radius: 6px; background: var(--bg); color: var(--tx); }
+.kk-api-last { color: var(--mut); }
+.kk-api-reset { margin-left: auto; cursor: pointer; }
+.kk-arb-done.is-err { color: var(--down); }
+
+/* ---------- 7.0: masaüstü uygulaması (6q sayfası gizli, arayüz tam pencere) ---------- */
+html.kk-app-on, html.kk-app-on body { overflow: hidden !important; background: #0c0f16 !important; }
+html.kk-app-on body > *:not(.kk-modal):not(script):not(style):not(link) { visibility: hidden !important; }
+.kk-modal.kk-app { place-items: stretch; }
+.kk-modal.kk-app .kk-backdrop { background: #0c0f16; backdrop-filter: none; }
+.kk-modal.kk-app .kk-shell { width: 100vw; height: 100vh; border: 0; border-radius: 0; box-shadow: none; }
+.kk-modal.kk-app .kk-x { display: none; }
