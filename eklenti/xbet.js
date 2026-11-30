@@ -122,9 +122,11 @@
   window.addEventListener('message', (ev) => {
     if (ev.source !== window || !ev.data) return;
     const d = ev.data;
-    if (d.__kxTpl) { meta.gameTpl = !!d.__kxTpl.game; dirty = true; return; }
+    if (d.__kxTpl) { meta.gameTpl = !!d.__kxTpl.game; meta.gamePath = d.__kxTpl.gamePath || ''; dirty = true; return; }
+    if (d.__kxDiag) { meta.diag = d.__kxDiag; dirty = true; return; }
     if (d.__kxFeed) {
       const ids = absorb(d.data);
+      shape(d.url, d.data, ids.length, !!d.tag);
       const cb = d.tag && waiting.get(d.tag);
       if (cb) { waiting.delete(d.tag); cb({ ok: true, ids, data: d.data }); }
       return;
@@ -136,6 +138,21 @@
   });
 
   // Bütün branşlar: önce 1xBet'in branş listesi (adlarıyla), sonra her branşın maç listesi.
+  // Tanı: gelen verinin biçimi (adres, üst düzey alan adları, ilk kaydın alan adları, bulunan maç sayısı).
+  function shape(url, data, found, ext) {
+    let p = '';
+    try { p = new URL(url, location.href).pathname; } catch { p = String(url).slice(0, 80); }
+    const top = data && typeof data === 'object' ? Object.keys(data).slice(0, 12) : [typeof data];
+    let arr = Array.isArray(data) ? data : null;
+    if (!arr && data && typeof data === 'object') {
+      for (const k of ['Value', 'items', 'data', 'games', 'events', 'result']) if (Array.isArray(data[k])) { arr = data[k]; break; }
+    }
+    const first = arr?.[0] && typeof arr[0] === 'object' ? Object.keys(arr[0]).slice(0, 30) : null;
+    const list = (meta.shapes || []).filter((sh) => sh.p !== p);
+    list.push({ p, ext, top, first, n: arr ? arr.length : null, found, at: Date.now() });
+    meta.shapes = list.slice(-20);
+    dirty = true;
+  }
   async function refreshList() {
     let ok = false;
     let ids = [];
