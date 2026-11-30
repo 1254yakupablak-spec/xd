@@ -9,7 +9,7 @@
   window.__kxReader = true;
 
   const SPORT_NAMES = { 1: 'Football', 2: 'Ice Hockey', 3: 'Basketball', 4: 'Tennis', 6: 'Volleyball', 8: 'Handball' };
-  const LIST_EVERY = 30 * 60 * 1000; // bütün liglerin taranması
+  const LIST_EVERY = 60 * 60 * 1000; // bütün liglerin taranması
   // 1xBet çok istek görünce "aşırı yük" (529) ya da bağlantı hatası döndürüyor: art arda 5 hatada istekler 10 dk durur.
   let failRun = 0;
   let pauseUntil = 0;
@@ -27,7 +27,9 @@
   }
   const KEEP_PAST = 3 * 3600 * 1000;
   const FEED = /line-?feed|gameEvents|GetGameZip|Get1x2/i; // sadece maç bülteni yanıtları (istatistik, banner vb. değil)
-  const FULL = /gameEvents|GetGameZip/i; // maçın bütün oranları (liste yanıtı sadece ana oranları verir)
+  // Maçın bütün (karşılaştırılan) oranları: yeni sitede lig listesi (games1x2) de maç sonucu, çifte şans, handikap,
+  // Alt/Üst, takım Alt/Üst ve karşılıklı golü veriyor.
+  const FULL = /gameEvents|GetGameZip|games1x2/i;
   let games = {};
   let odds = {};
   let meta = { ver: (() => { try { return chrome.runtime.getManifest().version; } catch { return '?'; } })(), host: location.hostname, listOk: null, listAt: 0, gameTpl: false, listTpl: false, err: null, fails: 0 };
@@ -236,7 +238,13 @@
     let leagues = 0;
     let found = 0;
     const R = async (req) => { reqs++; if (paused() || meta.blocked) return { ok: false, status: 'duraklatıldı', ids: [] }; const r = await run(req); noteResult(r); return r; };
-    const take = (r) => { if (r.ok && r.ids.length) { leagues++; found += r.ids.length; return true; } return false; };
+    const take = (r, ms) => {
+      if (!(r.ok && r.ids.length)) return false;
+      leagues++;
+      found += r.ids.length;
+      for (const id of r.ids) if (games[id]) games[id].ms = ms;
+      return true;
+    };
     try {
       const top = await R({ kind: 'menu', ms: null });
       if (!top.ok) { meta.err = 'menü alınamadı (' + top.status + ')'; return; }
@@ -249,10 +257,11 @@
         const worker = async () => {
           while (i < ligas.length && alive) {
             const l = ligas[i++];
-            if (take(await R({ kind: 'list', ms: s + '.' + sp + '.' + l.id }))) continue;
+            const lms = s + '.' + sp + '.' + l.id;
+            if (take(await R({ kind: 'list', ms: lms }), lms)) continue;
             const g = await R({ kind: 'menu', ms: s + '.' + sp + '.' + l.id });
             const subs = (ligasOf(g.data, s, sp).find((x) => x.id === l.id)?.subLigas || []).filter((x) => x.gamesCount > 0);
-            for (const su of subs) take(await R({ kind: 'list', ms: s + '.' + sp + '.' + su.id }));
+            for (const su of subs) { const sms = s + '.' + sp + '.' + su.id; take(await R({ kind: 'list', ms: sms }), sms); }
           }
         };
         await worker(); // tek tek: 1xBet yoğun isteği engelliyor
@@ -301,18 +310,30 @@
       meta.due = due.length;
       meta.pumpAt = Date.now();
       dirty = true;
-      let i = 0;
-      const worker = async () => {
-        while (i < due.length && alive) {
-          const id = due[i++];
-          if (paused() || meta.blocked) break;
-          meta.gameTry = Date.now();
-          const r = await run({ kind: 'game', id });
-          noteResult(r);
-          if (!r.ok) { meta.fails++; meta.err = `maç oranı alınamadı (${r.status})`; dirty = true; }
-        }
-      };
-      await worker();
+      const byMs = new Map();
+      const noMs = [];
+      for (const id of due) {
+        const ms = games[id].ms;
+        if (ms) { if (!byMs.has(ms)) byMs.set(ms, 0); byMs.set(ms, byMs.get(ms) + 1); } else noMs.push(id);
+      }
+      // Çok maç isteyen lig önce.
+      const leaguesDue = [...byMs.entries()].sort((a, b) => b[1] - a[1]).map(([ms]) => ms);
+      meta.dueLeagues = leaguesDue.length;
+      for (const ms of leaguesDue) {
+        if (paused() || meta.blocked || !alive) break;
+        meta.gameTry = Date.now();
+        const r = await run({ kind: 'list', ms });
+        noteResult(r);
+        if (!r.ok) { meta.fails++; meta.err = `lig oranları alınamadı (${r.status})`; dirty = true; }
+        else if (meta.err && /alınamadı/.test(meta.err)) meta.err = null;
+      }
+      for (const id of noMs.slice(0, 20)) {
+        if (paused() || meta.blocked || !alive) break;
+        meta.gameTry = Date.now();
+        const r = await run({ kind: 'game', id });
+        noteResult(r);
+        if (!r.ok) { meta.fails++; meta.err = `maç oranı alınamadı (${r.status})`; dirty = true; }
+      }
     } finally { busy = false; }
   }
   async function readWant() {
