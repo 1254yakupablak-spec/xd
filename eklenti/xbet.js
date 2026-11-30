@@ -235,7 +235,7 @@
     let reqs = 0;
     let leagues = 0;
     let found = 0;
-    const R = async (req) => { reqs++; if (paused()) return { ok: false, status: 'duraklatıldı', ids: [] }; const r = await run(req); noteResult(r); return r; };
+    const R = async (req) => { reqs++; if (paused() || meta.blocked) return { ok: false, status: 'duraklatıldı', ids: [] }; const r = await run(req); noteResult(r); return r; };
     const take = (r) => { if (r.ok && r.ids.length) { leagues++; found += r.ids.length; return true; } return false; };
     try {
       const top = await R({ kind: 'menu', ms: null });
@@ -305,7 +305,7 @@
       const worker = async () => {
         while (i < due.length && alive) {
           const id = due[i++];
-          if (paused()) break;
+          if (paused() || meta.blocked) break;
           meta.gameTry = Date.now();
           const r = await run({ kind: 'game', id });
           noteResult(r);
@@ -325,8 +325,16 @@
     if (area === 'local' && ch.xbWant) { want = (ch.xbWant.newValue || []).map(String); meta.want = want.length; dirty = true; pump(); }
   });
 
+  // 1xBet sekmeyi engelleyip /block sayfasına yönlendirdiyse: durum yazılır, istek atılmaz.
+  const checkBlocked = () => {
+    const b = /\/block(\/|$)/.test(location.pathname) || /Erişim reddedildi|Access denied/i.test(document.title + ' ' + (document.body?.innerText || '').slice(0, 300));
+    if (b !== !!meta.blocked) { meta.blocked = b; if (b) meta.err = '1xBet erişimi engelledi'; dirty = true; }
+    return b;
+  };
+  setInterval(checkBlocked, 15000);
   (async () => {
     await load();
+    if (checkBlocked()) { dirty = true; return; }
     window.postMessage({ __kxRun: { kind: 'hello' } }, location.origin);
     await readWant();
     // Sayfa kendi listesini yüklesin, kalıp öğrenilsin diye biraz beklenir.
