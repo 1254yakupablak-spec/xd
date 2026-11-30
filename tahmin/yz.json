@@ -1,5 +1,5 @@
 {
- "at": "2026-11-30T01:37:50.862Z",
+ "at": "2026-11-30T01:42:52.745Z",
  "count": 88,
  "matches": {
   "01M8G893V0KDJDNME2RD53WBM9": {
@@ -778,41 +778,41 @@
   },
   "01M8FRNP415HJN8TB0RT864DW5": {
    "sport": "football",
-   "lam": 2.15,
-   "note": "İran 2. lig az gollü; iki takım da orta sıra, son karşılaşma 1-0; güncel veri az",
+   "lam": 2.1,
+   "note": "İran 2. lig düşük gollü (~2.1); iki takım da orta-alt sıra, son maçları 0-1 bitmiş; veri az",
    "home": "Besat Kermanshah",
    "away": "Shenavarsazi Qeshm",
    "startsAt": "2026-11-30T11:30:00.000Z",
-   "at": "2026-11-30T01:37:50.293Z"
+   "at": "2026-11-30T01:42:52.209Z"
   },
   "01M8FRNP4147DX4XEYPS97EF0W": {
    "sport": "football",
-   "lam": 2.3,
-   "note": "İran 2. lig ortalaması ~2.2; Saipa üst sıralarda ve daha güçlü; veri az",
+   "lam": 2.2,
+   "note": "İran 2. lig az gollü; Saipa üst sıralarda, dar skorlu maçlar oynuyor; veri az",
    "home": "Novin Ahvaz",
    "away": "Saipa",
    "startsAt": "2026-11-30T13:00:00.000Z",
-   "at": "2026-11-30T01:37:50.316Z"
+   "at": "2026-11-30T01:42:52.210Z"
   },
   "01M8M3368PNP1488TG0ZK545R1": {
    "sport": "basketball",
-   "lam": 140,
+   "lam": 144.5,
    "sd": 17,
-   "note": "Kadınlar 2. lig; Utku geçen sezon şampiyon, TED yeni takım, güç farkı var; veri az",
+   "note": "Kadınlar ligi, iki takım da lige yeni çıkmış; lig tabanı ~145; veri az",
    "home": "TED Ankara W",
    "away": "Istanbul Utku W",
    "startsAt": "2026-11-30T15:00:00.000Z",
-   "at": "2026-11-30T01:37:50.316Z"
+   "at": "2026-11-30T01:42:52.210Z"
   },
   "01M8MZYDYMVDCTABV8NNG6VCGC": {
    "sport": "basketball",
-   "lam": 146,
-   "sd": 16,
-   "note": "NCAA erkek, Wichita evinde daha güçlü; tempo ortalama; güncel sezon verisi az",
+   "lam": 146.5,
+   "sd": 17,
+   "note": "NCAA erkek, ev sahibi favori; tempo orta, lig tabanı ~145; güncel veri az",
    "home": "Wichita State",
    "away": "Southeast Missouri State",
    "startsAt": "2026-12-01T00:30:00.000Z",
-   "at": "2026-11-30T01:37:50.316Z"
+   "at": "2026-11-30T01:42:52.210Z"
   }
  }
 }
