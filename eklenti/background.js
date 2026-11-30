@@ -119,3 +119,20 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
   })().then((v) => reply({ ok: true, v }), (e) => reply({ ok: false, error: String(e?.message || e) }));
   return true;
 });
+
+// ---------- arbitraj eşleştirmeleri: günlük görevin GitHub'a yazdığı dosya ----------
+const MAP_URL = 'https://raw.githubusercontent.com/1254yakupablak-spec/xd/main/tahmin/eslesme.json';
+let mapCache = { at: 0, v: null };
+chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
+  if (msg?.type !== 'fetchMap') return false;
+  (async () => {
+    if (mapCache.v && Date.now() - mapCache.at < 10 * 60 * 1000) return mapCache.v;
+    const res = await fetch(`${MAP_URL}?t=${Date.now()}`, { cache: 'no-store', credentials: 'omit' });
+    if (res.status === 404) return { at: null, pairs: {} };
+    if (!res.ok) throw new Error(`eşleşme dosyası ${res.status}`);
+    const v = await res.json();
+    mapCache = { at: Date.now(), v };
+    return v;
+  })().then((v) => reply({ ok: true, v }), (e) => reply({ ok: false, error: String(e?.message || e) }));
+  return true;
+});
