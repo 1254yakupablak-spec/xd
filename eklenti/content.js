@@ -2030,7 +2030,7 @@
     const m = r?.meta;
     const age = m?.at ? (Date.now() - m.at) / 60000 : Infinity;
     if (!m || age > 15) {
-      return '<div class="kk-empty-box kk-empty-box--big">' + ICON.spark + '<b>1xBet okunmuyor</b><span>Chrome\'da yeni bir sekmede 1xBet\'i aç (1xbet.com ya da kullandığın adres) ve açık bırak. Eklenti oradan maçları ve oranları okur; bir iki dakika sonra burası dolar. Eklentiyi yeni yüklediysen 1xBet sekmesini bir kez yenile.</span></div>';
+      return '<div class="kk-empty-box kk-empty-box--big">' + ICON.spark + '<b>1xBet okunmuyor</b><span>Chrome\'da yeni bir sekmede 1xBet\'i aç (1xbet.com ya da 1xlite-… gibi kullandığın ayna adres) ve açık bırak. Eklenti oradan maçları ve oranları okur; bir iki dakika sonra burası dolar. Eklentiyi yeni yüklediysen 1xBet sekmesini bir kez yenile.</span></div>';
     }
     const hints = [];
     if (m.listOk === false) hints.push('Maç listesi otomatik alınamadı: 1xBet\'te Futbol ve Basketbol maç listelerini bir kez aç, eklenti görünen maçları okur.');
