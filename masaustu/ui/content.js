@@ -501,6 +501,17 @@
   const ageTag = (n) => [...new Set((norm(n).replace(/\bwomen\b/g, 'w').match(/\b(u\d\d|w)\b/g) || []))].sort().join(',');
   const reserve = (n) => /\b(ii|b|reserves?|jong|gelisim)\b/.test(norm(n)) || !!rowsOf(n)?.some((r) => r.some((x) => /\s(ii|b)$/.test(x)));
   const sameKind = (a, b) => ageTag(a) === ageTag(b) && (/u\d\d/.test(ageTag(a)) || reserve(a) === reserve(b));
+  // U21/U23 takımı bir sitede "Reserve/II" diye geçebilir (Wycombe Wanderers U21 = Wycombe Wanderers Reserve).
+  const sameKind2 = (a, b) => {
+    if (sameKind(a, b)) return true;
+    const ta = ageTag(a).split(',').filter(Boolean);
+    const tb = ageTag(b).split(',').filter(Boolean);
+    if (ta.includes('w') !== tb.includes('w')) return false;
+    const ua = ta.filter((x) => x !== 'w');
+    const ub = tb.filter((x) => x !== 'w');
+    const yr = (u) => u.length === 1 && /^u2[13]$/.test(u[0]);
+    return (yr(ua) && !ub.length && reserve(b)) || (yr(ub) && !ua.length && reserve(a));
+  };
   const nameScore = (g, names) => Math.max(0, ...names.filter(Boolean).map((x) => (sameClub(g, x) ? 1 : sim(g, x))));
 
   // Goal Mix maçlarını başka bir listeyle (form için veri servisi) saat ±15 dk ve takım adlarıyla eşleştirir.
@@ -519,7 +530,7 @@
       const cands = byMin.get(Math.round(Date.parse(g.startsAt) / 60000)) || [];
       let best = null;
       for (const e of cands) {
-        if (!sameKind(g.home, e.homeEng || e.home) || !sameKind(g.away, e.awayEng || e.away)) continue;
+        if (!sameKind2(g.home, e.homeEng || e.home) || !sameKind2(g.away, e.awayEng || e.away)) continue;
         const h = nameScore(g.home, [e.home, e.homeEng]);
         const a = nameScore(g.away, [e.away, e.awayEng]);
         if (h >= 0.5 && a >= 0.5 && (!best || h + a > best.s)) best = { e, s: h + a };
@@ -533,7 +544,7 @@
       if (out.has(g.id)) continue;
       const t = Date.parse(g.startsAt) / 1000;
       const near = (byMin.get(Math.round(t / 60)) || []).filter((e) => Math.abs(e.start - t) <= 5 * 60 && !used.has(e.id)
-        && sameKind(g.home, e.homeEng || e.home) && sameKind(g.away, e.awayEng || e.away));
+        && sameKind2(g.home, e.homeEng || e.home) && sameKind2(g.away, e.awayEng || e.away));
       const sc = near.map((e) => ({ e, h: nameScore(g.home, [e.home, e.homeEng]), a: nameScore(g.away, [e.away, e.awayEng]) }));
       const strong = sc.filter((x) => Math.max(x.h, x.a) >= 1);
       const any = sc.filter((x) => x.h >= 0.5 || x.a >= 0.5);
