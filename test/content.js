@@ -782,8 +782,13 @@
     };
   }
 
+  let arbLiteAt = 0;
   async function backgroundTick() {
     calUpdate().catch(() => {});
+    if (Date.now() - arbLiteAt > 15 * 60 * 1000) {
+      arbLiteAt = Date.now();
+      store.get('xbGames').then((g) => { if (g && Object.keys(g).length) arbScan(undefined, true).catch(() => {}); }).catch(() => {});
+    }
     for (const sp of SPORT_KEYS) {
       try {
         if (collectingBy[sp]) continue;
@@ -1876,6 +1881,23 @@
     if (!out['1x2|X'] && out['1x2|1'] && out['1x2|2']) { out['w12|1'] = out['1x2|1']; out['w12|2'] = out['1x2|2']; }
     return out;
   }
+  // Görev "ters" dediyse (1xBet'te ev sahibi 6q'daki deplasman): 1 ↔ 2, çifte şans 1X ↔ X2, ev ↔ deplasman toplamı,
+  // handikapta taraf ve işaret değişir.
+  function swapKeys(o) {
+    const out = {};
+    const sw = { 1: '2', 2: '1', X: 'X', '1X': 'X2', X2: '1X', 12: '12' };
+    for (const [k, c] of Object.entries(o)) {
+      const p = k.split('|');
+      let nk = null;
+      if (['1x2', 'w12', 'winot', 'dc'].includes(p[0])) nk = p[0] + '|' + sw[p[1]];
+      else if (p[0].startsWith('hou')) nk = 'aou' + p[0].slice(3) + '|' + p[1] + '|' + p[2];
+      else if (p[0].startsWith('aou')) nk = 'hou' + p[0].slice(3) + '|' + p[1] + '|' + p[2];
+      else if (p[0] === 'ahot') nk = 'ahot|' + lk(-Number(p[1])) + '|' + (p[2] === '1' ? '2' : '1');
+      else nk = k; // toplam, karşılıklı gol: yönden bağımsız
+      if (nk) out[nk] = c;
+    }
+    return out;
+  }
   // Karşılaştırılan sonuç kümeleri (her biri tek başına bütün sonuçları kapsar).
   function combosOf(keys) {
     const out = [];
@@ -1930,15 +1952,33 @@
     qBooks.set(sp.id, { at: Date.now(), v });
     return v;
   }
+  // Eşleşmeyen maçlar sayfada gizli bir JSON olarak (#kk-arb-missing): günlük görev okur, eşleştirip
+  // tahmin/eslesme.json'a yazar. Sadece maç adları, lig, saat ve maç numaraları.
+  function publishArbMissing(items) {
+    if (!document.body) return;
+    let el = document.getElementById('kk-arb-missing');
+    if (!el) { el = document.createElement('script'); el.type = 'application/json'; el.id = 'kk-arb-missing'; document.body.appendChild(el); }
+    el.textContent = JSON.stringify({ at: new Date().toISOString(), count: items.length, items });
+  }
   const ARB_DET = new Map(); // 6q maç no → { at, o }
   let arbLast = null;
   let arbBusy = null;
-  async function arbScan(onStep = () => {}) {
-    if (arbBusy) return arbBusy;
+  let arbBusyLite = false;
+  async function arbScan(onStep = () => {}, lite = false) {
+    if (arbBusy) {
+      if (lite || !arbBusyLite) return arbBusy;
+      await arbBusy.catch(() => {}); // arka plandaki hafif tarama bitsin, sonra tam tarama
+      if (arbBusy) return arbBusy;
+    }
+    arbBusyLite = lite;
     arbBusy = (async () => {
       const st = await new Promise((r) => { try { chrome.storage.local.get(['xbGames', 'xbOdds', 'xbMeta', 'xbMetaBy'], (v) => r(v || {})); } catch { r({}); } });
       const xg = st.xbGames || {};
       const xo = st.xbOdds || {};
+      // Günlük görevin eşleştirdiği maçlar (tahmin/eslesme.json): { pairs: { <6q maç no>: { x: <1xBet maç no>, sw: ters mi } } }.
+      const mr = await ask({ type: 'fetchMap' });
+      const manual = mr?.ok && mr.v?.pairs && typeof mr.v.pairs === 'object' ? mr.v.pairs : {};
+      const unmatched = [];
       await loadAliases();
       const now = Date.now();
       const pairs = [];
@@ -1951,18 +1991,61 @@
         if (!bySlug.has(k)) bySlug.set(k, []);
         bySlug.get(k).push(g);
       }
+      const mstat = { bySport: {}, near: [], xOnly: {} };
+      const lim = now + 72 * 3600 * 1000;
+      for (const [k, arr] of bySlug) if (!qSports.some((q) => q.slug === k)) mstat.xOnly[k] = arr.length;
       for (const spo of qSports) {
         const sp = spo.slug;
         const xs = bySlug.get(sp) || [];
         if (!xs.length) continue;
         const book = (await arbBook(spo)).filter((e) => { const t = Date.parse(e.startTime); return t > now + 2 * 60 * 1000 && t < now + 72 * 3600 * 1000; });
-        const gm = book.map((e) => ({ id: e.id, home: e.homeTeam, away: e.awayTeam, startsAt: e.startTime, e }));
-        const m = matchEvents(gm, xs);
-        for (const g of gm) { const x = m.get(g.id); if (x) pairs.push({ sp, spName: spo.name, q: g.e, x }); }
+        const gmAll = book.map((e) => ({ id: e.id, home: e.homeTeam, away: e.awayTeam, startsAt: e.startTime, e }));
+        const m = new Map();
+        const swapped = new Set();
+        for (const g of gmAll) {
+          const mm = manual[g.id];
+          if (mm && xg[String(mm.x)]) { m.set(g.id, xg[String(mm.x)]); if (mm.sw) swapped.add(g.id); }
+        }
+        const gm = gmAll.filter((g) => !m.has(g.id));
+        for (const [k, v] of matchEvents(gm, xs)) m.set(k, v);
+        for (const g of gmAll) { const x = m.get(g.id); if (x) pairs.push({ sp, spName: spo.name, q: g.e, x, sw: swapped.has(g.id), manual: !!manual[g.id] && !!xg[String(manual[g.id].x)] }); }
+        const x72 = xs.filter((x) => x.start * 1000 < lim);
+        mstat.bySport[sp] = { q: gmAll.length, x: x72.length, m: gmAll.filter((g) => m.has(g.id)).length, elle: gmAll.length - gm.length };
+        // Görev için: 48 saat içindeki eşleşmeyen 6q maçları ve 1xBet'te aynı saatteki (± 20 dk) adaylar (en benzer 4).
+        const lim48 = now + 48 * 3600 * 1000;
+        for (const g of gm) {
+          if (m.has(g.id) || Date.parse(g.startsAt) > lim48 || unmatched.length >= 500) continue;
+          const t = Date.parse(g.startsAt) / 1000;
+          const cands = x72.filter((x) => Math.abs(x.start - t) <= 20 * 60).map((x) => ({
+            xid: x.id, home: x.home, away: x.away, league: x.league || '', dk: Math.round((x.start - t) / 60),
+            sc: Math.round(Math.max(nameScore(g.home, [x.home, x.homeEng]) + nameScore(g.away, [x.away, x.awayEng]), nameScore(g.home, [x.away, x.awayEng]) + nameScore(g.away, [x.home, x.homeEng])) * 50) / 100,
+          })).sort((a, b) => b.sc - a.sc).slice(0, 4);
+          if (cands.length) unmatched.push({ qid: g.id, sport: sp, home: g.home, away: g.away, startsAt: g.startsAt, cands });
+        }
+        // Eşleşmeyen 6q maçı için aynı saatte (± 15 dk) en benzer 1xBet maçı: ad farkını görmek için.
+        if (mstat.near.length < 25) {
+          for (const g of gm) {
+            if (m.has(g.id) || mstat.near.length >= 25) continue;
+            const t = Date.parse(g.startsAt) / 1000;
+            let best = null;
+            for (const x of x72) {
+              if (Math.abs(x.start - t) > 15 * 60) continue;
+              const h = nameScore(g.home, [x.home, x.homeEng]);
+              const a = nameScore(g.away, [x.away, x.awayEng]);
+              const hs = nameScore(g.home, [x.away, x.awayEng]);
+              const as = nameScore(g.away, [x.home, x.homeEng]);
+              const sc = Math.max(h + a, hs + as);
+              if (!best || sc > best.sc) best = { sc, h, a, sw: hs + as > h + a, x };
+            }
+            if (best && best.sc >= 0.5) mstat.near.push({ sp, q: g.home + ' - ' + g.away, x: best.x.home + ' - ' + best.x.away, h: Math.round(best.h * 100) / 100, a: Math.round(best.a * 100) / 100, ters: best.sw || undefined, dk: Math.round((best.x.start - t) / 60) });
+          }
+        }
       }
       pairs.sort((a, b) => Date.parse(a.q.startTime) - Date.parse(b.q.startTime));
       // 1xBet okuyucusu bu maçların bütün oranlarını ister (yakın maçlar önce).
       try { chrome.storage.local.set({ xbWant: pairs.slice(0, 400).map((p) => p.x.id) }); } catch { /* eklenti yenilendi */ }
+      publishArbMissing(unmatched);
+      if (lite) return { pairs: pairs.length, unmatched: unmatched.length };
       const ready = pairs.filter((p) => xo[p.x.id]?.full);
       let n = 0;
       await pool(ready, 6, async (p) => {
@@ -1976,12 +2059,13 @@
         const qd = ARB_DET.get(p.q.id);
         if (!qd) continue;
         const xr = xo[p.x.id];
-        for (const a of arbsFor(qd.o, xOdds(xr, p.sp))) {
-          list.push({ ...a, sp: p.sp, spName: p.spName, home: p.q.homeTeam, away: p.q.awayTeam, start: p.q.startTime, xHome: p.x.home, xAway: p.x.away, xAt: xr.at, qAt: qd.at });
+        const xk = xOdds(xr, p.sp);
+        for (const a of arbsFor(qd.o, p.sw ? swapKeys(xk) : xk)) {
+          list.push({ ...a, sw: p.sw, manual: p.manual, sp: p.sp, spName: p.spName, home: p.q.homeTeam, away: p.q.awayTeam, start: p.q.startTime, xHome: p.x.home, xAway: p.x.away, xAt: xr.at, qAt: qd.at });
         }
       }
       list.sort((a, b) => b.profit - a.profit);
-      arbLast = { at: Date.now(), meta: st.xbMeta || null, metaBy: st.xbMetaBy || {}, xGames: Object.keys(xg).length, pairs: pairs.length, ready: ready.length, list };
+      arbLast = { at: Date.now(), unmatched: unmatched.length, mstat, meta: st.xbMeta || null, metaBy: st.xbMetaBy || {}, xGames: Object.keys(xg).length, pairs: pairs.length, ready: ready.length, list };
       return arbLast;
     })();
     try { return await arbBusy; } finally { arbBusy = null; }
@@ -2024,7 +2108,7 @@
       + a.legs.map((l, i) => '<tr><td><span class="kk-site kk-site--' + (l.site === '6q' ? 'q' : 'x') + '">' + l.site + '</span></td><td>' + esc(selLabel(l.key, a)) + '</td><td><b>' + String(Math.round(l.c * 1000) / 1000) + '</b></td><td>' + fmtN(stakes[i]) + '</td><td>' + fmtN(stakes[i] * l.c) + '</td></tr>').join('')
       + '</tbody></table>'
       + '<footer>Her sonuçta dönüş <b>' + fmtN(ret) + '</b> · net <b class="' + tone(ret - S) + '">' + (ret - S >= 0 ? '+' : '−') + fmtN(Math.abs(ret - S)) + '</b>'
-      + ' · 1xBet\'te: ' + esc(a.xHome) + ' – ' + esc(a.xAway) + ' · 1xBet oranı ' + (stale ? '<em class="is-down">' + minsAgo(a.xAt) + '</em>' : minsAgo(a.xAt)) + '</footer></article>';
+      + ' · 1xBet\'te: ' + esc(a.xHome) + ' – ' + esc(a.xAway) + (a.manual ? ' (görev eşleştirdi' + (a.sw ? ', ev/deplasman ters' : '') + ')' : '') + ' · 1xBet oranı ' + (stale ? '<em class="is-down">' + minsAgo(a.xAt) + '</em>' : minsAgo(a.xAt)) + '</footer></article>';
   }
   function arbStatusHtml(r) {
     const m = r?.meta;
@@ -2037,12 +2121,13 @@
     else if (m.listOk === false) hints.push('Maç listesi otomatik alınamadı: 1xBet\'te branşların maç listelerini gez, eklenti görünen maçları da okur.');
     if (!m.gameTpl) hints.push('1xBet\'te herhangi bir maçın sayfasını bir kez aç, eklenti maç oranlarını nasıl isteyeceğini oradan öğrenir.');
     const tabs = Object.values(r.metaBy || {}).length ? Object.values(r.metaBy) : [m];
-    const dg = JSON.stringify({ v: chrome.runtime.getManifest?.().version, games: m.games, odds: m.odds, tabs: tabs.map((t) => ({ host: t.host, ago: Math.round((Date.now() - (t.at || 0)) / 60000), listOk: t.listOk, err: t.err, mine: t.mineGames, mineOdds: t.mineOdds, fails: t.fails, listTpl: t.listTpl, listPath: t.listPath, gameTpl: t.gameTpl, gamePath: t.gamePath, diag: t.diag || [], shapes: t.shapes || [] })) });
+    const ago = (t) => (t ? Math.round((Date.now() - t) / 1000) + ' sn' : null);
+    const dg = JSON.stringify({ v: chrome.runtime.getManifest?.().version, games: m.games, odds: m.odds, pairs: r.pairs, ready: r.ready, found: r.list.length, eslesme: r.mstat, tabs: tabs.map((t) => ({ ver: t.ver || "eski", crawl: t.crawl, want: t.want, wantKnown: t.wantKnown, due: t.due, pumpAt: ago(t.pumpAt), listTry: ago(t.listTry), gameTry: ago(t.gameTry), host: t.host, ago: Math.round((Date.now() - (t.at || 0)) / 60000), listOk: t.listOk, err: t.err, mine: t.mineGames, mineOdds: t.mineOdds, fails: t.fails, listTpl: t.listTpl, listPath: t.listPath, gameTpl: t.gameTpl, gamePath: t.gamePath, diag: t.diag || [], shapes: t.shapes || [] })) });
     const diagBox = '<details class="kk-arb-diag"><summary>Tanı bilgisi (1xBet okunmuyorsa kopyalayıp gönder)</summary><p>1xBet sitesinin kullandığı istek adresleri ve gelen verinin biçimi. Çerez, kimlik ya da hesap bilgisi içermez.</p>'
       + '<button type="button" class="kk-chip kk-arb-diag-copy">' + ICON.copy + 'Kopyala</button><textarea readonly rows="8">' + esc(dg) + '</textarea></details>';
     const tabLine = tabs.length > 1 ? '<p class="kk-banner">Açık 1xBet sekmeleri: ' + tabs.map((t) => esc(t.host) + ' (' + (t.mineGames || 0) + ' maç' + (t.err ? ', ' + esc(t.err) : '') + ')').join(' · ') + '</p>' : '';
     return diagBox + tabLine + '<p class="kk-banner">1xBet: <b>' + (m.games || 0) + '</b> maç · <b>' + (m.odds || 0) + '</b> maçın bütün oranları · ' + minsAgo(m.at)
-      + ' &nbsp;|&nbsp; 6q ile eşleşen <b>' + r.pairs + '</b> maç, oranları hazır <b>' + r.ready + '</b>' + (m.err ? ' · <em class="is-down">' + esc(m.err) + '</em>' : '') + '</p>'
+      + ' &nbsp;|&nbsp; 72 saatte 6q <b>' + Object.values(r.mstat?.bySport || {}).reduce((t, v) => t + v.q, 0) + '</b>, 1xBet <b>' + Object.values(r.mstat?.bySport || {}).reduce((t, v) => t + v.x, 0) + '</b> maç; eşleşen <b>' + r.pairs + '</b> maç, oranları hazır <b>' + r.ready + '</b>' + (m.err ? ' · <em class="is-down">' + esc(m.err) + '</em>' : '') + '</p>'
       + hints.map((h) => '<p class="kk-banner kk-banner--warn">' + esc(h) + '</p>').join('');
   }
   function paintArb() {
