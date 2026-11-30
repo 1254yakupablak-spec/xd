@@ -1936,7 +1936,7 @@
   async function arbScan(onStep = () => {}) {
     if (arbBusy) return arbBusy;
     arbBusy = (async () => {
-      const st = await new Promise((r) => { try { chrome.storage.local.get(['xbGames', 'xbOdds', 'xbMeta'], (v) => r(v || {})); } catch { r({}); } });
+      const st = await new Promise((r) => { try { chrome.storage.local.get(['xbGames', 'xbOdds', 'xbMeta', 'xbMetaBy'], (v) => r(v || {})); } catch { r({}); } });
       const xg = st.xbGames || {};
       const xo = st.xbOdds || {};
       await loadAliases();
@@ -1981,7 +1981,7 @@
         }
       }
       list.sort((a, b) => b.profit - a.profit);
-      arbLast = { at: Date.now(), meta: st.xbMeta || null, xGames: Object.keys(xg).length, pairs: pairs.length, ready: ready.length, list };
+      arbLast = { at: Date.now(), meta: st.xbMeta || null, metaBy: st.xbMetaBy || {}, xGames: Object.keys(xg).length, pairs: pairs.length, ready: ready.length, list };
       return arbLast;
     })();
     try { return await arbBusy; } finally { arbBusy = null; }
@@ -2035,10 +2035,12 @@
     const hints = [];
     if (m.listOk === false) hints.push('Maç listesi otomatik alınamadı: 1xBet\'te Futbol ve Basketbol maç listelerini bir kez aç, eklenti görünen maçları okur.');
     if (!m.gameTpl && m.fails > 0) hints.push('Maç oranları istenemedi: 1xBet\'te herhangi bir maçın sayfasını bir kez aç, eklenti maç isteğini oradan öğrenir.');
-    const dg = JSON.stringify({ v: chrome.runtime.getManifest?.().version, host: m.host, listOk: m.listOk, err: m.err, sports: m.sports, games: m.games, odds: m.odds, fails: m.fails, gameTpl: m.gameTpl, gamePath: m.gamePath, diag: m.diag || [], shapes: m.shapes || [] });
+    const tabs = Object.values(r.metaBy || {}).length ? Object.values(r.metaBy) : [m];
+    const dg = JSON.stringify({ v: chrome.runtime.getManifest?.().version, games: m.games, odds: m.odds, tabs: tabs.map((t) => ({ host: t.host, ago: Math.round((Date.now() - (t.at || 0)) / 60000), listOk: t.listOk, err: t.err, sports: t.sports, mine: t.mineGames, mineOdds: t.mineOdds, fails: t.fails, gameTpl: t.gameTpl, gamePath: t.gamePath, diag: t.diag || [], shapes: t.shapes || [] })) });
     const diagBox = '<details class="kk-arb-diag"><summary>Tanı bilgisi (1xBet okunmuyorsa kopyalayıp gönder)</summary><p>1xBet sitesinin kullandığı istek adresleri ve gelen verinin biçimi. Çerez, kimlik ya da hesap bilgisi içermez.</p>'
       + '<button type="button" class="kk-chip kk-arb-diag-copy">' + ICON.copy + 'Kopyala</button><textarea readonly rows="8">' + esc(dg) + '</textarea></details>';
-    return diagBox + '<p class="kk-banner">1xBet: <b>' + (m.games || 0) + '</b> maç · <b>' + (m.odds || 0) + '</b> maçın bütün oranları · ' + minsAgo(m.at)
+    const tabLine = tabs.length > 1 ? '<p class="kk-banner">Açık 1xBet sekmeleri: ' + tabs.map((t) => esc(t.host) + ' (' + (t.mineGames || 0) + ' maç' + (t.err ? ', ' + esc(t.err) : '') + ')').join(' · ') + '</p>' : '';
+    return diagBox + tabLine + '<p class="kk-banner">1xBet: <b>' + (m.games || 0) + '</b> maç · <b>' + (m.odds || 0) + '</b> maçın bütün oranları · ' + minsAgo(m.at)
       + ' &nbsp;|&nbsp; 6q ile eşleşen <b>' + r.pairs + '</b> maç, oranları hazır <b>' + r.ready + '</b>' + (m.err ? ' · <em class="is-down">' + esc(m.err) + '</em>' : '') + '</p>'
       + hints.map((h) => '<p class="kk-banner kk-banner--warn">' + esc(h) + '</p>').join('');
   }
