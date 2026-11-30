@@ -4,7 +4,7 @@
 // maç oranları ister (arbitraj için). Bahis yapmaz, sayfanın isteklerini değiştirmez.
 // Tanı için sitedeki veri isteklerinin adresini (parametre adlarıyla) ve durumunu kaydeder; çerez/kimlik yazılmaz.
 (() => {
-  if (window.__kxHook || !/1xbet/i.test(location.hostname)) return;
+  if (window.__kxHook || !/1xbet|1xlite|^(www\.)?1x[a-z]*-\d+\./i.test(location.hostname)) return;
   window.__kxHook = true;
 
   const SKIP = /genfiles|dictionary|analytics|fatman|sys-icons|licenses|\.svg|\.png|\.css|\.js(\?|$)/i;
