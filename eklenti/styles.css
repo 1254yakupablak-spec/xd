@@ -783,3 +783,14 @@ html.kk-app-on body > *:not(.kk-modal):not(script):not(style):not(link) { visibi
 /* ---------- 7.1: akıcılık: sadece ilk 12 kart animasyonlu ---------- */
 .kk-anim-in .kk-arb-list > .kk-ac2:nth-child(n+13), .kk-anim-in .kk-rows > .kk-row:nth-child(n+13) { animation: none; }
 .kk-ac2, .kk-row { contain: layout paint; }
+
+/* ---------- 7.2: tüm ligleri tara ---------- */
+.kk-chip--acc { border-color: var(--acc); color: #cfd9ff; }
+.kk-chip--acc:hover { background: var(--acc); color: var(--acc-ink); }
+.kk-all-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.kk-all-nums > div { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--s2); }
+.kk-all-nums span { display: block; font-size: 11.5px; color: var(--mut); }
+.kk-all-nums b { font-size: 18px; }
+.kk-all-nums b.is-bad { color: #ff7a7a; }
+.kk-all-act { display: flex; justify-content: flex-end; gap: 8px; padding: 0 18px 18px; }
+.kk-all-act .kk-btn { width: auto; }
