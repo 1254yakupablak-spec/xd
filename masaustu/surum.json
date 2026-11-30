@@ -1,0 +1,22 @@
+{
+ "app": {
+  "version": "1.1.0",
+  "notes": "Güncelleme sistemi, bütün branşlarda tarama, 6q ve 1xBet bağlantıları.",
+  "installer": "https://github.com/1254yakupablak-spec/xd/releases/download/v1.1.0/KOKLEYICI-Kurulum-1.1.0.exe",
+  "installerSha256": "e3f8dc1b1a72873767e1e4c21efd002559c2cdb973a874117f934531633d1246",
+  "portable": "https://github.com/1254yakupablak-spec/xd/releases/download/v1.1.0/KOKLEYICI-Tasinabilir-1.1.0.exe",
+  "portableSha256": "67a34dc99fda11257d755fedbb0182699d1ca4e3e8a20c8aafab841d3c227922"
+ },
+ "ui": {
+  "version": "7.6.0",
+  "minApp": "1.1.0",
+  "notes": "Güncelleme sistemi, bütün branşlarda tarama, 6q ve 1xBet bağlantıları.",
+  "files": {
+   "content.js": "b7171a95bbfe32cc41e04c80650d935723c6b6aabaf0d376a6108d5c511de31e",
+   "styles.css": "902c895dcd27c03941877e06c35bbbc6cc2155ff1139f764267403f65e01e9dc",
+   "background.js": "4927b79bf6e31a7fd7d656076c43bd2af92fd56a45e424ef2b606e6b24f94ebf",
+   "teams.json": "c5fbcc048c0ca7b93adc71b705e33f8244c3c1b4d7b35a5468ab1e8964ca275b",
+   "manifest.json": "c92d11ef481069157c2c3fc7a72ad0da7e11b5520cc85043af9048a7c31f049d"
+  }
+ }
+}
