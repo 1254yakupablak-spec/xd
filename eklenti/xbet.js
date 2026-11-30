@@ -1,301 +1,198 @@
-// 1xBet sekmesinde çalışır. 1xBet'in kendi sitesinin aldığı maç listesi ve maç oranı yanıtlarını
-// (xbet-hook.js iletir) okuyup maçları ve Toplam Gol Alt/Üst oranlarını chrome.storage'a yazar.
-// Kendisi 1xBet'e istek atmaz; ne kadar maç görünürse o kadarı bilinir. Eşleştirmeyi ve kâr
-// hesabını Goal Mix sayfasındaki content.js yapar (adil oran).
-(async () => {
-  if (window.top !== window || window.__kcsXbet) return;
-  // 1xBet'in ayna adresleri: adında "1xbet" / "1xlite" geçenler ya da menüden seçilen adres (xbetHost).
-  const host = location.hostname;
-  const known = /(^|\.)1x(bet|lite)[\w-]*\./i.test(host);
-  let chosen = false;
-  if (!known) {
-    try {
-      const { xbetHost } = await chrome.storage.local.get('xbetHost');
-      chosen = !!xbetHost && (host === xbetHost || host.endsWith(`.${xbetHost}`));
-    } catch { /* eklenti yenilendi */ }
-    // feed-hook.js sonraki açılışlarda hemen başlasın diye bu sitede işaret bırak (ya da kaldır).
-    try {
-      if (chosen) localStorage.setItem('kcsFeedHook', '1');
-      else if (localStorage.getItem('kcsFeedHook')) localStorage.removeItem('kcsFeedHook');
-    } catch { /* erişim yok */ }
-    if (!chosen) return;
-  }
-  if (window.__kcsXbet) return;
-  window.__kcsXbet = true;
-  // Seçilen adreste yakalayıcı henüz başlamamış olabilir (ilk açılış): başlat.
-  if (chosen) window.postMessage({ __kcsHookOn: true }, location.origin);
+// KOKLEYİCİ SPORTS · 1xBet sekmesinde çalışan okuyucu (arbitraj için).
+// xbet-hook.js'in ilettiği yanıtlardan maçları (futbol, basketbol) ve maçların bütün oranlarını çıkarır,
+// chrome.storage'a yazar (xbGames, xbOdds, xbMeta). 6q sayfasındaki eklenti eşleşen maçların listesini
+// (xbWant) yazar; bu okuyucu o maçların oranlarını sırayla ister. Bahis yapmaz.
+(() => {
+  if (window.top !== window || window.__kxReader || !/1xbet/i.test(location.hostname)) return;
+  window.__kxReader = true;
 
-  const SAVE_EVERY_MS = 5000;
-  const KEEP_MS = 2 * 24 * 3600 * 1000;
-  const TOTALS_GROUP = 17; // 1xBet: "Toplam" pazarı
-  const OVER = 9;
-  const UNDER = 10;
-
-  let events = {};
+  // 1xBet branş no → ad (maç listesi gelince 1xBet'in kendi adlarıyla güncellenir).
+  const SPORT_NAMES = { 1: 'Football', 2: 'Ice Hockey', 3: 'Basketball', 4: 'Tennis', 6: 'Volleyball', 8: 'Handball' };
+  const LIST_EVERY = 5 * 60 * 1000;
+  const KEEP_PAST = 3 * 3600 * 1000;
+  let games = {};
   let odds = {};
-  let captured = 0;
-  let lastUrl = '';
+  let meta = { host: location.hostname, listOk: null, listAt: 0, gameTpl: false, err: null, fails: 0 };
   let dirty = false;
+  let alive = true;
 
-  // Takım toplamları (1xBet "Bireysel Toplam"): ev sahibi 11 Üst / 12 Alt, deplasman 13 Üst / 14 Alt.
-  // Bu kodlar 1xBet'te sadece bu pazarlarda kullanılıyor; grup numarasına (15 / 62) bakmaya gerek yok.
-  const TEAM_TYPES = { 11: ['home', 'over'], 12: ['home', 'under'], 13: ['away', 'over'], 14: ['away', 'under'] };
-  // Karşılıklı gol ("Her iki takım da gol atar"): 180 Var, 181 Yok; çizgisi (P) yok.
-  const BTTS_TYPES = { 180: 'yes', 181: 'no' };
-  const isWanted = (t) => t === OVER || t === UNDER || TEAM_TYPES[t] != null || BTTS_TYPES[t] != null;
-
-  // Bir maçın oran listesinden Toplam ve takım Toplam Alt/Üst çizgilerini çıkarır (liste ve detay biçimleri).
-  // odds[id] = { lines: { "2.5": { over, under } }, home: { "1.5": {...} }, away: { "0.5": {...} },
-  //   btts: { yes, no } }.
-  function addTotals(id, list) {
-    for (const o of list || []) {
-      if (!o?.C) continue;
-      if (BTTS_TYPES[o.T]) {
-        const rec = (odds[id] = odds[id] || { lines: {} });
-        rec.btts = { ...(rec.btts || {}), [BTTS_TYPES[o.T]]: o.C };
-        rec.at = Date.now();
-        continue;
-      }
-      if (o.P == null) continue;
-      let table;
-      let side;
-      if (o.G === TOTALS_GROUP && (o.T === OVER || o.T === UNDER)) {
-        table = 'lines';
-        side = o.T === OVER ? 'over' : 'under';
-      } else if (TEAM_TYPES[o.T]) {
-        [table, side] = TEAM_TYPES[o.T];
-      } else {
-        continue;
-      }
-      const rec = (odds[id] = odds[id] || { lines: {} });
-      const key = String(o.P);
-      rec[table] = rec[table] || {};
-      rec[table][key] = rec[table][key] || {};
-      rec[table][key][side] = o.C;
-      rec.at = Date.now();
-    }
-  }
-
-  // Maç nesnesi: 1xBet'in eski (I/O1/O2/S) ve olası yeni alan adları.
   const str = (v) => (typeof v === 'string' && v.trim() ? v.trim() : null);
-  // Yeni biçimde takım: { fullName: "Villarreal CF", fullNameEng: "Villarreal", opps: [{ name }] }.
   const nameOf = (v) => str(v) || str(v?.fullName) || str(v?.name) || str(v?.opps?.[0]?.name) || str(v?.title) || str(v?.N);
   const engOf = (v) => str(v?.fullNameEng) || '';
-
-  // Başlama zamanı: bilinen adlar, yoksa adında start/date/time geçen saniye ya da ms değeri.
   function startOf(o) {
     for (const src of [o, o.matchInfo]) {
       if (!src || typeof src !== 'object') continue;
-      for (const k of ['S', 'startDate', 'start', 'dateStart', 'startTime', 'date']) {
-        if (src[k] != null) return src[k];
-      }
-      for (const k in src) {
-        if (/start|date|time/i.test(k) && typeof src[k] === 'number' && src[k] > 1e9) return src[k];
-      }
+      for (const k of ['S', 'startDate', 'start', 'dateStart', 'startTime', 'date']) if (src[k] != null) return src[k];
     }
     return null;
   }
-
   function asGame(o) {
-    // Eski biçim O1/O2; yeni main-line-feed biçimi opponent1/opponent2.
-    const home = str(o.O1) || nameOf(o.opponent1) || nameOf(o.opp1) || nameOf(o.team1) || nameOf(o.homeTeam);
-    const away = str(o.O2) || nameOf(o.opponent2) || nameOf(o.opp2) || nameOf(o.team2) || nameOf(o.awayTeam);
+    const home = str(o.O1) || nameOf(o.opponent1) || nameOf(o.opp1) || nameOf(o.team1);
+    const away = str(o.O2) || nameOf(o.opponent2) || nameOf(o.opp2) || nameOf(o.team2);
     if (!home || !away || home === away) return null;
     let start = startOf(o);
     if (typeof start === 'string') start = Date.parse(start) / 1000;
     if (start > 1e11) start /= 1000;
-    // Kimlik alanı bulunamazsa takım adları ve saatten bir anahtar üret.
-    const id = o.I ?? o.id ?? o.gameId ?? o.constId ?? o.matchInfo?.id ?? o.matchInfo?.gameId ?? `${home}|${away}|${start || ''}`;
+    const id = o.I ?? o.id ?? o.gameId ?? o.matchInfo?.id;
+    if (id == null || !(start > 1e9)) return null;
+    const si = o.SI ?? o.sportId ?? o.sport?.id ?? o.matchInfo?.sportId;
     return {
-      id, home, away, start,
-      homeEng: engOf(o.opponent1), awayEng: engOf(o.opponent2),
-      league: str(o.L) || nameOf(o.liga) || nameOf(o.league) || '',
+      id: String(id), home, away, start,
+      homeEng: str(o.O1E) || engOf(o.opponent1), awayEng: str(o.O2E) || engOf(o.opponent2),
+      league: str(o.L) || str(o.LE) || nameOf(o.liga) || nameOf(o.league) || '',
+      si: si ?? null,
+      sportName: str(o.SE) || str(o.SN) || str(o.sportName) || str(o.sport?.name) || SPORT_NAMES[si] || null,
+      sub: !!(str(o.TG) || str(o.PN)), // alt oyun (yarı, korner …): ana maç değil
     };
   }
-
-  // Yeni biçimde oranlar eventGroups / events içinde:
-  // { groupId: 17, type: 9 (Üst) | 10 (Alt), parameter: 2.5, cf: 1.98 }.
-  function addTotalsDeep(id, node, group = null, depth = 0) {
+  // Oran: { T: tür, P: çizgi, C: oran, G: grup, B: kapalı }. Yeni biçim: { type, parameter, cf, groupId, blocked }.
+  function addOdd(rec, o, g) {
+    const t = o.T ?? o.type;
+    const c = o.C ?? o.cf ?? o.coef;
+    if (t == null || typeof c !== 'number' || !(c > 1) || o.B === true || o.blocked === true) return;
+    const p = o.P ?? o.parameter ?? o.param ?? '';
+    rec[`${t}|${p}`] = c;
+    void g;
+  }
+  function oddsDeep(rec, node, depth = 0) {
     if (depth > 9 || !node || typeof node !== 'object') return;
-    if (Array.isArray(node)) { for (const x of node) addTotalsDeep(id, x, group, depth + 1); return; }
-    const g = node.groupId ?? node.G ?? node.group ?? group;
-    const t = node.type ?? node.T;
-    const p = node.parameter ?? node.param ?? node.P;
-    const c = node.cf ?? node.coef ?? node.C;
-    if (typeof c === 'number' && isWanted(t) && (p != null || BTTS_TYPES[t])) addTotals(id, [{ G: g, T: t, P: p, C: c }]);
+    if (Array.isArray(node)) { for (const x of node) oddsDeep(rec, x, depth + 1); return; }
+    if ((node.T ?? node.type) != null && (node.C ?? node.cf) != null) { addOdd(rec, node); return; }
     for (const k in node) {
+      if (/^(sg|subgames?|SG)$/i.test(k)) continue; // alt oyunlar (1. yarı, korner) maç sonu oranı değil
       const v = node[k];
-      // Alt oyunlar (1. yarı, korner) maç sonu oranı değil.
-      if (v && typeof v === 'object' && !/^(sg|subgames?)$/i.test(k)) addTotalsDeep(id, v, g, depth + 1);
+      if (v && typeof v === 'object') oddsDeep(rec, v, depth + 1);
     }
   }
-
-  // Yanıtın içindeki bütün maç nesnelerini bulur; kaç tane bulduğunu döndürür.
-  function absorb(node, depth = 0) {
-    if (depth > 8 || !node || typeof node !== 'object') return 0;
-    if (Array.isArray(node)) return node.reduce((n, x) => n + absorb(x, depth + 1), 0);
+  // Yanıttaki bütün maçları bulur; maçın oranlarını (E, AE, GE, eventGroups) alır.
+  function absorb(node, depth = 0, found = []) {
+    if (depth > 8 || !node || typeof node !== 'object') return found;
+    if (Array.isArray(node)) { for (const x of node) absorb(x, depth + 1, found); return found; }
     const g = asGame(node);
-    let n = 0;
-    if (g) {
-      events[g.id] = { ...g, seenAt: Date.now() };
-      addTotals(g.id, node.E);
-      for (const ae of node.AE || []) addTotals(g.id, (ae.ME || []).map((o) => ({ G: ae.G, ...o })));
-      for (const ge of node.GE || []) for (const col of ge.E || []) addTotals(g.id, (col || []).map((o) => ({ G: ge.G, ...o })));
-      for (const k of ['eventGroups', 'centralBlockEventGroups', 'events']) if (node[k]) addTotalsDeep(g.id, node[k]);
-      n = 1;
+    if (g && !g.sub) {
+      const old = games[g.id] || {};
+      games[g.id] = { ...old, ...g, sportName: g.sportName || old.sportName || null, seenAt: Date.now() };
+      const rec = {};
+      for (const k of ['E', 'AE', 'GE', 'eventGroups', 'centralBlockEventGroups', 'events']) if (node[k]) oddsDeep(rec, node[k]);
+      if (Object.keys(rec).length) {
+        // Liste yanıtı sadece ana oranları verir: maçın ayrıntılı oranlarını silmesin, birleştirilir.
+        const full = !!node.GE || !!node.eventGroups;
+        odds[g.id] = { at: Date.now(), full: full || !!odds[g.id]?.full, o: full ? rec : { ...(odds[g.id]?.o || {}), ...rec } };
+      }
+      found.push(g.id);
+      dirty = true;
     }
     for (const k in node) {
       const v = node[k];
-      if (v && typeof v === 'object' && !(g && ['E', 'AE', 'GE', 'eventGroups', 'centralBlockEventGroups', 'events', 'opponent1', 'opponent2'].includes(k))) n += absorb(v, depth + 1);
+      if (v && typeof v === 'object' && !(g && ['E', 'AE', 'GE', 'SG', 'eventGroups', 'centralBlockEventGroups', 'events', 'opponent1', 'opponent2'].includes(k))) absorb(v, depth + 1, found);
     }
-    return n;
+    return found;
   }
 
-  function gameIdIn(url) {
+  // ---------- kayıt ----------
+  async function load() {
     try {
-      for (const [k, v] of new URL(url).searchParams) if (/^(id|gameid|eventid|game|i)$/i.test(k) && /^\d{5,}$/.test(v)) return v;
-    } catch { /* adres değil */ }
-    return null;
+      const s = await chrome.storage.local.get(['xbGames', 'xbOdds']);
+      games = { ...(s.xbGames || {}), ...games };
+      odds = { ...(s.xbOdds || {}), ...odds };
+    } catch { alive = false; }
   }
-
-  // Tanı: hangi adreslerden yanıt geldi, kaçında maç bulundu, kökteki alan adları.
-  const urls = new Map();
-
-  window.addEventListener('message', (ev) => {
-    if (ev.source !== window || !ev.data?.__kcsFeed) return;
-    const path = ev.data.url.replace(/^https?:\/\/[^/]+/, '').split('?')[0];
-    const data = ev.data.data;
-    const games = absorb(data);
-    // Maç isteğinin yanıtında bazen sadece oranlar var (takım adı yok): numara adresten alınır. Yanıtta
-    // maç nesnesi varsa zaten okundu; başka maçların oranı karışmasın diye bu yol kullanılmaz.
-    if (!games && /game/i.test(path)) {
-      const id = gameIdIn(ev.data.url);
-      if (id) addTotalsDeep(id, data);
-    }
-    const root = data && typeof data === 'object' ? Object.keys(Array.isArray(data) ? data[0] || {} : data).slice(0, 8).join(',') : '';
-    const rec = urls.get(path) || { n: 0, games: 0, keys: root };
-    rec.n++;
-    rec.games += games;
-    urls.delete(path);
-    urls.set(path, rec);
-    while (urls.size > 20) urls.delete(urls.keys().next().value);
-    captured++;
-    if (games) lastUrl = path;
-    dirty = true;
-  });
-
   async function save() {
-    if (!dirty) {
-      // Veri gelmese de sekmenin açık olduğunu bildir.
-      const { xbetMeta = {} } = await chrome.storage.local.get('xbetMeta');
-      await chrome.storage.local.set({ xbetMeta: { ...xbetMeta, updatedAt: Date.now(), error: null } });
-      return;
-    }
+    if (!dirty || !alive) return;
     dirty = false;
     const now = Date.now();
-    for (const id in events) {
-      if (now - events[id].seenAt > KEEP_MS) { delete events[id]; delete odds[id]; }
-    }
-    // Kayıt başarısız olursa (ör. depolama dolu) veri kaybolmasın: sonra tekrar dene, hatayı menüde göster.
-    try {
-      await chrome.storage.local.set({
-        xbetEvents: Object.values(events),
-        xbetOdds: odds,
-        xbetMeta: {
-          updatedAt: now, error: null, events: Object.keys(events).length, captured, lastUrl, auto,
-          urls: [...urls].map(([p, r]) => `${p} ×${r.n} maç:${r.games} [${r.keys}]`),
-        },
-      });
-    } catch (e) {
-      dirty = true;
-      const { xbetMeta = {} } = await chrome.storage.local.get('xbetMeta');
-      await chrome.storage.local.set({ xbetMeta: { ...xbetMeta, updatedAt: now, error: `kaydedilemedi: ${e.message}` } }).catch(() => {});
-    }
+    for (const [id, g] of Object.entries(games)) if (g.start * 1000 < now - KEEP_PAST) { delete games[id]; delete odds[id]; }
+    for (const [id, x] of Object.entries(odds)) if (!games[id] || now - x.at > 24 * 3600 * 1000) delete odds[id];
+    meta = { ...meta, at: now, games: Object.keys(games).length, odds: Object.values(odds).filter((x) => x.full).length };
+    try { await chrome.storage.local.set({ xbGames: games, xbOdds: odds, xbMeta: meta }); } catch { alive = false; }
   }
+  setInterval(save, 3000);
 
-  // Eklenti yenilenince eski sekmedeki kod chrome.* çağıramaz: sessizce dur, sekme yenilenince yeni kod başlar.
-  const safely = (fn) => () => { if (chrome.runtime?.id) Promise.resolve().then(fn).catch(() => {}); };
-
-  chrome.storage.local.get(['xbetEvents', 'xbetOdds']).then((s) => {
-    for (const e of s.xbetEvents || []) events[e.id] = e;
-    odds = s.xbetOdds || {};
-    safely(save)();
-    setInterval(safely(save), SAVE_EVERY_MS);
-  });
-
-  // ---------- etkin arama ----------
-  // 1xBet futbol listesi sadece öne çıkan ligleri yükler. Özel Oranlar sayfası aranacak maçları bildirir
-  // (xbetWant); burada 1xBet'in kendi arama isteğiyle (kullanıcı bir kez arama yapınca feed-hook.js
-  // kalıbını öğrenir) aranır. Bulunan ama oranı olmayan maçın oranları maç isteğiyle (bir maç sayfası
-  // açılınca öğrenilir) çekilir. Stake'teki gibi yavaş: 20 sn'de en çok 2 istek.
-  const SEARCH_LOOP_MS = 15 * 1000;
-  const PER_LOOP = 5;
-  const REFRESH_MS = 3 * 60 * 1000;
-  const RETRY_MS = 10 * 60 * 1000;
-  let auto = { search: false, game: false };
-  const tries = new Map(); // kart anahtarı → { i, at, sig }
-
+  // ---------- istekler ----------
+  const waiting = new Map();
+  let seq = 0;
+  function run(req) {
+    const tag = `kx${++seq}`;
+    return new Promise((resolve) => {
+      const t = setTimeout(() => { waiting.delete(tag); resolve({ ok: false, status: 'zaman aşımı' }); }, 15000);
+      waiting.set(tag, (r) => { clearTimeout(t); resolve(r); });
+      window.postMessage({ __kxRun: { ...req, tag } }, location.origin);
+    });
+  }
   window.addEventListener('message', (ev) => {
-    if (ev.source !== window || !ev.data?.__kcsTpl) return;
-    const next = ev.data.__kcsTpl;
-    if (next.search !== auto.search || next.game !== auto.game) { auto = next; dirty = true; searchLoop(); }
-    auto = next;
-  });
-  window.postMessage({ __kcsRun: true }, location.origin); // yakalayıcı bildiklerini söylesin
-
-  const run = (kind, value, live = false) => window.postMessage({ __kcsRun: { kind, value, live } }, location.origin);
-
-  let searching = false;
-  async function searchLoop() {
-    if (searching || (!auto.search && !auto.game)) return;
-    searching = true;
-    try {
-      const { xbetWant = [] } = await chrome.storage.local.get('xbetWant');
-      const now = Date.now();
-      let due = xbetWant.filter((w) => {
-        const t = tries.get(w.key);
-        if (!t || t.sig !== w.terms.join('|') + w.id) return true;
-        if (w.found) return now - t.at > REFRESH_MS;
-        if (w.id) return now - t.at > SEARCH_LOOP_MS * 3;
-        return t.i < w.terms.length ? now - t.at > SEARCH_LOOP_MS : now - t.at > RETRY_MS;
-      });
-      // En uzun süredir bakılmayan önce: oranı bulunamayan maçlar sırayı kapıp diğerlerini eskitmesin.
-      // Aynı maç (tek kart + çok maçlı kartın parçası) bir kez istenir.
-      const age = (w) => tries.get(w.key)?.at || 0;
-      const seen = new Set();
-      due = due.sort((a, b) => age(a) - age(b)).filter((w) => {
-        if (w.id == null) return true;
-        if (seen.has(String(w.id))) return false;
-        seen.add(String(w.id));
-        return true;
-      }).slice(0, PER_LOOP);
-      for (const w of due) {
-        const sig = w.terms.join('|') + w.id;
-        let t = tries.get(w.key);
-        if (!t || t.sig !== sig) t = { i: 0, at: 0, sig };
-        if (w.id && auto.game && /^\d+$/.test(String(w.id))) {
-          // Maç biliniyor: oranlarını maç isteğiyle getir (tazele).
-          const start = events[w.id]?.start;
-          run('game', w.id, !!start && start * 1000 < now);
-        } else if (!w.id && auto.search && w.terms.length) {
-          run('search', w.terms[t.i % w.terms.length]);
-          t.i++;
-        }
-        tries.set(w.key, { ...t, at: Date.now() });
-        if (w.id != null) {
-          for (const x of xbetWant) {
-            if (x !== w && String(x.id) === String(w.id)) tries.set(x.key, { i: 0, sig: x.terms.join('|') + x.id, at: Date.now() });
-          }
-        }
-      }
-    } finally {
-      searching = false;
+    if (ev.source !== window || !ev.data) return;
+    const d = ev.data;
+    if (d.__kxTpl) { meta.gameTpl = !!d.__kxTpl.game; dirty = true; return; }
+    if (d.__kxFeed) {
+      const ids = absorb(d.data);
+      const cb = d.tag && waiting.get(d.tag);
+      if (cb) { waiting.delete(d.tag); cb({ ok: true, ids, data: d.data }); }
+      return;
     }
-  }
-  setInterval(safely(searchLoop), SEARCH_LOOP_MS);
-  chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'local' && changes.xbetWant) searchLoop().catch(() => {});
-    // Sayfadaki "Yenile": bütün maçlar yeniden sorgulanır (hız sınırı aynı kalır).
-    if (area === 'local' && changes.refreshReq) { tries.clear(); searchLoop().catch(() => {}); }
+    if (d.__kxFail) {
+      const cb = d.tag && waiting.get(d.tag);
+      if (cb) { waiting.delete(d.tag); cb({ ok: false, status: d.status }); }
+    }
   });
+
+  // Bütün branşlar: önce 1xBet'in branş listesi (adlarıyla), sonra her branşın maç listesi.
+  async function refreshList() {
+    let ok = false;
+    let ids = [];
+    const sr = await run({ kind: 'sports' });
+    const arr = sr.ok ? (Array.isArray(sr.data?.Value) ? sr.data.Value : Array.isArray(sr.data) ? sr.data : []) : [];
+    for (const x of arr) {
+      const id = x.I ?? x.id;
+      const nm = str(x.N) || str(x.name);
+      if (id != null && nm) { SPORT_NAMES[id] = nm; ids.push(id); }
+    }
+    if (!ids.length) ids = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 26, 29, 30, 31, 40, 66];
+    meta.sports = ids.length;
+    for (const sp of ids) {
+      const r = await run({ kind: 'list', sport: sp });
+      if (r.ok && r.ids.length) ok = true;
+      else if (!r.ok) meta.err = `maç listesi alınamadı (${r.status})`;
+    }
+    if (!ok && !meta.err) meta.err = 'maç listesi boş geldi';
+    meta.listOk = ok;
+    meta.listAt = Date.now();
+    if (ok) meta.err = null;
+    dirty = true;
+  }
+
+  // 6q'daki eklentinin istediği maçlar: yakın maçların oranı 3 dakikada, uzaktakiler 10 dakikada bir yenilenir.
+  let want = [];
+  let busy = false;
+  const ttl = (g) => ((g.start * 1000 - Date.now()) < 24 * 3600 * 1000 ? 3 * 60 * 1000 : 10 * 60 * 1000);
+  async function pump() {
+    if (busy || !alive) return;
+    busy = true;
+    try {
+      const due = want.filter((id) => games[id] && (!odds[id]?.full || Date.now() - odds[id].at > ttl(games[id])));
+      let i = 0;
+      const worker = async () => {
+        while (i < due.length && alive) {
+          const id = due[i++];
+          const r = await run({ kind: 'game', id });
+          if (!r.ok) { meta.fails++; meta.err = `maç oranı alınamadı (${r.status})`; }
+        }
+      };
+      await Promise.all([worker(), worker()]);
+    } finally { busy = false; }
+  }
+  async function readWant() {
+    try { want = ((await chrome.storage.local.get('xbWant')).xbWant || []).map(String); } catch { alive = false; }
+  }
+  chrome.storage.onChanged.addListener((ch, area) => {
+    if (area === 'local' && ch.xbWant) { want = (ch.xbWant.newValue || []).map(String); pump(); }
+  });
+
+  (async () => {
+    await load();
+    window.postMessage({ __kxRun: { kind: 'hello' } }, location.origin);
+    await readWant();
+    await refreshList();
+    pump();
+    setInterval(async () => { if (Date.now() - meta.listAt > LIST_EVERY) await refreshList(); pump(); }, 60 * 1000);
+  })();
 })();
