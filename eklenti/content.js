@@ -1084,6 +1084,7 @@
     trash: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13"/></svg>',
     ball: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg>',
     bball: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.7 5.7c2.8 3 2.8 9.6 0 12.6M18.3 5.7c-2.8 3-2.8 9.6 0 12.6"/></svg>',
+    swap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>',
     spark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>',
   };
 
@@ -1239,7 +1240,26 @@
   };
 
   // ---------- görünüm durumu ----------
-  let tab = 'build'; // 'build' | 'favs'
+  // Pencerenin iki ana bölümü: Goal Mix (kupon oluştur / favoriler / kalibrasyon) ve Arbitraj. Son seçilen hatırlanır.
+  let mode = localStorage.getItem('kkMode') === 'arb' ? 'arb' : 'gm';
+  let gmTab = 'build';
+  let tab = mode === 'arb' ? 'arb' : 'build'; // 'build' | 'favs' | 'cal' | 'arb'
+  function setMode(m) {
+    if (busy && m !== mode) return;
+    mode = m === 'arb' ? 'arb' : 'gm';
+    localStorage.setItem('kkMode', mode);
+    if (mode === 'arb') { if (tab !== 'arb') gmTab = tab; tab = 'arb'; } else tab = gmTab || 'build';
+    renderMain();
+  }
+  function paintMode() {
+    const sh = modal?.querySelector('.kk-shell');
+    if (!sh) return;
+    sh.dataset.mode = tab === 'arb' ? 'arb' : 'gm';
+    modal.querySelectorAll('.kk-mode').forEach((b) => { const on = b.dataset.mode === sh.dataset.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
+    const n = arbLast ? arbLast.list.filter((a) => a.profit > 0).length : 0;
+    const badge = modal.querySelector('.kk-mode[data-mode="arb"] em');
+    if (badge) { badge.textContent = n; badge.hidden = !n; }
+  }
   let lastList = [];
   let lastStats = null;
   let autoNote = '';
@@ -1571,6 +1591,11 @@
   }
 
   function statusHtml() {
+    if (tab === 'arb') {
+      const m = arbLast?.meta;
+      if (!m?.at) return '<span class="kk-status is-off"><i></i>1xBet okunmuyor</span>';
+      return '<span class="kk-status"><i></i>1xBet ' + (m.games || 0) + ' maç · ' + minsAgo(m.at) + '</span>';
+    }
     const data = D();
     if (!data) return '<span class="kk-status">Veri toplanıyor…</span>';
     const mins = Math.round((Date.now() - data.at) / 60000);
@@ -1579,6 +1604,7 @@
 
   function renderMain() {
     const main = modal.querySelector('.kk-main');
+    paintMode();
     modal.querySelector('.kk-tab[data-tab="favs"] em').textContent = favsCur().length;
     modal.querySelectorAll('.kk-tab').forEach((x) => x.classList.toggle('is-on', x.dataset.tab === tab));
     modal.querySelector('.kk-shell').classList.toggle('is-favs', tab !== 'build');
@@ -1793,6 +1819,7 @@
     }
   }
   function renderTabsOnly() {
+    paintMode();
     modal.querySelectorAll('.kk-tab').forEach((x) => x.classList.toggle('is-on', x.dataset.tab === tab));
     modal.querySelector('.kk-shell').classList.toggle('is-favs', tab !== 'build');
     modal.querySelector('.kk-tab[data-tab="favs"] em').textContent = favsCur().length;
@@ -2136,12 +2163,18 @@
     const r = arbLast;
     const keepScroll = main.querySelector('.kk-arb-list')?.scrollTop || 0;
     const diagOpen = !!main.querySelector('.kk-arb-diag[open]');
-    const head = '<div class="kk-arb-head"><div><h3>Arbitraj · 6q ↔ 1xBet</h3><p>Aynı maçta sonuçları iki siteye bölerek her sonuçta kâr. Bütün branşlar; pazarlar: maç sonucu, çifte şans, kazanan, Alt/Üst, takım Alt/Üst, karşılıklı gol, handikap. Uzatma dahil ve normal süre pazarları ayrı tutulur.</p></div>'
-      + '<div class="kk-arb-tools">' + '<select class="kk-input kk-arb-sp" name="arbSp">' + [['all', 'Bütün branşlar'], ...[...new Set((arbLast?.list || []).map((a) => a.sp))].map((k) => [k, SP_TR[k] || k])].map(([v, l]) => '<option value="' + esc(v) + '"' + (v === ARBO.sp ? ' selected' : '') + '>' + esc(l) + '</option>').join('') + '</select>'
+    const tools = '<select class="kk-input kk-arb-sp" name="arbSp">' + [['all', 'Bütün branşlar'], ...[...new Set((arbLast?.list || []).map((a) => a.sp))].map((k) => [k, SP_TR[k] || k])].map(([v, l]) => '<option value="' + esc(v) + '"' + (v === ARBO.sp ? ' selected' : '') + '>' + esc(l) + '</option>').join('') + '</select>'
       + '<label class="kk-stake">Toplam tutar<input type="number" min="1" step="any" inputmode="decimal" name="arbStake" value="' + ARBO.stake + '"></label>'
       + '<button type="button" class="kk-chip kk-arb-near' + (ARBO.near ? ' is-on' : '') + '">Yakın olanlar</button>'
-      + '<button type="button" class="kk-chip kk-arb-refresh">' + ICON.refresh + 'Tara</button></div></div>';
-    if (!r) { main.innerHTML = head; return; }
+      + '<button type="button" class="kk-chip kk-arb-refresh">' + ICON.refresh + 'Tara</button>';
+    const tw = modal.querySelector('.kk-sub--arb .kk-arb-tools');
+    // Araçlar sadece değişince yeniden çizilir (yazılan tutar kaybolmasın).
+    if (tw && tw.dataset.html !== tools && !tw.contains(document.activeElement)) { tw.innerHTML = tools; tw.dataset.html = tools; }
+    const head = '';
+    paintMode();
+    const sw = modal.querySelector('.kk-status-wrap');
+    if (sw) sw.innerHTML = statusHtml();
+    if (!r) { main.innerHTML = ''; return; }
     const list = r.list.filter((a) => (ARBO.sp === 'all' || a.sp === ARBO.sp) && (a.profit > 0 || (ARBO.near && a.profit > -0.02)));
     const n = r.list.filter((a) => a.profit > 0 && (ARBO.sp === 'all' || a.sp === ARBO.sp)).length;
     const body = !r.meta || Date.now() - (r.meta.at || 0) > 15 * 60 * 1000 ? '' : list.length
@@ -2202,14 +2235,18 @@
     modal.innerHTML = '<div class="kk-backdrop"></div>'
       + '<section class="kk-shell" role="dialog" aria-modal="true" aria-label="Goal Mix kupon asistanı">'
       + '<header class="kk-top">'
-      + `<div class="kk-brand"><span class="kk-logo">${ICON.ball}</span><div><h2>Kupon Asistanı</h2><p>Goal Mix · adil oranla kupon önerisi</p></div></div>`
+      + `<div class="kk-brand"><span class="kk-logo">${ICON.spark}</span><div><h2>KOKLEYİCİ</h2><p>6q asistanı</p></div></div>`
+      + '<nav class="kk-modes" role="tablist" aria-label="Bölüm">'
+      + `<button type="button" class="kk-mode" data-mode="gm" role="tab">${ICON.ball}<span><b>Goal Mix</b><small>Adil oranla kupon önerisi</small></span></button>`
+      + `<button type="button" class="kk-mode" data-mode="arb" role="tab">${ICON.swap}<span><b>Arbitraj</b><small>6q ↔ 1xBet, her sonuçta kâr</small></span><em hidden>0</em></button></nav>`
+      + `<div class="kk-top-right"><span class="kk-status-wrap"></span><button type="button" class="kk-icon-btn kk-refresh" title="Maç verisini yenile">${ICON.refresh}</button>`
+      + `<button type="button" class="kk-icon-btn kk-x" aria-label="Kapat">${ICON.close}</button></div></header>`
+      + '<div class="kk-sub kk-sub--gm">'
       + `<div class="kk-sport" role="group" aria-label="Branş">${sportSeg()}</div>`
       + '<nav class="kk-tabs" role="tablist"><button type="button" class="kk-tab is-on" data-tab="build" role="tab">Kupon oluştur</button>'
       + `<button type="button" class="kk-tab" data-tab="favs" role="tab">${ICON.star}Favoriler <em>0</em></button>`
-      + '<button type="button" class="kk-tab" data-tab="cal" role="tab">Kalibrasyon</button>'
-      + '<button type="button" class="kk-tab" data-tab="arb" role="tab">Arbitraj</button></nav>'
-      + `<div class="kk-top-right"><span class="kk-status-wrap"></span><button type="button" class="kk-icon-btn kk-refresh" title="Maç verisini yenile">${ICON.refresh}</button>`
-      + `<button type="button" class="kk-icon-btn kk-x" aria-label="Kapat">${ICON.close}</button></div></header>`
+      + '<button type="button" class="kk-tab" data-tab="cal" role="tab">Kalibrasyon</button></nav></div>'
+      + '<div class="kk-sub kk-sub--arb"><div class="kk-sub-title"><b>Arbitraj tarayıcı</b><small>Aynı maçta sonuçları iki siteye bölerek her sonuçta kâr · bütün branşlar · uzatma dahil ve normal süre ayrı</small></div><div class="kk-arb-tools"></div></div>'
       + '<div class="kk-body"><aside class="kk-side"><div class="kk-side-body"></div>'
       + '<div class="kk-side-foot"><button type="button" class="kk-btn kk-btn--primary kk-go">Kuponları oluştur</button>'
       + '<p>Tahmindir, garanti değildir. Eklenti bahis yapmaz.</p></div></aside>'
@@ -2223,7 +2260,7 @@
       if (p && (busy || modal.querySelector('.kk-wait'))) paintWait(p.text, p.pct);
       else paintGo(p?.pct ?? null, p?.text);
       const sw = modal.querySelector('.kk-status-wrap');
-      if (sw) sw.innerHTML = p ? `<span class="kk-status is-busy"><i></i>Veri okunuyor · %${p.pct}</span>` : statusHtml();
+      if (sw && tab !== 'arb') sw.innerHTML = p ? `<span class="kk-status is-busy"><i></i>Veri okunuyor · %${p.pct}</span>` : statusHtml();
     });
     if (progFor()) paintGo(progFor().pct, progFor().text);
     ensureData(false).then(() => { refreshLeagues(); modal.querySelector('.kk-status-wrap').innerHTML = statusHtml(); }).catch(() => {});
@@ -2289,9 +2326,11 @@
       if (t.closest('.kk-x') || t.classList.contains('kk-backdrop')) { modal.hidden = true; return; }
       const spb = t.closest('.kk-sport button');
       if (spb) { switchSport(spb.dataset.sport); return; }
+      const mb = t.closest('.kk-mode');
+      if (mb) { setMode(mb.dataset.mode); return; }
       const tb = t.closest('.kk-tab');
-      if (tb) { tab = tb.dataset.tab; renderMain(); return; }
-      if (t.closest('.kk-refresh')) { run(true); return; }
+      if (tb) { tab = tb.dataset.tab; gmTab = tab; renderMain(); return; }
+      if (t.closest('.kk-refresh')) { if (tab === 'arb') { ARB_DET.clear(); renderArb(); } else run(true); return; }
       const ib = t.closest('.kk-i');
       if (ib) { showTip(ib, true); return; }
       const b = t.closest('.kk-seg button');
@@ -2434,7 +2473,7 @@
       fab = document.createElement('button');
       fab.type = 'button';
       fab.className = 'kk-fab';
-      fab.innerHTML = `${ICON.ball}<span>Kupon asistanı</span>`;
+      fab.innerHTML = `${ICON.spark}<span>KOKLEYİCİ</span>`;
       fab.addEventListener('click', openModal);
       document.body.appendChild(fab);
     }
