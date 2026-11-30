@@ -2035,6 +2035,7 @@
   // En iyi site dağılımı: her sonuç 6q ya da 1xBet'ten; iki site de kullanılmalı. Toplam 1/oran en küçük olan.
   function arbsFor(q, x) {
     const out = [];
+    let top = null;
     for (const cb of combosOf(new Set([...Object.keys(q), ...Object.keys(x)]))) {
       const xo = (k) => { const v = x[k]; if (!v) return null; return typeof v === 'object' ? { key: k, site: v.b || '1xBet', c: v.c } : { key: k, site: '1xBet', c: v }; };
       const opts = cb.legs.map((k) => [q[k] ? { key: k, site: '6q', c: q[k] } : null, xo(k)].filter(Boolean));
@@ -2052,7 +2053,9 @@
       };
       walk(0, []);
       if (best && best.sum < 1.02) out.push({ ...cb, legs: best.legs, sum: best.sum, profit: 1 / best.sum - 1 });
+      if (best && best.legs.length === 2 && (!top || best.sum < top.sum)) top = { ...cb, legs: best.legs, sum: best.sum, profit: 1 / best.sum - 1 };
     }
+    if (!out.some((a) => a.legs.length === 2) && top) out.push(top);
     return out;
   }
   // Branş adı → 6q kısa adı (1xBet'in İngilizce adlarıyla eşleştirmek için).
@@ -2202,7 +2205,7 @@
   }
 
   // ---------- arbitraj ekranı ----------
-  const ARBO = (() => { try { return { stake: 1000, sp: 'all', near: 0, ...JSON.parse(localStorage.getItem('kkArb') || '{}') }; } catch { return { stake: 1000, sp: 'all', near: 0 }; } })();
+  const ARBO = (() => { try { return { stake: 1000, sp: 'all', near: 0, sort: 'profit', day: 'all', minp: 'all', q: '', ...JSON.parse(localStorage.getItem('kkArb') || '{}') }; } catch { return { stake: 1000, sp: 'all', near: 0, sort: 'profit', day: 'all', minp: 'all', q: '' }; } })();
   const saveArbo = () => localStorage.setItem('kkArb', JSON.stringify(ARBO));
   const fmtN = (v) => v.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const minsAgo = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'az önce' : m + ' dk önce'; };
@@ -2333,8 +2336,15 @@
     const r = arbLast;
     const keepScroll = main.querySelector('.kk-arb-list')?.scrollTop || 0;
     const diagOpen = !!main.querySelector('.kk-arb-diag[open]');
-    const tools = '<label class="kk-stake">Toplam tutar<input type="number" min="1" step="any" inputmode="decimal" name="arbStake" value="' + ARBO.stake + '"></label>'
-      + '<button type="button" class="kk-chip kk-arb-near' + (ARBO.near ? ' is-on' : '') + '">Yakın olanlar</button>'
+    const opt = (name, cur, list) => '<select class="kk-input kk-arb-sel" name="' + name + '">' + list.map(([v, l]) => '<option value="' + esc(v) + '"' + (String(v) === String(cur) ? ' selected' : '') + '>' + esc(l) + '</option>').join('') + '</select>';
+    const sps = [...new Set((arbLast?.list || []).map((a) => a.sp))].sort((x, y) => (SP_TR[x] || x).localeCompare(SP_TR[y] || y, 'tr'));
+    if (ARBO.sp !== 'all' && !sps.includes(ARBO.sp) && arbLast) ARBO.sp = 'all';
+    const tools = '<input class="kk-input kk-arb-q" name="arbQ" type="search" placeholder="Takım ara" value="' + esc(ARBO.q || '') + '" spellcheck="false">'
+      + opt('arbSort', ARBO.sort, [['profit', 'Sırala: Kâr'], ['time', 'Sırala: Saat'], ['sport', 'Sırala: Branş']])
+      + opt('arbSp', ARBO.sp, [['all', 'Bütün branşlar'], ...sps.map((k) => [k, SP_TR[k] || k])])
+      + opt('arbDay', ARBO.day, [['all', 'Bütün günler'], ['0', 'Bugün'], ['1', 'Yarın'], ['2', '2 gün sonra']])
+      + opt('arbMinP', ARBO.minp, [['all', 'Bütün oranlar'], ['0', 'Sadece kârlı'], ['1', 'Kâr %1+'], ['2', 'Kâr %2+'], ['-1', 'Zarar en çok %1'], ['-3', 'Zarar en çok %3']])
+      + '<label class="kk-stake">Toplam tutar<input type="number" min="1" step="any" inputmode="decimal" name="arbStake" value="' + ARBO.stake + '"></label>'
       + (DESKTOP ? '' : '<button type="button" class="kk-chip kk-arb-refresh">' + ICON.refresh + 'Tara</button>');
     const tw = modal.querySelector('.kk-sub--arb .kk-arb-tools');
     // Araçlar sadece değişince yeniden çizilir (yazılan tutar kaybolmasın).
@@ -2348,12 +2358,26 @@
     const hero = (title, txt) => '<div class="kk-empty-box kk-scan-hero">' + ICON.spark + '<b>' + title + '</b><span>' + txt + '</span><button type="button" class="kk-btn kk-btn--primary kk-api-all">Tara</button></div>';
     if (DESKTOP && (!r || !apiSt?.lastScan)) { main.innerHTML = apiBarHtml(false) + hero('Taramaya hazır', '6q ile eşleşen bütün liglerin oranları OddsPapi\'den istenir. Önce kaç istek harcanacağını gösterir, onaylarsan tarar.'); return; }
     if (!r) { main.innerHTML = ''; return; }
-    const list = r.list.filter((a) => a.profit > 0 || (ARBO.near && a.profit > -0.02));
+    const mk = (a) => a.qid || a.home + '|' + a.away + '|' + a.start;
+    const bestBy = new Map();
+    for (const a of r.list) { const k = mk(a); if (!bestBy.has(k) || bestBy.get(k).profit < a.profit) bestBy.set(k, a); }
+    const dayOf = (t) => { const d = new Date(t); const n = new Date(); return Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 86400000); };
+    const qn = slugX(ARBO.q || '');
+    const all = [...r.list.filter((a) => a.profit > 0), ...[...bestBy.values()].filter((a) => a.profit <= 0)];
+    const list = all.filter((a) => (ARBO.sp === 'all' || a.sp === ARBO.sp)
+      && (ARBO.day === 'all' || dayOf(Date.parse(a.start)) === Number(ARBO.day))
+      && (ARBO.minp === 'all' || (ARBO.minp === '0' ? a.profit > 0 : a.profit * 100 >= Number(ARBO.minp)))
+      && (!qn || slugX(a.home + ' ' + a.away + ' ' + (a.xHome || '') + ' ' + (a.xAway || '')).includes(qn)));
+    const byProfit = (a, b) => b.profit - a.profit;
+    const byTime = (a, b) => Date.parse(a.start) - Date.parse(b.start) || byProfit(a, b);
+    list.sort(ARBO.sort === 'time' ? byTime : ARBO.sort === 'sport' ? (a, b) => (SP_TR[a.sp] || a.sp).localeCompare(SP_TR[b.sp] || b.sp, 'tr') || byProfit(a, b) : byProfit);
+    const shownNote = list.length !== all.length ? '<p class="kk-arb-count">' + list.length + ' / ' + all.length + ' sonuç gösteriliyor (filtre açık)</p>' : '<p class="kk-arb-count">' + all.length + ' sonuç</p>';
     const n = r.list.filter((a) => a.profit > 0).length;
     const old = !r.meta || Date.now() - (r.meta.at || 0) > 15 * 60 * 1000;
     const body = old ? (DESKTOP ? hero('Oranlar eskidi', 'Son tarama ' + minsAgo(apiSt.lastScan) + '. Güncel arbitraj için yeniden tara.') : '') : list.length
-      ? '<div class="kk-arb-list">' + list.slice(0, 150).map(arbCard).join('') + '</div>'
-      : '<div class="kk-empty-box">' + ICON.spark + '<b>' + (r.ready ? 'Şu an arbitraj yok' : 'Oranlar bekleniyor') + '</b><span>' + (r.ready ? r.ready + ' eşleşen maçın oranları karşılaştırıldı, her sonuçta kâr eden dağılım yok. Liste 30 saniyede bir yenilenir; "Yakın olanlar" ile %2\'ye kadar zararlıları görebilirsin.' : 'Eşleşen maçların 1xBet oranları okunuyor; 1xBet sekmesi açık kalsın.') + '</span></div>';
+      ? shownNote + '<div class="kk-arb-list">' + list.slice(0, 400).map(arbCard).join('') + '</div>'
+      : all.length ? '<div class="kk-empty-box">' + ICON.spark + '<b>Filtreye uyan sonuç yok</b><span>' + all.length + ' sonuç var; filtreleri gevşet.</span></div>'
+      : '<div class="kk-empty-box">' + ICON.spark + '<b>' + (r.ready ? 'Şu an arbitraj yok' : 'Oranlar bekleniyor') + '</b><span>' + (r.ready ? r.ready + ' eşleşen maçın oranları karşılaştırıldı, her sonuçta kâr eden dağılım yok.' : 'Eşleşen maçların 1xBet oranları okunuyor; 1xBet sekmesi açık kalsın.') + '</span></div>';
     main.innerHTML = head + (DESKTOP ? apiBarHtml() : '') + arbStatusHtml(r) + (n ? '<p class="kk-banner kk-banner--accent">' + ICON.spark + n + ' arbitraj bulundu · son tarama ' + minsAgo(r.at) + '. Oranlar hızlı değişir: oynamadan önce iki sitede de oranı kontrol et.</p>' : '') + body;
     const lst = main.querySelector('.kk-arb-list');
     if (lst) lst.scrollTop = keepScroll;
@@ -2397,6 +2421,13 @@
   if (DESKTOP && chrome?.storage?.onChanged) {
     chrome.storage.onChanged.addListener((ch) => { if (ch.appUpdate) paintUpdate(ch.appUpdate.newValue); });
   }
+  let arbQT = null;
+  document.addEventListener('input', (e) => {
+    const t = e.target;
+    if (!t || t.name !== 'arbQ' || !modal?.contains(t)) return;
+    clearTimeout(arbQT);
+    arbQT = setTimeout(() => { ARBO.q = t.value; saveArbo(); paintArb(); }, 250);
+  }, true);
   function apiBarHtml(scanBtn = true) {
     if (!apiSt?.hasKey) return '';
     const books = apiSt.books || [];
@@ -2676,6 +2707,9 @@
       }
       if (t.name === 'apiPerScan') { const v = Math.max(1, Math.min(50, Number(t.value) || 8)); ask({ type: 'apiSettings', perScan: v }).then(apiRefresh); return; }
       if (t.name === 'arbSp') { ARBO.sp = t.value; saveArbo(); paintArb(); return; }
+      if (t.name === 'arbSort') { ARBO.sort = t.value; saveArbo(); paintArb(); return; }
+      if (t.name === 'arbDay') { ARBO.day = t.value; saveArbo(); paintArb(); return; }
+      if (t.name === 'arbMinP') { ARBO.minp = t.value; saveArbo(); paintArb(); return; }
       if (t.name === 'arbStake') {
         const v = Number(String(t.value).replace(',', '.'));
         ARBO.stake = v > 0 ? v : 1000;
@@ -2894,16 +2928,39 @@
 
   // Açma düğmesi 6q'nun bütün sayfalarında. Site sayfayı yeniden çizip düğmeyi (ya da pencereyi) silerse geri eklenir.
   window.addEventListener('resize', () => requestAnimationFrame(moveInd));
+  // 6q sayfasını gizleyen stil. 6q (Next.js) head'i yeniden yazınca stil silinebilir: html'in kendisine eklenir ve
+  // silinirse aynı anda (ekran çizilmeden) geri konur.
+  function ensureAppStyle() {
+    if (document.getElementById('kk-app-style')) return;
+    const st = document.createElement('style');
+    st.id = 'kk-app-style';
+    st.textContent = 'html, body { overflow: hidden !important; background: #141517 !important; } body > *:not(.kk-modal):not(script):not(style):not(link) { display: none !important; }';
+    document.documentElement.appendChild(st);
+  }
+  if (DESKTOP) {
+    let wh = null;
+    let wb = null;
+    const mo = new MutationObserver(() => {
+      ensureAppStyle();
+      if (modal && document.body && !modal.isConnected) document.body.appendChild(modal);
+      watch();
+    });
+    const watch = () => {
+      if (document.head === wh && document.body === wb) return;
+      mo.disconnect();
+      mo.observe(document.documentElement, { childList: true });
+      if (document.head) mo.observe(document.head, { childList: true });
+      if (document.body) mo.observe(document.body, { childList: true });
+      wh = document.head;
+      wb = document.body;
+    };
+    ensureAppStyle();
+    watch();
+  }
   function sync() {
     if (!document.body) return;
     if (DESKTOP) {
-      // 6q sayfasını gizle (sitenin kendi çizimi html/body sınıflarını sıfırlayabildiği için ayrı stil öğesiyle).
-      if (!document.getElementById('kk-app-style')) {
-        const st = document.createElement('style');
-        st.id = 'kk-app-style';
-        st.textContent = 'html, body { overflow: hidden !important; background: #141517 !important; } body > *:not(.kk-modal):not(script):not(style):not(link) { display: none !important; }';
-        (document.head || document.documentElement).appendChild(st);
-      }
+      ensureAppStyle();
       if (!modal) { openModal().then(() => { modal.classList.add('kk-app'); window.kkReady = true; ask({ type: 'appUpdate' }).then((r) => paintUpdate(r?.v)); }); return; }
       modal.hidden = false;
       if (!modal.isConnected) document.body.appendChild(modal);
