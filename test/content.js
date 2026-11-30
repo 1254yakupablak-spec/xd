@@ -2022,10 +2022,13 @@
       const mstat = { bySport: {}, near: [], xOnly: {} };
       const lim = now + 72 * 3600 * 1000;
       for (const [k, arr] of bySlug) if (!qSports.some((q) => q.slug === k)) mstat.xOnly[k] = arr.length;
+      let spN = 0;
+      const spAll = qSports.filter((q) => (bySlug.get(q.slug) || []).length).length;
       for (const spo of qSports) {
         const sp = spo.slug;
         const xs = bySlug.get(sp) || [];
         if (!xs.length) continue;
+        onStep(++spN, spAll, 'book');
         const book = (await arbBook(spo)).filter((e) => { const t = Date.parse(e.startTime); return t > now + 2 * 60 * 1000 && t < now + 72 * 3600 * 1000; });
         const gmAll = book.map((e) => ({ id: e.id, home: e.homeTeam, away: e.awayTeam, startsAt: e.startTime, e }));
         const m = new Map();
@@ -2080,7 +2083,7 @@
         const h = ARB_DET.get(p.q.id);
         const ttl = Date.parse(p.q.startTime) - Date.now() < 24 * 3600 * 1000 ? 3 * 60 * 1000 : 10 * 60 * 1000;
         if (!h || Date.now() - h.at > ttl) ARB_DET.set(p.q.id, { at: Date.now(), o: qOdds(await getJ('/events/' + p.q.id)) });
-        onStep(++n, ready.length);
+        onStep(++n, ready.length, 'odds');
       });
       const list = [];
       for (const p of ready) {
@@ -2261,10 +2264,11 @@
       if (!arbLast) main.insertAdjacentHTML('beforeend', '<div class="kk-wait"><div class="kk-spinner"></div><b>Arbitraj taranıyor…</b><span>6q bülteni ile 1xBet oranları karşılaştırılıyor.</span></div>');
     }
     try {
-      await arbScan((i, t) => {
+      await arbScan((i, t, ph) => {
+        const lbl = ph === 'book' ? '6q bülteni' : '6q oranları';
         const b = main.querySelector('.kk-wait b');
-        if (b) b.textContent = '6q oranları okunuyor… ' + i + '/' + t;
-        if (manual) arbBusyUi(true, '6q oranları ' + i + '/' + t);
+        if (b) b.textContent = lbl + ' okunuyor… ' + i + '/' + t;
+        if (manual) arbBusyUi(true, lbl + ' ' + i + '/' + t);
       });
     } catch (err) {
       if (!quiet) main.innerHTML = '<div class="kk-empty-box kk-empty-box--big is-bad"><b>Taranamadı</b><span>' + esc(err?.message || err) + '</span></div>';
