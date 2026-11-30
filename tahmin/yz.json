@@ -1,52 +1,7 @@
 {
- "at": "2026-11-30T01:42:52.745Z",
- "count": 88,
+ "at": "2026-11-30T12:24:25.192Z",
+ "count": 95,
  "matches": {
-  "01M8G893V0KDJDNME2RD53WBM9": {
-   "sport": "football",
-   "lam": 3,
-   "note": "Hazırlık maçı; Almanya belirgin güçlü, farklı skor olası",
-   "home": "Argentina W",
-   "away": "Germany W",
-   "startsAt": "2026-11-29T23:15:00.000Z",
-   "at": "2026-11-29T22:33:09.028Z"
-  },
-  "01M8HBBTYVKC876E71AP9QCW3A": {
-   "sport": "football",
-   "lam": 3.4,
-   "note": "Aruba ligi gollü; Dakota son iki maçta 3-1 ve 4-0 kazandı",
-   "home": "Dakota",
-   "away": "Bubali",
-   "startsAt": "2026-11-30T00:00:00.000Z",
-   "at": "2026-11-29T22:33:09.029Z"
-  },
-  "01M8G9SYW201PE88Z2FJZWP64H": {
-   "sport": "football",
-   "lam": 2.7,
-   "note": "Endonezya 2. lig; PSMS ilk maçı 6-0 kazandı, güç farkı var",
-   "home": "Persiku Kudus",
-   "away": "PSMS Medan",
-   "startsAt": "2026-11-30T08:30:00.000Z",
-   "at": "2026-11-29T22:33:09.029Z"
-  },
-  "01M8KAX4JZVC12QR8S0EKSAR5Z": {
-   "sport": "football",
-   "lam": 2.6,
-   "note": "Endonezya 3. lig; veri az, lig ortalaması",
-   "home": "Persipani Paniai",
-   "away": "Donggala United",
-   "startsAt": "2026-11-30T08:30:00.000Z",
-   "at": "2026-11-29T22:33:09.029Z"
-  },
-  "01M8KESYRE89DNYVW359G62QHM": {
-   "sport": "football",
-   "lam": 2.8,
-   "note": "Kadın hazırlık; son iki maç 3-2 ve 0-3 bitti",
-   "home": "Cyprus W",
-   "away": "Luxembourg W",
-   "startsAt": "2026-11-30T09:00:00.000Z",
-   "at": "2026-11-29T22:33:09.029Z"
-  },
   "01M895J3KEVG67QFX8S9EA5K2Y": {
    "sport": "football",
    "lam": 3,
@@ -596,26 +551,6 @@
    "startsAt": "2026-12-01T19:45:00.000Z",
    "at": "2026-11-29T22:33:09.029Z"
   },
-  "01M8M8N369DY0WCNXF81YM0ZZF": {
-   "sport": "basketball",
-   "lam": 232,
-   "sd": 18,
-   "note": "G League tempolu; Remix son maçlarda 133 ve 137 attı",
-   "home": "Coachella Valley Lakers",
-   "away": "Rip City Remix",
-   "startsAt": "2026-11-29T23:00:00.000Z",
-   "at": "2026-11-29T22:33:09.029Z"
-  },
-  "01M8KQAEM6BSEG3SXVR104MFQF": {
-   "sport": "basketball",
-   "lam": 125,
-   "sd": 15,
-   "note": "Arjantin kadın ligi düşük skorlu; son maç 53-35",
-   "home": "Velez Sarsfield W",
-   "away": "Penarol W",
-   "startsAt": "2026-11-29T23:30:00.000Z",
-   "at": "2026-11-29T22:33:09.029Z"
-  },
   "01M8M1C5P12N9N1DY0P3WB8WK2": {
    "sport": "basketball",
    "lam": 130,
@@ -787,12 +722,12 @@
   },
   "01M8FRNP4147DX4XEYPS97EF0W": {
    "sport": "football",
-   "lam": 2.2,
-   "note": "İran 2. lig az gollü; Saipa üst sıralarda, dar skorlu maçlar oynuyor; veri az",
+   "lam": 2.1,
+   "note": "Azadegan ligi düşük gollü; iki takım da son maçlarda az gol (0-0, 0-1); orta sıra takımları",
    "home": "Novin Ahvaz",
    "away": "Saipa",
    "startsAt": "2026-11-30T13:00:00.000Z",
-   "at": "2026-11-30T01:42:52.210Z"
+   "at": "2026-11-30T12:24:24.562Z"
   },
   "01M8M3368PNP1488TG0ZK545R1": {
    "sport": "basketball",
@@ -813,6 +748,144 @@
    "away": "Southeast Missouri State",
    "startsAt": "2026-12-01T00:30:00.000Z",
    "at": "2026-11-30T01:42:52.210Z"
+  },
+  "01M8MFA4KR0C4RHYETTV7A0AXY": {
+   "sport": "football",
+   "lam": 3.4,
+   "note": "U19 ligi; Shakhtar bu eşleşmede hep kazandı (7-0, 4-0, 4-1); güç farkı büyük",
+   "home": "LNZ Cherkasy U19",
+   "away": "Shakhtar Donetsk U19",
+   "startsAt": "2026-12-02T10:00:00.000Z",
+   "at": "2026-11-30T12:24:24.563Z"
+  },
+  "01M8MFA4KR7VACZNBJN2WYYGK2": {
+   "sport": "football",
+   "lam": 3.2,
+   "note": "U19 ligi; Dinamo üstün (son karşılaşmalar 5-1, 2-0); lig ortalaması ~3.1",
+   "home": "Dyn. Kyiv U19",
+   "away": "Obolon Kiev U19",
+   "startsAt": "2026-12-02T10:00:00.000Z",
+   "at": "2026-11-30T12:24:24.563Z"
+  },
+  "01M8JD5504J13PFMASQETSHH94": {
+   "sport": "basketball",
+   "lam": 164,
+   "sd": 18,
+   "note": "Beselidhja ligin güçlüsü, yüksek skorlu; Pogradeci zayıf; tek taraflı maç olabilir",
+   "home": "Beselidhja",
+   "away": "Pogradeci",
+   "startsAt": "2026-11-30T13:00:00.000Z",
+   "at": "2026-11-30T12:24:24.563Z"
+  },
+  "01M8NT67DDGFGFZQCCMW2E6R64": {
+   "sport": "basketball",
+   "lam": 128,
+   "sd": 17,
+   "note": "Arad lider adayı, Agronomia zayıf; son karşılaşma 71-30; düşük toplam beklenir",
+   "home": "Arad W",
+   "away": "Agronomia Bucuresti W",
+   "startsAt": "2026-12-01T11:00:00.000Z",
+   "at": "2026-11-30T12:24:24.563Z"
+  },
+  "01M8P43BMW0YYMY013M6M667M7": {
+   "sport": "basketball",
+   "lam": 150,
+   "sd": 16,
+   "note": "WCBA; eski karşılaşmalar düşük skorlu (128, 122); güncel veri az, lig tabanına yakın",
+   "home": "Jiangsu Phoenix W",
+   "away": "Wuhan W",
+   "startsAt": "2026-12-01T11:30:00.000Z",
+   "at": "2026-11-30T12:24:24.563Z"
+  },
+  "01M8P43BMW6G38ZV36288AZ0E4": {
+   "sport": "basketball",
+   "lam": 162,
+   "sd": 17,
+   "note": "WCBA; iki takım denk, son karşılaşma 91-93; Shanghai hücumu güçlü",
+   "home": "Shandong W",
+   "away": "Shanghai W",
+   "startsAt": "2026-12-01T11:30:00.000Z",
+   "at": "2026-11-30T12:24:24.563Z"
+  },
+  "01M8MWMVQPJEQ9PX8PNZZ3109T": {
+   "sport": "basketball",
+   "lam": 143,
+   "sd": 17,
+   "note": "Portekiz kadın ligi; son karşılaşma 86-74; lig ortalaması ~135",
+   "home": "Esgueira W",
+   "away": "CAB Madeira W",
+   "startsAt": "2026-12-01T15:00:00.000Z",
+   "at": "2026-11-30T12:24:24.563Z"
+  },
+  "01M8MWMVQPJFG3MSV0BNAQZ8N8": {
+   "sport": "basketball",
+   "lam": 133,
+   "sd": 17,
+   "note": "Portekiz kadın ligi; Gdessa üst sıra takımı; rakip için veri az",
+   "home": "Gdessa Barreiro W",
+   "away": "CDEFF W",
+   "startsAt": "2026-12-01T15:00:00.000Z",
+   "at": "2026-11-30T12:24:24.563Z"
+  },
+  "01M8MWMVQPN6W6R91EKA5DR8VX": {
+   "sport": "basketball",
+   "lam": 137,
+   "sd": 17,
+   "note": "Portekiz kadın ligi; önceki karşılaşma 74-66; Uniao Sportiva güçlü",
+   "home": "Sanjoanense W",
+   "away": "Uniao Sportiva W",
+   "startsAt": "2026-12-01T16:00:00.000Z",
+   "at": "2026-11-30T12:24:24.563Z"
+  },
+  "01M8NXPYD8S02276F5X2XSGCZ2": {
+   "sport": "basketball",
+   "lam": 158,
+   "sd": 17,
+   "note": "Çek 1. lig; son karşılaşmalar 80-94 ve 66-63; Pardubice 2 daha güçlü",
+   "home": "Basketbal Olomouc",
+   "away": "Pardubice 2",
+   "startsAt": "2026-12-01T18:30:00.000Z",
+   "at": "2026-11-30T12:24:24.563Z"
+  },
+  "01M8NT67DDM2XCWZVM1SPA6H01": {
+   "sport": "basketball",
+   "lam": 156,
+   "sd": 17,
+   "note": "İzlanda kadın ligi; Njardvik şampiyon, H2H 81-64 ve 95-89",
+   "home": "Njardvik W",
+   "away": "Stjarnan W",
+   "startsAt": "2026-12-01T19:15:00.000Z",
+   "at": "2026-11-30T12:24:24.563Z"
+  },
+  "01M8NT67DDVC4YWBEYA1TJM3RH": {
+   "sport": "basketball",
+   "lam": 157,
+   "sd": 17,
+   "note": "İzlanda kadın ligi; Armann puansız ama ~81 sayı atıyor; önceki maç 84-75",
+   "home": "Armann W",
+   "away": "Keflavik W",
+   "startsAt": "2026-12-01T19:15:00.000Z",
+   "at": "2026-11-30T12:24:24.563Z"
+  },
+  "01M8NT67DDZ864QAGSEZHXC408": {
+   "sport": "basketball",
+   "lam": 149,
+   "sd": 17,
+   "note": "İzlanda kadın ligi; veri az, lig tabanına yakın",
+   "home": "KR Reykjavik W",
+   "away": "Fjolnir W",
+   "startsAt": "2026-12-01T19:15:00.000Z",
+   "at": "2026-11-30T12:24:24.563Z"
+  },
+  "01M8NT67DD3PAHHFVWAVJEJFXR": {
+   "sport": "basketball",
+   "lam": 126,
+   "sd": 17,
+   "note": "Arjantin kadın ligi düşük skorlu; Regatas yeni ve zayıf (44 sayıyla kaybetti)",
+   "home": "Union Florida W",
+   "away": "Regatas San Nicolas W",
+   "startsAt": "2026-12-01T22:30:00.000Z",
+   "at": "2026-11-30T12:24:24.563Z"
   }
  }
 }
