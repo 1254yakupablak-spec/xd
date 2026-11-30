@@ -1,22 +1,22 @@
 {
  "app": {
-  "version": "1.1.0",
-  "notes": "Güncelleme sistemi, bütün branşlarda tarama, 6q ve 1xBet bağlantıları.",
-  "installer": "https://github.com/1254yakupablak-spec/xd/releases/download/v1.1.0/KOKLEYICI-Kurulum-1.1.0.exe",
-  "installerSha256": "e3f8dc1b1a72873767e1e4c21efd002559c2cdb973a874117f934531633d1246",
-  "portable": "https://github.com/1254yakupablak-spec/xd/releases/download/v1.1.0/KOKLEYICI-Tasinabilir-1.1.0.exe",
-  "portableSha256": "67a34dc99fda11257d755fedbb0182699d1ca4e3e8a20c8aafab841d3c227922"
+  "version": "1.2.0",
+  "notes": "6q sayfası artık arada görünmüyor; eşleşen bütün maçların arbitrajları listede.",
+  "installer": "https://github.com/1254yakupablak-spec/xd/releases/download/v1.2.0/KOKLEYICI-Kurulum-1.2.0.exe",
+  "installerSha256": "566940f430a86c8b16ca0c584b6e9717b25c5592fc7f911d0eec572e7a302cd4",
+  "portable": "https://github.com/1254yakupablak-spec/xd/releases/download/v1.2.0/KOKLEYICI-Tasinabilir-1.2.0.exe",
+  "portableSha256": "7c283ef6fa2aedb76aa25b3c8cfe10d4abdb8380072855ab298997035ff7e197"
  },
  "ui": {
-  "version": "7.6.1",
+  "version": "7.6.2",
   "minApp": "1.1.0",
-  "notes": "Ayarlar düğmeleri düzeldi, yanlış eşleşme azaldı, 3 yollu arbitrajlar gizlendi.",
+  "notes": "6q sayfası artık arada görünmüyor; eşleşen bütün maçların arbitrajları listede.",
   "files": {
-   "content.js": "b7171a95bbfe32cc41e04c80650d935723c6b6aabaf0d376a6108d5c511de31e",
-   "styles.css": "902c895dcd27c03941877e06c35bbbc6cc2155ff1139f764267403f65e01e9dc",
+   "content.js": "c6e04acd29da09ad884a42c493f609e2ba270592e5fc98caa4f0b92b7b40e626",
+   "styles.css": "285f767198f406d78d92cb867bc7b754e1d6919de3406ce87e04143f0b5453f0",
    "background.js": "4927b79bf6e31a7fd7d656076c43bd2af92fd56a45e424ef2b606e6b24f94ebf",
    "teams.json": "c5fbcc048c0ca7b93adc71b705e33f8244c3c1b4d7b35a5468ab1e8964ca275b",
-   "manifest.json": "c980a30c48d6d7cc92b990d7f6ac112e616913020355254b51e1ea87b51e8fbe"
+   "manifest.json": "a4e31978cb3685c959b1fb3bddc286a843ceed743adedf159f28344b9c82cc39"
   }
  }
 }
