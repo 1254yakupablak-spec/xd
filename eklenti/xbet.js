@@ -97,14 +97,30 @@
       odds = { ...(s.xbOdds || {}), ...odds };
     } catch { alive = false; }
   }
+  // Birden çok 1xBet sekmesi açık olabilir: kayıt her seferinde depodakiyle birleştirilir (biri öbürünün maçlarını
+  // silmesin). Her sekmenin durumu ayrı (xbMetaBy[adres]); xbMeta en çok maç okuyan sekmenin durumudur.
+  let mineG = 0;
+  let mineO = 0;
   async function save() {
     if (!dirty || !alive) return;
     dirty = false;
     const now = Date.now();
-    for (const [id, g] of Object.entries(games)) if (g.start * 1000 < now - KEEP_PAST) { delete games[id]; delete odds[id]; }
-    for (const [id, x] of Object.entries(odds)) if (!games[id] || now - x.at > 24 * 3600 * 1000) delete odds[id];
-    meta = { ...meta, at: now, games: Object.keys(games).length, odds: Object.values(odds).filter((x) => x.full).length };
-    try { await chrome.storage.local.set({ xbGames: games, xbOdds: odds, xbMeta: meta }); } catch { alive = false; }
+    let st = {};
+    try { st = await chrome.storage.local.get(['xbGames', 'xbOdds', 'xbMetaBy']); } catch { alive = false; return; }
+    mineG = Object.keys(games).length;
+    mineO = Object.values(odds).filter((v) => v.full).length;
+    const G = { ...(st.xbGames || {}), ...games };
+    const O = { ...(st.xbOdds || {}) };
+    for (const [id, v] of Object.entries(odds)) if (!O[id] || (v.at >= O[id].at && (v.full || !O[id].full))) O[id] = v;
+    for (const [id, g] of Object.entries(G)) if (g.start * 1000 < now - KEEP_PAST) { delete G[id]; delete O[id]; }
+    for (const [id, v] of Object.entries(O)) if (!G[id] || now - v.at > 24 * 3600 * 1000) delete O[id];
+    games = G;
+    odds = O;
+    meta = { ...meta, at: now, mineGames: mineG, mineOdds: mineO, games: Object.keys(G).length, odds: Object.values(O).filter((v) => v.full).length };
+    const by = Object.fromEntries(Object.entries(st.xbMetaBy || {}).filter(([h, m]) => h !== meta.host && now - (m.at || 0) < 30 * 60 * 1000));
+    by[meta.host] = meta;
+    const best = Object.values(by).sort((a, b) => (b.mineGames || 0) - (a.mineGames || 0) || (b.at || 0) - (a.at || 0))[0];
+    try { await chrome.storage.local.set({ xbGames: G, xbOdds: O, xbMetaBy: by, xbMeta: { ...best, games: meta.games, odds: meta.odds, at: Math.max(...Object.values(by).map((m) => m.at || 0)) } }); } catch { alive = false; }
   }
   setInterval(save, 3000);
 
@@ -210,6 +226,6 @@
     await readWant();
     await refreshList();
     pump();
-    setInterval(async () => { if (Date.now() - meta.listAt > LIST_EVERY) await refreshList(); pump(); }, 60 * 1000);
+    setInterval(async () => { dirty = true; if (Date.now() - meta.listAt > LIST_EVERY) await refreshList(); pump(); }, 60 * 1000);
   })();
 })();
