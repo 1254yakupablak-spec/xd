@@ -16,7 +16,10 @@
   // Masaüstü uygulaması (Electron) içinde mi: 6q sayfası gizli, arayüz tam pencere, oran kaynağı OddsPapi.
   const DESKTOP = !!window.kkDesktop;
 
-  const API = 'https://sb.6q.net/v1';
+  // Veri servisi: 6q.net'te sb.6q.net; masaüstünde başka bir 6q adresi girildiyse sb.<o adres>.
+  const SITE_HOST = location.hostname.replace(/^www\./, '');
+  const SB = /(^|\.)6q\.net$/.test(SITE_HOST) ? 'https://sb.6q.net' : 'https://sb.' + SITE_HOST;
+  const API = SB + '/v1';
   const FOOTBALL = 6046;
   const OU_MARKET = 2; // sitenin "Under/Over" (maç sonu toplam gol) pazarı
   // Branşlar: futbolda toplam gol Poisson, basketbolda toplam sayı normal dağılım (ortalama + sapma) varsayılır.
@@ -1119,6 +1122,7 @@
     ball: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg>',
     bball: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.7 5.7c2.8 3 2.8 9.6 0 12.6M18.3 5.7c-2.8 3-2.8 9.6 0 12.6"/></svg>',
     out: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
     swap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>',
     spark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>',
   };
@@ -1196,8 +1200,17 @@
 
   // ---------- kupon seti hesabı ----------
   const keyOf = (c) => `${c.side}|${c.line}|${c.legs.map((m) => m.g.id).sort().join(',')}`;
+  const chanceMemo = new Map();
   function setChance(list, runs = 20000) {
     if (!list.length) return null;
+    const mk = runs + '#' + list.map((c) => keyOf(c) + '@' + c.odds + '@' + c.legs.map((m) => m.fair.lam + '/' + (m.fair.sd || 0)).join(',')).join(';');
+    if (chanceMemo.has(mk)) return chanceMemo.get(mk);
+    const res = setChanceRaw(list, runs);
+    if (chanceMemo.size > 40) chanceMemo.clear();
+    chanceMemo.set(mk, res);
+    return res;
+  }
+  function setChanceRaw(list, runs) {
     const ids = [...new Set(list.flatMap((c) => c.legs.map((m) => m.g.id)))];
     const legOf = (id) => list.flatMap((c) => c.legs).find((m) => m.g.id === id);
     const lam = ids.map((id) => legOf(id).fair.lam);
@@ -1295,6 +1308,41 @@
     const n = arbLast ? arbLast.list.filter((a) => a.profit > 0).length : 0;
     const badge = modal.querySelector('.kk-mode[data-mode="arb"] em');
     if (badge) { badge.textContent = n; badge.hidden = !n; }
+    requestAnimationFrame(moveInd); // sekme seçimi güncellendikten sonra yerleşsin
+  }
+  // Seçili düğmenin altına kayan gösterge (bölümler ve sekmeler).
+  function moveInd() {
+    if (!modal) return;
+    const place = (wrap, sel) => {
+      if (!wrap) return;
+      let ind = wrap.querySelector(':scope > .kk-ind');
+      if (!ind) { ind = document.createElement('span'); ind.className = 'kk-ind'; wrap.prepend(ind); }
+      const on = wrap.querySelector(sel);
+      if (!on || !on.offsetWidth) { ind.style.opacity = '0'; return; }
+      ind.style.opacity = '1';
+      ind.style.width = on.offsetWidth + 'px';
+      ind.style.height = on.offsetHeight + 'px';
+      ind.style.transform = 'translate(' + on.offsetLeft + 'px,' + on.offsetTop + 'px)';
+    };
+    place(modal.querySelector('.kk-modes'), '.kk-mode.is-on');
+    place(modal.querySelector('.kk-sub--gm .kk-tabs'), '.kk-tab.is-on');
+    place(modal.querySelector('.kk-sub--gm .kk-sport'), 'button.is-on');
+  }
+  // İçerik değişince yumuşak giriş (bölüm/sekme değişiminde).
+  let lastView = '';
+  function animIn() {
+    const main = modal?.querySelector('.kk-main');
+    if (!main) return;
+    const view = tab + '|' + state.sport;
+    if (view === lastView) return;
+    // Önceki bölümün içeriği (ör. arbitraj bekleme kutusu) yeni bölümde kalmasın.
+    if (lastView) main.innerHTML = '';
+    lastView = view;
+    main.classList.remove('kk-anim-in');
+    void main.offsetWidth;
+    main.classList.add('kk-anim-in');
+    clearTimeout(main._animT);
+    main._animT = setTimeout(() => main.classList.remove('kk-anim-in'), 900); // 30 sn yenilemelerinde tekrar oynamasın
   }
   let lastList = [];
   let lastStats = null;
@@ -1410,7 +1458,7 @@
   const labelOfKey = (k) => leagueList().find(([key]) => key === k)?.[1].label || k;
   const leagueLabel = () => (!state.leagues.length ? 'Tüm ligler' : state.leagues.length === 1 ? labelOfKey(state.leagues[0]) : `${state.leagues.length} lig seçili`);
   const logoHtml = (v) => (v.logo
-    ? `<span class="kk-lg-logo"><img src="https://sb.6q.net/league-icons/id/${encodeURIComponent(v.logo)}.png" alt="" loading="lazy" data-flag="${flagOf(v.country)}"></span>`
+    ? `<span class="kk-lg-logo"><img src="${SB}/league-icons/id/${encodeURIComponent(v.logo)}.png" alt="" loading="lazy" data-flag="${flagOf(v.country)}"></span>`
     : `<span class="kk-lg-logo kk-lg-flag">${flagOf(v.country)}</span>`);
 
   // ---------- lig seçim penceresi ----------
@@ -1646,6 +1694,7 @@
   function renderMain() {
     const main = modal.querySelector('.kk-main');
     paintMode();
+    animIn();
     modal.querySelector('.kk-tab[data-tab="favs"] em').textContent = favsCur().length;
     modal.querySelectorAll('.kk-tab').forEach((x) => x.classList.toggle('is-on', x.dataset.tab === tab));
     modal.querySelector('.kk-shell').classList.toggle('is-favs', tab !== 'build');
@@ -1861,6 +1910,7 @@
   }
   function renderTabsOnly() {
     paintMode();
+    requestAnimationFrame(moveInd);
     modal.querySelectorAll('.kk-tab').forEach((x) => x.classList.toggle('is-on', x.dataset.tab === tab));
     modal.querySelector('.kk-shell').classList.toggle('is-favs', tab !== 'build');
     modal.querySelector('.kk-tab[data-tab="favs"] em').textContent = favsCur().length;
@@ -2071,6 +2121,7 @@
         const xs = bySlug.get(sp) || [];
         if (!xs.length) continue;
         onStep(++spN, spAll, 'book');
+        await new Promise((r) => setTimeout(r, 0));
         const book = (await arbBook(spo)).filter((e) => { const t = Date.parse(e.startTime); return t > now + 2 * 60 * 1000 && t < now + 72 * 3600 * 1000; });
         const gmAll = book.map((e) => ({ id: e.id, home: e.homeTeam, away: e.awayTeam, startsAt: e.startTime, e }));
         const m = new Map();
@@ -2318,6 +2369,25 @@
       + (apiSt.lastScan ? '<span class="kk-api-last">son tarama ' + minsAgo(apiSt.lastScan) + '</span>' : '')
       + '<button type="button" class="kk-chip kk-api-reset" title="Anahtarı değiştir">Anahtar</button></div>';
   }
+  // ---------- masaüstü ayarları: 6q adresi, OddsPapi anahtarı ----------
+  async function openSettings(msg = '') {
+    const [a, st] = await Promise.all([ask({ type: 'appSettings' }), apiRefresh()]);
+    const site = a?.ok ? a.v.site : 'https://6q.net';
+    const left = st?.limit != null ? Math.max(0, st.limit - (st.used || 0)) : null;
+    let box = modal.querySelector('.kk-set-dlg');
+    if (!box) { box = document.createElement('div'); box.className = 'kk-lp kk-set-dlg'; modal.querySelector('.kk-shell').appendChild(box); }
+    box.hidden = false;
+    box.innerHTML = '<div class="kk-lp-back kk-set-close"></div><section class="kk-lp-box kk-set-box" role="dialog" aria-label="Ayarlar">'
+      + '<header class="kk-lp-head"><div><h3>Ayarlar</h3><p>KOKLEYİCİ masaüstü · sürüm ' + esc(a?.v?.version || '') + '</p></div><button type="button" class="kk-icon-btn kk-set-close" aria-label="Kapat">' + ICON.close + '</button></header>'
+      + (msg ? '<p class="kk-set-msg">' + esc(msg) + '</p>' : '')
+      + '<div class="kk-set-sec"><h4>6q adresi</h4><p>6q\'nun adresi değişirse (yeni ayna adres) buraya yaz. Uygulama yeni adresle yeniden yüklenir.</p>'
+      + '<div class="kk-api-form"><input class="kk-input kk-set-site" type="url" value="' + esc(site) + '" placeholder="https://6q.net" spellcheck="false"><button type="button" class="kk-btn kk-btn--primary kk-set-site-save">Kaydet</button></div></div>'
+      + '<div class="kk-set-sec"><h4>OddsPapi anahtarı</h4>'
+      + (st?.hasKey ? '<p>Kayıtlı anahtar: <b>' + esc(st.keyHint || '') + '</b> · kalan istek <b>' + (left ?? '?') + '</b>' + (st.limit ? ' / ' + st.limit : '') + '</p>' : '<p>Henüz anahtar girilmedi. <a href="https://oddspapi.io/en/sign-up" target="_blank" rel="noopener noreferrer">oddspapi.io</a>\'da ücretsiz hesap açıp hesap ayarlarındaki API anahtarını yapıştır.</p>')
+      + '<div class="kk-api-form"><input class="kk-input kk-set-key" type="password" placeholder="' + (st?.hasKey ? 'Yeni anahtar (değiştirmek için)' : 'API anahtarı') + '" autocomplete="off" spellcheck="false"><button type="button" class="kk-btn kk-btn--primary kk-set-key-save">' + (st?.hasKey ? 'Değiştir' : 'Kaydet ve doğrula') + '</button></div>'
+      + (st?.hasKey ? '<button type="button" class="kk-chip kk-chip--danger kk-set-key-del">Anahtarı sil</button>' : '') + '</div>'
+      + '<div class="kk-set-sec"><h4>Kısayollar</h4><p>Ctrl+1 Goal Mix · Ctrl+2 Arbitraj · F5 yenile</p></div></section>';
+  }
   let arbManual = false;
   function arbBusyUi(on, txt = '') {
     arbManual = on;
@@ -2379,7 +2449,13 @@
     const main = modal.querySelector('.kk-main');
     if (!quiet) {
       paintArb();
-      if (!arbLast) main.insertAdjacentHTML('beforeend', '<div class="kk-wait"><div class="kk-spinner"></div><b>Arbitraj taranıyor…</b><span>6q bülteni ile 1xBet oranları karşılaştırılıyor.</span></div>');
+      if (!arbLast) main.insertAdjacentHTML('beforeend', '<div class="kk-wait"><div class="kk-spinner"></div><b>Arbitraj taranıyor…</b><span>6q bülteni ile diğer sitelerin oranları karşılaştırılıyor.</span></div>');
+      if (!manual && arbLast) {
+        const age = Date.now() - (arbLast.at || 0);
+        if (age < 30000) { startArbTimer(); return; }
+        await new Promise((r) => setTimeout(r, 450));
+        if (tab !== 'arb' || modal.hidden) return;
+      }
     }
     try {
       await arbScan((i, t, ph) => {
@@ -2394,12 +2470,14 @@
     }
     if (tab !== 'arb' || modal.hidden) return;
     paintArb();
-    if (!arbTimer) {
-      arbTimer = setInterval(() => {
-        if (modal && !modal.hidden && tab === 'arb') { if (!arbManual) renderArb(true); }
-        else { clearInterval(arbTimer); arbTimer = null; }
-      }, 30000);
-    }
+    startArbTimer();
+  }
+  function startArbTimer() {
+    if (arbTimer) return;
+    arbTimer = setInterval(() => {
+      if (modal && !modal.hidden && tab === 'arb') { if (!arbManual) renderArb(true); }
+      else { clearInterval(arbTimer); arbTimer = null; }
+    }, 30000);
   }
 
   // ---------- açıklama balonu ----------
@@ -2434,6 +2512,7 @@
       + `<button type="button" class="kk-mode" data-mode="gm" role="tab">${ICON.ball}<span><b>Goal Mix</b><small>Adil oranla kupon önerisi</small></span></button>`
       + `<button type="button" class="kk-mode" data-mode="arb" role="tab">${ICON.swap}<span><b>Arbitraj</b><small>6q ↔ diğer siteler, her sonuçta kâr</small></span><em hidden>0</em></button></nav>`
       + `<div class="kk-top-right"><span class="kk-status-wrap"></span><button type="button" class="kk-icon-btn kk-refresh" title="Maç verisini yenile">${ICON.refresh}</button>`
+      + (DESKTOP ? `<button type="button" class="kk-icon-btn kk-settings" title="Ayarlar">${ICON.gear}</button>` : '')
       + `<button type="button" class="kk-icon-btn kk-x" aria-label="Kapat">${ICON.close}</button></div></header>`
       + '<div class="kk-sub kk-sub--gm">'
       + `<div class="kk-sport" role="group" aria-label="Branş">${sportSeg()}</div>`
@@ -2614,6 +2693,22 @@
       if (t.closest('.kk-dd-clear')) { state.leagues = []; save(); refreshLeagues(); return; }
       if (t.closest('.kk-dd-close')) { modal.querySelector('.kk-dd-panel').hidden = true; return; }
       if (!t.closest('.kk-dd')) { const p = modal.querySelector('.kk-dd-panel'); if (p) p.hidden = true; }
+      if (t.closest('.kk-settings')) { openSettings(); return; }
+      if (t.closest('.kk-set-close')) { const d = modal.querySelector('.kk-set-dlg'); if (d) d.hidden = true; return; }
+      if (t.closest('.kk-set-site-save')) {
+        const v = String(modal.querySelector('.kk-set-site')?.value || '').trim();
+        ask({ type: 'appSettings', site: v }).then((r) => { if (!r?.ok) openSettings('Adres kaydedilemedi: ' + (r?.error || '')); });
+        return;
+      }
+      if (t.closest('.kk-set-key-save')) {
+        const key = String(modal.querySelector('.kk-set-key')?.value || '').trim();
+        ask({ type: 'apiSettings', key }).then(async (r) => { await apiRefresh(); openSettings(r?.ok ? 'Anahtar kaydedildi ve doğrulandı.' : 'Anahtar doğrulanamadı: ' + (r?.error || '')); paintArb(); renderTabsOnly(); });
+        return;
+      }
+      if (t.closest('.kk-set-key-del')) {
+        ask({ type: 'apiSettings', key: null }).then(async () => { await apiRefresh(); openSettings('Anahtar silindi.'); paintArb(); });
+        return;
+      }
       if (t.closest('.kk-api-save')) {
         const inp = modal.querySelector('.kk-api-key');
         const key = String(inp?.value || '').trim();
@@ -2622,7 +2717,7 @@
         ask({ type: 'apiSettings', key }).then(async (r) => { if (!r?.ok) apiSt = { ...(apiSt || {}), hasKey: false, err: r?.error || 'anahtar doğrulanamadı' }; else await apiRefresh(); paintArb(); });
         return;
       }
-      if (t.closest('.kk-api-reset')) { apiSt = { ...(apiSt || {}), hasKey: false, err: null }; paintArb(); return; }
+      if (t.closest('.kk-api-reset')) { openSettings(); return; }
       const ab = t.closest('.kk-api-book');
       if (ab) {
         const set = new Set(apiSt?.books || []);
@@ -2680,6 +2775,7 @@
   }
 
   // Açma düğmesi 6q'nun bütün sayfalarında. Site sayfayı yeniden çizip düğmeyi (ya da pencereyi) silerse geri eklenir.
+  window.addEventListener('resize', () => requestAnimationFrame(moveInd));
   function sync() {
     if (!document.body) return;
     if (DESKTOP) {
@@ -2687,7 +2783,7 @@
       if (!document.getElementById('kk-app-style')) {
         const st = document.createElement('style');
         st.id = 'kk-app-style';
-        st.textContent = 'html, body { overflow: hidden !important; background: #0c0f16 !important; } body > *:not(.kk-modal):not(script):not(style):not(link) { visibility: hidden !important; }';
+        st.textContent = 'html, body { overflow: hidden !important; background: #141517 !important; } body > *:not(.kk-modal):not(script):not(style):not(link) { visibility: hidden !important; }';
         (document.head || document.documentElement).appendChild(st);
       }
       if (!modal) { openModal().then(() => { modal.classList.add('kk-app'); window.kkReady = true; }); return; }
